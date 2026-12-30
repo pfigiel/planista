@@ -44,6 +44,8 @@ export const tokens = {
   input: {
     /** Every single-line field's height, so fields side by side line up. */
     height: '2.75rem',
+    /** The room an icon before the text takes, the text starting after it. */
+    icon: { section: { width: '2.625rem' } },
     background: { color: '#FFFFFF' },
     border: { color: { default: '#7F98A4', hover: '#2B5C75' } },
   },

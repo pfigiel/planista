@@ -1,4 +1,8 @@
 .wrapper {
+  /* An icon before the text is centred in this room, and the text starts after it at one place for
+     every field, whatever the icon's width. */
+  --input-left-section-width: var(--pl-input-icon-section-width);
+
   display: flex;
   flex-direction: column;
   gap: calc(var(--pl-spacing-xs) * 1.5);

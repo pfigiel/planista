@@ -3,10 +3,11 @@
   flex: none;
 }
 
+/* Smaller where a parent sets the size, such as inside a field. */
 .avatar,
 .nobody {
-  width: 1.875rem;
-  height: 1.875rem;
+  width: var(--assignee-size, 1.875rem);
+  height: var(--assignee-size, 1.875rem);
   font-size: var(--pl-text-font-size-sm);
 }
 
