@@ -3,6 +3,7 @@ import authPl from '@/features/auth/locales/pl.json'
 import boardPl from '@/features/board/locales/pl.json'
 import filtersPl from '@/features/filters/locales/pl.json'
 import groupsPl from '@/features/groups/locales/pl.json'
+import linksPl from '@/features/links/locales/pl.json'
 import listPl from '@/features/list/locales/pl.json'
 import shellPl from '@/features/shell/locales/pl.json'
 import taskDetailsPl from '@/features/task-details/locales/pl.json'
@@ -16,6 +17,7 @@ const pl = {
   board: boardPl,
   filters: filtersPl,
   groups: groupsPl,
+  links: linksPl,
   list: listPl,
   shell: shellPl,
   taskDetails: taskDetailsPl,
