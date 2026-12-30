@@ -20,6 +20,14 @@ export const authServer = betterAuth({
       verifications: verificationsTable,
     },
   }),
+  user: {
+    // Read back with the session, so the web app knows them without asking; changed only through
+    // /api/people/me, never through Better Auth's own endpoints.
+    additionalFields: {
+      avatarColour: { type: 'number', input: false, defaultValue: 0 },
+      boardSort: { type: 'string', input: false, defaultValue: 'priority' },
+    },
+  },
   session: {
     // People stay signed in until they sign out. 400 days is the longest a browser keeps a cookie,
     // and every day of use pushes the expiry forward again.
