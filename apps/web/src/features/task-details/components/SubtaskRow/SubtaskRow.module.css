@@ -35,7 +35,6 @@
 }
 
 .statusInput {
-  --input-height: 2.25rem;
   --input-fz: var(--pl-text-font-size-sm);
   --input-bd: var(--pl-menu-border-color);
 

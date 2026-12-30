@@ -19,7 +19,7 @@
   flex: 1;
   gap: 0.875rem;
   align-items: center;
-  min-height: var(--pl-icon-button-size);
+  min-height: var(--pl-input-height);
   padding: 0 0.75rem;
   border: 1px solid var(--pl-menu-border-color);
   border-radius: var(--pl-radius-sm);

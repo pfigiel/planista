@@ -103,7 +103,6 @@
 }
 
 .status {
-  --input-height: 2.25rem;
   --input-fz: var(--pl-text-font-size-sm);
   --input-bd: var(--pl-menu-border-color);
   --input-padding-x: 0.6875rem;

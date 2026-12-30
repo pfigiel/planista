@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Icon, IconButton, Textarea } from '@planista/ui-kit'
+import { Textarea } from '@planista/ui-kit'
 import classes from './TitleField.module.css'
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
   onSave: (title: string) => void
 }
 
-/** The title, edited in place: Enter or the check saves it, Escape brings the old one back. */
+/** The title, always editable: leaving it or Enter saves it, Escape brings the old one back. */
 export const TitleField = ({
   title: saved,
   startEditing = false,
@@ -22,100 +22,54 @@ export const TitleField = ({
   const { t } = useTranslation()
   const field = useRef<HTMLTextAreaElement>(null)
   const [title, setTitle] = useState(saved)
-  const [editing, setEditing] = useState(startEditing)
-  const [empty, setEmpty] = useState(false)
+  // Set by Escape, whose restored title has not rendered yet when the field is left.
+  const restoring = useRef(false)
 
-  // Set when a key or the check has already dealt with the title, so leaving the field does not.
-  const handled = useRef(false)
-
-  const commit = () => {
+  // Leaving the field keeps a title that was typed, and never saves an empty one.
+  const leave = () => {
     const trimmed = title.trim()
 
-    if (trimmed === '') {
-      setEmpty(true)
+    if (restoring.current) {
+      restoring.current = false
 
-      return false
+      return
     }
 
-    setEmpty(false)
+    if (trimmed === '') return setTitle(saved)
+
     setTitle(trimmed)
 
     if (trimmed !== saved) onSave(trimmed)
-
-    return true
-  }
-
-  const finish = () => {
-    handled.current = true
-    field.current?.blur()
-  }
-
-  const save = () => {
-    if (commit()) finish()
-    else field.current?.focus()
-  }
-
-  const restore = () => {
-    setTitle(saved)
-    setEmpty(false)
-    finish()
   }
 
   const handleKey = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Enter') {
       event.preventDefault()
-      save()
+      field.current?.blur()
     } else if (event.key === 'Escape') {
       // Escape would otherwise close the window around the field as well.
       event.preventDefault()
-      restore()
-    }
-  }
-
-  // Leaving the field keeps a title that was typed, and never saves an empty one.
-  const leave = () => {
-    setEditing(false)
-
-    if (handled.current) handled.current = false
-    else if (title.trim() === '') {
+      restoring.current = true
       setTitle(saved)
-      setEmpty(false)
-    } else commit()
+      field.current?.blur()
+    }
   }
 
   return (
     <div className={classes.root}>
-      <div className={classes.row}>
-        <Textarea
-          ref={field}
-          label={t('taskDetails.title')}
-          hiddenLabel
-          placeholder={t('taskDetails.titlePlaceholder')}
-          value={title}
-          focusOnMount={startEditing}
-          classNames={{ input: classes.input }}
-          className={classes.field}
-          onChange={setTitle}
-          onFocus={() => setEditing(true)}
-          onBlur={leave}
-          onKeyDown={handleKey}
-        />
-        {editing ? (
-          // Leaving the field saves the title, so pressing the check saves it whichever comes first.
-          <IconButton label={t('taskDetails.saveTitle')} icon="check" onClick={save} />
-        ) : (
-          <button
-            type="button"
-            aria-label={t('taskDetails.editTitle')}
-            title={t('taskDetails.editTitle')}
-            className={classes.edit}
-            onClick={() => field.current?.focus()}
-          >
-            <Icon name="pencil" />
-          </button>
-        )}
-      </div>
-      {empty || (invalid && title.trim() === '') ? (
+      <Textarea
+        ref={field}
+        label={t('taskDetails.title')}
+        hiddenLabel
+        placeholder={t('taskDetails.titlePlaceholder')}
+        value={title}
+        focusOnMount={startEditing}
+        classNames={{ input: classes.input }}
+        onChange={setTitle}
+        onBlur={leave}
+        onKeyDown={handleKey}
+      />
+      {invalid && title.trim() === '' ? (
         <p role="alert" className={classes.error}>
           {t('taskDetails.titleEmpty')}
         </p>
