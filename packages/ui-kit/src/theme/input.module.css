@@ -41,9 +41,23 @@
   }
 }
 
-/* Room for an icon button at the end, such as the password field's eye. */
+/* Room for an icon button at the end, such as the password field's eye. Its hover darkens the icon
+   instead of filling a background, which would cover the field's border. */
 .section {
   --input-right-section-width: calc(var(--pl-icon-button-size) + 0.375rem);
+
+  & button {
+    @mixin transition;
+
+    transition-property: color;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: transparent;
+        color: var(--pl-text-color-default);
+      }
+    }
+  }
 }
 
 .error {

@@ -5,11 +5,15 @@
   align-items: center;
   min-height: 3.25rem;
   padding: var(--pl-spacing-sm) 0.75rem;
-  border-bottom: 1px solid var(--pl-border-color);
 
   @mixin desktop {
     grid-template-columns: minmax(0, 1fr) 6.5rem 9.25rem 1.875rem;
     padding: 0 0.75rem;
+  }
+
+  /* Between rows only: the list's box draws the edge under the last. */
+  & + & {
+    border-top: 1px solid var(--pl-border-color);
   }
 }
 
