@@ -94,8 +94,12 @@ export const TaskProperties = ({ task, lookups, onChange, onStatusChange }: Prop
             ...people.map(({ id, name }) => ({ value: id, label: name })),
           ]}
           value={task.assigneeId ?? nobody}
-          icon={<Assignee person={person} />}
-          classNames={{ label: classes.hiddenLabel, input: classes.withIcon }}
+          icon={
+            <span className={classes.person}>
+              <Assignee person={person} />
+            </span>
+          }
+          classNames={{ label: classes.hiddenLabel }}
           onChange={(id) => onChange({ assigneeId: id === nobody ? null : id })}
         />,
       )}
@@ -109,7 +113,7 @@ export const TaskProperties = ({ task, lookups, onChange, onStatusChange }: Prop
           }))}
           value={task.priority}
           icon={<PriorityBars priority={task.priority} finished={false} />}
-          classNames={{ label: classes.hiddenLabel, input: classes.withIcon }}
+          classNames={{ label: classes.hiddenLabel }}
           // Only the priorities above can come back.
           onChange={(priority) => onChange({ priority: priority as Priority })}
         />,

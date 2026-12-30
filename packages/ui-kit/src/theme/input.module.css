@@ -1,4 +1,8 @@
 .wrapper {
+  /* An icon before the text is centred in this room, and the text starts after it at one place for
+     every field, whatever the icon's width. */
+  --input-left-section-width: var(--pl-input-icon-section-width);
+
   display: flex;
   flex-direction: column;
   gap: calc(var(--pl-spacing-xs) * 1.5);
@@ -41,9 +45,23 @@
   }
 }
 
-/* Room for an icon button at the end, such as the password field's eye. */
+/* Room for an icon button at the end, such as the password field's eye. Its hover darkens the icon
+   instead of filling a background, which would cover the field's border. */
 .section {
   --input-right-section-width: calc(var(--pl-icon-button-size) + 0.375rem);
+
+  & button {
+    @mixin transition;
+
+    transition-property: color;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: transparent;
+        color: var(--pl-text-color-default);
+      }
+    }
+  }
 }
 
 .error {

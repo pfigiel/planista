@@ -20,8 +20,11 @@
   @mixin visually-hidden;
 }
 
-.withIcon {
-  padding-left: 2.625rem;
+/* The design's smaller avatar, to fit the field's icon section. */
+.person {
+  --assignee-size: 1.5rem;
+
+  display: flex;
 }
 
 .value {
