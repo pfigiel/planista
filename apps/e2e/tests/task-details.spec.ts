@@ -131,17 +131,21 @@ test.describe('on a wide screen', () => {
     await expect.poll(async () => (await taskOf(page, task.id)).labelIds).toEqual([])
   })
 
-  test('a subtask is added with Enter, and its details lead back to the parent', async ({
+  test('a subtask is added with Enter or the button, and its details lead back to the parent', async ({
     page,
   }) => {
     const task = await createTask(page, { title: unique('Przygotować przyjęcie') })
     const subtask = unique('Kupić napoje')
+    const another = unique('Zamówić tort')
 
     await page.goto(`/?task=${task.id}`)
-    await details(page, task.title).getByRole('textbox', { name: 'Dodaj podzadanie' }).fill(subtask)
-    await details(page, task.title)
-      .getByRole('textbox', { name: 'Dodaj podzadanie' })
-      .press('Enter')
+    const field = details(page, task.title).getByRole('textbox', { name: 'Dodaj podzadanie' })
+    await field.fill(subtask)
+    await field.press('Enter')
+    await expect(field).toHaveValue('')
+    await field.fill(another)
+    await details(page, task.title).getByRole('button', { name: 'Dodaj', exact: true }).click()
+    await expect(details(page, task.title).getByRole('link', { name: another })).toBeVisible()
 
     await details(page, task.title).getByRole('link', { name: subtask }).click()
     const window = page.getByRole('dialog', { name: `Podzadanie: ${subtask}` })

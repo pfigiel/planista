@@ -71,5 +71,6 @@
       "month_many": "miesięcy",
       "month_other": "miesiąca"
     }
-  }
+  },
+  "confirmSubtask": "Dodaj"
 }

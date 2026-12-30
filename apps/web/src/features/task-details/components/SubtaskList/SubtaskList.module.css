@@ -32,26 +32,3 @@
   border: 1px solid var(--pl-border-color);
   border-radius: var(--pl-radius-sm);
 }
-
-.addLabel {
-  display: flex;
-  gap: 0.625rem;
-  align-items: center;
-  min-height: 3rem;
-  padding: 0 0.75rem;
-  color: var(--pl-link-color);
-}
-
-.addInput {
-  flex: 1;
-  min-width: 0;
-  min-height: var(--pl-input-height);
-  padding: 0 0.375rem;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--pl-text-color-default);
-  font: inherit;
-  font-size: var(--pl-text-font-size-label);
-  font-weight: var(--pl-font-weight-medium);
-}
