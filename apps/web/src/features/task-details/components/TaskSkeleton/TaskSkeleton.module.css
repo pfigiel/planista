@@ -1,0 +1,28 @@
+.title {
+  width: 60%;
+  height: 2.8125rem;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.625rem;
+}
+
+.description {
+  height: 4rem;
+}
+
+.section {
+  height: 6rem;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-md);
+}
+
+.field {
+  height: var(--pl-input-height);
+}

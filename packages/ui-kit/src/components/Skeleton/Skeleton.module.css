@@ -1,0 +1,12 @@
+/* The divider colour, translucent, so the block reads on whatever surface it sits on. */
+.root {
+  --skeleton-radius: var(--pl-radius-sm);
+
+  &::before {
+    background-color: var(--pl-surface-background-color);
+  }
+
+  &::after {
+    background-color: var(--pl-border-color);
+  }
+}

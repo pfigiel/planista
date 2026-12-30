@@ -27,6 +27,25 @@ test.describe('on a wide screen', () => {
     await expect(page.getByRole('link', { name: task.title, exact: true })).toBeVisible()
   })
 
+  test('the board stays in place while an opening task loads', async ({ page }) => {
+    const task = await createTask(page, { title: unique('Odkurzyć') })
+
+    await page.goto('/')
+    const link = page.getByRole('link', { name: task.title, exact: true })
+    await expect(link).toBeVisible()
+    await page.route(new RegExp(`/api/tasks/${task.id}/(links|comments)$`), async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 2000))
+      await route.continue()
+    })
+
+    await link.click()
+    await page.waitForTimeout(1500)
+    // Checked once, mid-load: a retrying assertion would wait for the board to come back.
+    expect(await link.isVisible()).toBe(true)
+
+    await expect(details(page, task.title).getByRole('textbox', { name: 'Tytuł' })).toBeVisible()
+  })
+
   test('the title is always editable: leaving it or Enter saves, Escape or emptying restores', async ({
     page,
   }) => {
