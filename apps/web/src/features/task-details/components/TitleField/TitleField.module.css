@@ -1,14 +1,11 @@
-.row {
-  display: flex;
-  gap: 0.625rem;
-  align-items: flex-start;
+.root {
+  /* Out by the field's padding and border, so its text lines up with the content below. */
   margin-left: -0.5625rem;
-}
 
-.field {
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: calc(100% - 3.375rem);
+  /* Clear of the window's close button. */
+  @mixin desktop {
+    max-width: calc(100% - 3.375rem);
+  }
 }
 
 .input {
@@ -36,28 +33,6 @@
 
   @mixin desktop {
     font-size: 1.625rem;
-  }
-}
-
-.edit {
-  @mixin transition;
-
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: var(--pl-icon-button-size);
-  height: var(--pl-icon-button-size);
-  padding: 0;
-  border: 0;
-  border-radius: var(--pl-radius-sm);
-  background: transparent;
-  color: var(--pl-text-color-dimmed);
-  cursor: pointer;
-  transition-property: background-color;
-
-  &:hover {
-    background-color: var(--pl-icon-button-hover-background-color);
   }
 }
 

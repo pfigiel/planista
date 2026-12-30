@@ -5,8 +5,6 @@
 }
 
 .input {
-  --input-height: var(--pl-filter-height);
-
   font-weight: var(--pl-font-weight-medium);
 }
 

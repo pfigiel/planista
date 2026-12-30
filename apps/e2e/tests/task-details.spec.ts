@@ -27,30 +27,36 @@ test.describe('on a wide screen', () => {
     await expect(page.getByRole('link', { name: task.title, exact: true })).toBeVisible()
   })
 
-  test('the title saves on Enter, Escape brings the old one back, and it cannot be empty', async ({
+  test('the title is always editable: leaving it or Enter saves, Escape or emptying restores', async ({
     page,
   }) => {
     const task = await createTask(page, { title: unique('Kupić farbę') })
     const renamed = unique('Kupić białą farbę')
+    const again = unique('Kupić szarą farbę')
 
     await page.goto(`/?zadanie=${task.id}`)
     const title = details(page, task.title).getByRole('textbox', { name: 'Tytuł' })
+    await expect(details(page, task.title).getByRole('button', { name: /tytuł/ })).toHaveCount(0)
 
-    await details(page, task.title).getByRole('button', { name: 'Edytuj tytuł' }).click()
     await title.fill(renamed)
     await title.press('Enter')
     await expect.poll(async () => (await taskOf(page, task.id)).title).toBe(renamed)
 
     const window = details(page, renamed)
-    await window.getByRole('textbox', { name: 'Tytuł' }).fill('Coś innego')
-    await window.getByRole('textbox', { name: 'Tytuł' }).press('Escape')
-    await expect(window.getByRole('textbox', { name: 'Tytuł' })).toHaveValue(renamed)
+    const field = window.getByRole('textbox', { name: 'Tytuł' })
+    await field.fill('Coś innego')
+    await field.press('Escape')
+    await expect(field).toHaveValue(renamed)
+    await expect(field).not.toBeFocused()
     await expect(window).toBeVisible()
 
-    await window.getByRole('textbox', { name: 'Tytuł' }).fill('  ')
-    await window.getByRole('textbox', { name: 'Tytuł' }).press('Enter')
-    await expect(window.getByRole('alert')).toHaveText('Wpisz tytuł.')
-    expect((await taskOf(page, task.id)).title).toBe(renamed)
+    await field.fill('  ')
+    await field.press('Enter')
+    await expect(field).toHaveValue(renamed)
+
+    await field.fill(again)
+    await window.getByRole('textbox', { name: 'Opis' }).click()
+    await expect.poll(async () => (await taskOf(page, task.id)).title).toBe(again)
   })
 
   test('each field saves as it changes', async ({ page }) => {

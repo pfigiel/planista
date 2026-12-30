@@ -42,7 +42,8 @@ export const tokens = {
     3: { background: { color: 'rgb(0 0 0 / 3%)' } },
   },
   input: {
-    height: '3.125rem',
+    /** Every single-line field's height, so fields side by side line up. */
+    height: '2.75rem',
     background: { color: '#FFFFFF' },
     border: { color: { default: '#7F98A4', hover: '#2B5C75' } },
   },
@@ -100,9 +101,8 @@ export const tokens = {
     track: { color: '#D5E0E6' },
     selected: { color: '#2B5C75', text: { color: '#FFFFFF' } },
   },
-  /** A filter narrowing what the views show, and the tint it takes while it is set. */
+  /** The tint a filter takes while it narrows what the views show. */
   filter: {
-    height: '2.75rem',
     active: { border: { color: '#2B5C75' }, background: { color: '#DDEBF1' } },
   },
   link: { color: '#2B5C75' },
