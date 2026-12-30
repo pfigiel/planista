@@ -1,8 +1,10 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
+import { Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Modal, useDesktop } from '@planista/ui-kit'
 import { NewTaskView } from '@/features/task-details/components/NewTaskView'
+import { TaskSkeleton } from '@/features/task-details/components/TaskSkeleton'
 import { TaskView } from '@/features/task-details/components/TaskView'
 import { useCloseTask } from '@/features/task-details/hooks/use-close-task'
 import { tasksQuery } from '@/features/tasks/api/tasks'
@@ -25,12 +27,16 @@ export const TaskDetails = () => {
       : t(task.parentId === null ? 'taskDetails.label' : 'taskDetails.subtaskLabel', {
           title: task.title,
         })
-  const view =
-    task === undefined ? (
-      <NewTaskView label={label} onClose={close} />
-    ) : (
-      <TaskView key={task.id} task={task} label={label} onClose={close} />
-    )
+  // Inside the window, so a task still loading shows its outline rather than blanking the page.
+  const view = (
+    <Suspense fallback={<TaskSkeleton label={label} onClose={close} />}>
+      {task === undefined ? (
+        <NewTaskView label={label} onClose={close} />
+      ) : (
+        <TaskView key={task.id} task={task} label={label} onClose={close} />
+      )}
+    </Suspense>
+  )
 
   if (!desktop) return view
 

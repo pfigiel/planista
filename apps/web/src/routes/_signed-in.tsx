@@ -1,6 +1,8 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import { sessionQuery } from '@/features/auth/api/session-query'
+import { commentsQueryOf } from '@/features/comments/api/comments'
 import { labelsQuery, projectsQuery } from '@/features/groups/api/groups'
+import { linksQueryOf } from '@/features/links/api/links'
 import { peopleQuery } from '@/features/people/api/people'
 import { settingsQuery } from '@/features/settings/api/settings'
 import { Shell } from '@/features/shell/components/Shell'
@@ -24,15 +26,18 @@ export const Route = createFileRoute('/_signed-in')({
     typeof search.zadanie === 'number' || search.zadanie === newTask
       ? { zadanie: search.zadanie }
       : {},
-  loaderDeps: ({ search }) => ({ taskOpen: search.zadanie !== undefined }),
-  // What the filters and every view read, whichever screen opens first, and an open task's details.
-  loader: ({ context: { queryClient }, deps }) =>
+  loaderDeps: ({ search }) => ({ taskId: search.zadanie }),
+  // What the filters and every view read, whichever screen opens first, and all an open task shows,
+  // so its window opens complete.
+  loader: ({ context: { queryClient }, deps: { taskId } }) =>
     Promise.all([
       queryClient.ensureQueryData(peopleQuery),
       queryClient.ensureQueryData(projectsQuery),
       queryClient.ensureQueryData(labelsQuery),
       queryClient.ensureQueryData(settingsQuery),
-      deps.taskOpen ? queryClient.ensureQueryData(tasksQuery) : undefined,
+      taskId === undefined ? undefined : queryClient.ensureQueryData(tasksQuery),
+      typeof taskId === 'number' ? queryClient.ensureQueryData(linksQueryOf(taskId)) : undefined,
+      typeof taskId === 'number' ? queryClient.ensureQueryData(commentsQueryOf(taskId)) : undefined,
     ]),
   component: SignedInRoute,
 })
