@@ -12,7 +12,7 @@ test('a comment is added with its author, day and time, and the card counts it',
   await signIn(page, name)
   const task = await createTask(page, { title: unique('Zaplanować urlop') })
 
-  await page.goto(`/?zadanie=${task.id}`)
+  await page.goto(`/?task=${task.id}`)
   const window = details(page, task.title)
 
   await window.getByRole('textbox', { name: 'Nowy komentarz' }).fill('Może w lipcu?')
@@ -48,7 +48,7 @@ test('comments read oldest first, and only their author edits or deletes them', 
   )
   await other.close()
 
-  await page.goto(`/?zadanie=${task.id}`)
+  await page.goto(`/?task=${task.id}`)
   const window = details(page, task.title)
   const comments = window.getByRole('article')
 

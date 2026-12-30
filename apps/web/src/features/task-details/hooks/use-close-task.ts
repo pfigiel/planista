@@ -11,7 +11,7 @@ export const useCloseTask = () => {
     else
       void navigate({
         to: '.',
-        search: ({ zadanie: _closed, ...rest }) => rest,
+        search: ({ task: _closed, ...rest }) => rest,
         replace: true,
       })
   }

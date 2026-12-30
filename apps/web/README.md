@@ -24,10 +24,10 @@ a bar on a wide screen and a panel opened from Filtry on a phone. `tasks`, `peop
 `settings` hold what the API returns and the pieces both views use to show it, such as a task's
 deadline, labels and status panel. `list` is the list: one table on a wide screen and shorter rows
 on a phone, subtasks under their parent and finished tasks in a section below. `task-details` is an
-open task: a window over the view on a wide screen and the page itself on a phone, at a `?zadanie=`
+open task: a window over the view on a wide screen and the page itself on a phone, at a `?task=`
 address of the `_signed-in` route, so the back button closes it. `links` adds the tasks one blocks,
 is blocked by or relates to, below the subtasks, and `comments` the discussion under them. A new
-task opens the same view at `?zadanie=nowe` and keeps everything in the browser until it is created.
+task opens the same view at `?task=nowe` and keeps everything in the browser until it is created.
 `account` holds one screen, which a later task fills in.
 
 Every API call goes through `src/api/requests.ts`, which turns a 401 into a `SignedOutError` that

@@ -33,7 +33,7 @@ test.describe('on a wide screen', () => {
       labelIds: [label.id],
     })
 
-    await page.goto('/lista')
+    await page.goto('/list')
     const shown = row(page, task.title)
 
     await expect(shown).toContainText(project.name)
@@ -64,7 +64,7 @@ test.describe('on a wide screen', () => {
       assigneeId: session.user.id,
     })
 
-    await page.goto('/lista')
+    await page.goto('/list')
     await expect(row(page, subtask.title)).toHaveCount(0)
 
     await page.getByLabel('Pokaż podzadania').check()
@@ -84,7 +84,7 @@ test.describe('on a wide screen', () => {
     const task = await createTask(page, { title: unique('Przeprowadzka') })
     await createTask(page, { title: unique('Zamówić kartony'), parentId: task.id })
 
-    await page.goto('/lista')
+    await page.goto('/list')
     await choose(page, row(page, task.title).first().getByRole('combobox'), 'Gotowe')
     const question = page.getByRole('dialog', { name: 'Zakończyć zadanie?' })
 
@@ -125,7 +125,7 @@ test.describe('on a phone', () => {
       repeat: { kind: 'daily' },
     })
 
-    await page.goto('/lista')
+    await page.goto('/list')
     const shown = page.getByRole('article').filter({ hasText: task.title })
 
     await expect(shown.getByRole('img', { name: 'Codziennie' })).toBeAttached()

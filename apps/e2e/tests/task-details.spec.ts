@@ -20,7 +20,7 @@ test.describe('on a wide screen', () => {
     await expect(details(page, task.title)).toBeVisible()
     // Over the screen, not laid out somewhere below the board.
     await expect(details(page, task.title)).toBeInViewport({ ratio: 1 })
-    await expect(page).toHaveURL(new RegExp(`zadanie=${task.id}`))
+    await expect(page).toHaveURL(new RegExp(`task=${task.id}`))
 
     await page.goBack()
     await expect(details(page, task.title)).toHaveCount(0)
@@ -53,7 +53,7 @@ test.describe('on a wide screen', () => {
     const renamed = unique('Kupić białą farbę')
     const again = unique('Kupić szarą farbę')
 
-    await page.goto(`/?zadanie=${task.id}`)
+    await page.goto(`/?task=${task.id}`)
     const title = details(page, task.title).getByRole('textbox', { name: 'Tytuł' })
     await expect(details(page, task.title).getByRole('button', { name: /tytuł/ })).toHaveCount(0)
 
@@ -82,7 +82,7 @@ test.describe('on a wide screen', () => {
     const task = await createTask(page, { title: unique('Zarezerwować stolik') })
     const deadline = dayFromToday(10)
 
-    await page.goto(`/?zadanie=${task.id}`)
+    await page.goto(`/?task=${task.id}`)
     const window = details(page, task.title)
 
     await window.getByRole('textbox', { name: 'Opis' }).fill('Na sobotę, dla czterech osób')
@@ -108,7 +108,7 @@ test.describe('on a wide screen', () => {
     const project = unique('Ogród')
     const label = unique('Wiosna')
 
-    await page.goto(`/?zadanie=${task.id}`)
+    await page.goto(`/?task=${task.id}`)
     const window = details(page, task.title)
 
     await window.getByRole('combobox', { name: 'Projekt' }).fill(project)
@@ -137,7 +137,7 @@ test.describe('on a wide screen', () => {
     const task = await createTask(page, { title: unique('Przygotować przyjęcie') })
     const subtask = unique('Kupić napoje')
 
-    await page.goto(`/?zadanie=${task.id}`)
+    await page.goto(`/?task=${task.id}`)
     await details(page, task.title).getByRole('textbox', { name: 'Dodaj podzadanie' }).fill(subtask)
     await details(page, task.title)
       .getByRole('textbox', { name: 'Dodaj podzadanie' })
@@ -155,7 +155,7 @@ test.describe('on a wide screen', () => {
     const task = await createTask(page, { title: unique('Spakować się') })
     await createTask(page, { title: unique('Spakować buty'), parentId: task.id })
 
-    await page.goto(`/?zadanie=${task.id}`)
+    await page.goto(`/?task=${task.id}`)
     const status = details(page, task.title).getByRole('combobox', { name: 'Status', exact: true })
     const question = page.getByRole('dialog', { name: 'Zakończyć zadanie?' })
 
@@ -173,7 +173,7 @@ test.describe('on a wide screen', () => {
     const task = await createTask(page, { title: unique('Stare zadanie') })
     const subtask = await createTask(page, { title: unique('Stare podzadanie'), parentId: task.id })
 
-    await page.goto(`/?zadanie=${task.id}`)
+    await page.goto(`/?task=${task.id}`)
     await details(page, task.title).getByRole('button', { name: 'Usuń zadanie' }).click()
     const question = page.getByRole('dialog', { name: 'Usunąć zadanie?' })
 
@@ -193,7 +193,7 @@ test.describe('on a phone', () => {
     await signIn(page)
     const task = await createTask(page, { title: unique('Podlać kwiaty') })
 
-    await page.goto(`/?zadanie=${task.id}`)
+    await page.goto(`/?task=${task.id}`)
     const view = page.getByRole('main', { name: `Zadanie: ${task.title}` })
 
     await expect(view).toBeVisible()

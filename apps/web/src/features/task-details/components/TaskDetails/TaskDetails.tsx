@@ -16,7 +16,7 @@ export const TaskDetails = () => {
   const desktop = useDesktop()
   const close = useCloseTask()
   const { data: tasks } = useSuspenseQuery(tasksQuery)
-  const taskId = useSearch({ from: '/_signed-in', select: (search) => search.zadanie })
+  const taskId = useSearch({ from: '/_signed-in', select: (search) => search.task })
   const task = tasks.find((candidate) => candidate.id === taskId)
 
   if (taskId !== newTask && task === undefined) return null

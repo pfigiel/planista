@@ -19,7 +19,7 @@ test.describe('on a wide screen', () => {
 
     await views(page).getByRole('link', { name: 'Lista' }).click()
 
-    await expect(page).toHaveURL('/lista')
+    await expect(page).toHaveURL('/list')
     await expect(page.getByRole('table', { name: 'Lista zadań' })).toBeVisible()
     await expect(views(page).getByRole('link', { name: 'Lista' })).toHaveAttribute(
       'aria-current',
@@ -34,11 +34,11 @@ test.describe('on a wide screen', () => {
     await accountMenu(page).click()
     await page.getByRole('menuitem', { name: 'Szczegóły konta' }).click()
 
-    await expect(page).toHaveURL('/konto')
+    await expect(page).toHaveURL('/account')
     await expect(page.getByRole('heading', { name: 'Szczegóły konta' })).toBeVisible()
 
     await page.getByRole('button', { name: 'Wróć' }).click()
-    await expect(page).toHaveURL('/lista')
+    await expect(page).toHaveURL('/list')
 
     await accountMenu(page).click()
     await page.getByRole('menuitem', { name: 'Projekty i etykiety' }).click()
@@ -46,7 +46,7 @@ test.describe('on a wide screen', () => {
   })
 
   test('a screen opened from its address goes back to the board', async ({ page }) => {
-    await page.goto('/konto')
+    await page.goto('/account')
     await page.getByRole('button', { name: 'Wróć' }).click()
 
     await expect(page).toHaveURL('/')
@@ -67,7 +67,7 @@ test.describe('on a phone', () => {
     await expect(page.getByRole('banner').getByRole('link', { name: 'Lista' })).toBeHidden()
     await bar.getByRole('link', { name: 'Lista' }).click()
 
-    await expect(page).toHaveURL('/lista')
+    await expect(page).toHaveURL('/list')
   })
 
   test('the account menu rises as a panel from the bottom, and signs out', async ({ page }) => {

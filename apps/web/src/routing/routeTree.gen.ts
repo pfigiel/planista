@@ -12,9 +12,9 @@ import { Route as rootRouteImport } from './../routes/__root'
 import { Route as SignedInRouteImport } from './../routes/_signed-in'
 import { Route as SignInRouteImport } from './../routes/sign-in'
 import { Route as SignedInIndexRouteImport } from './../routes/_signed-in/index'
-import { Route as SignedInKontoRouteImport } from './../routes/_signed-in/konto'
-import { Route as SignedInListaRouteImport } from './../routes/_signed-in/lista'
-import { Route as SignedInProjektyIEtykietyRouteImport } from './../routes/_signed-in/projekty-i-etykiety'
+import { Route as SignedInAccountRouteImport } from './../routes/_signed-in/account'
+import { Route as SignedInListRouteImport } from './../routes/_signed-in/list'
+import { Route as SignedInProjectsAndLabelsRouteImport } from './../routes/_signed-in/projects-and-labels'
 
 const SignedInRoute = SignedInRouteImport.update({
   id: '/_signed-in',
@@ -30,58 +30,58 @@ const SignedInIndexRoute = SignedInIndexRouteImport.update({
   path: '/',
   getParentRoute: () => SignedInRoute,
 } as any)
-const SignedInKontoRoute = SignedInKontoRouteImport.update({
-  id: '/konto',
-  path: '/konto',
+const SignedInAccountRoute = SignedInAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => SignedInRoute,
 } as any)
-const SignedInListaRoute = SignedInListaRouteImport.update({
-  id: '/lista',
-  path: '/lista',
+const SignedInListRoute = SignedInListRouteImport.update({
+  id: '/list',
+  path: '/list',
   getParentRoute: () => SignedInRoute,
 } as any)
-const SignedInProjektyIEtykietyRoute =
-  SignedInProjektyIEtykietyRouteImport.update({
-    id: '/projekty-i-etykiety',
-    path: '/projekty-i-etykiety',
+const SignedInProjectsAndLabelsRoute =
+  SignedInProjectsAndLabelsRouteImport.update({
+    id: '/projects-and-labels',
+    path: '/projects-and-labels',
     getParentRoute: () => SignedInRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SignedInIndexRoute
   '/sign-in': typeof SignInRoute
-  '/konto': typeof SignedInKontoRoute
-  '/lista': typeof SignedInListaRoute
-  '/projekty-i-etykiety': typeof SignedInProjektyIEtykietyRoute
+  '/account': typeof SignedInAccountRoute
+  '/list': typeof SignedInListRoute
+  '/projects-and-labels': typeof SignedInProjectsAndLabelsRoute
 }
 export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
-  '/konto': typeof SignedInKontoRoute
-  '/lista': typeof SignedInListaRoute
-  '/projekty-i-etykiety': typeof SignedInProjektyIEtykietyRoute
+  '/account': typeof SignedInAccountRoute
+  '/list': typeof SignedInListRoute
+  '/projects-and-labels': typeof SignedInProjectsAndLabelsRoute
   '/': typeof SignedInIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_signed-in': typeof SignedInRouteWithChildren
   '/sign-in': typeof SignInRoute
-  '/_signed-in/konto': typeof SignedInKontoRoute
-  '/_signed-in/lista': typeof SignedInListaRoute
-  '/_signed-in/projekty-i-etykiety': typeof SignedInProjektyIEtykietyRoute
+  '/_signed-in/account': typeof SignedInAccountRoute
+  '/_signed-in/list': typeof SignedInListRoute
+  '/_signed-in/projects-and-labels': typeof SignedInProjectsAndLabelsRoute
   '/_signed-in/': typeof SignedInIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in' | '/konto' | '/lista' | '/projekty-i-etykiety'
+  fullPaths: '/' | '/sign-in' | '/account' | '/list' | '/projects-and-labels'
   fileRoutesByTo: FileRoutesByTo
-  to: '/sign-in' | '/konto' | '/lista' | '/projekty-i-etykiety' | '/'
+  to: '/sign-in' | '/account' | '/list' | '/projects-and-labels' | '/'
   id:
     | '__root__'
     | '/_signed-in'
     | '/sign-in'
-    | '/_signed-in/konto'
-    | '/_signed-in/lista'
-    | '/_signed-in/projekty-i-etykiety'
+    | '/_signed-in/account'
+    | '/_signed-in/list'
+    | '/_signed-in/projects-and-labels'
     | '/_signed-in/'
   fileRoutesById: FileRoutesById
 }
@@ -113,41 +113,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInIndexRouteImport
       parentRoute: typeof SignedInRoute
     }
-    '/_signed-in/konto': {
-      id: '/_signed-in/konto'
-      path: '/konto'
-      fullPath: '/konto'
-      preLoaderRoute: typeof SignedInKontoRouteImport
+    '/_signed-in/account': {
+      id: '/_signed-in/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof SignedInAccountRouteImport
       parentRoute: typeof SignedInRoute
     }
-    '/_signed-in/lista': {
-      id: '/_signed-in/lista'
-      path: '/lista'
-      fullPath: '/lista'
-      preLoaderRoute: typeof SignedInListaRouteImport
+    '/_signed-in/list': {
+      id: '/_signed-in/list'
+      path: '/list'
+      fullPath: '/list'
+      preLoaderRoute: typeof SignedInListRouteImport
       parentRoute: typeof SignedInRoute
     }
-    '/_signed-in/projekty-i-etykiety': {
-      id: '/_signed-in/projekty-i-etykiety'
-      path: '/projekty-i-etykiety'
-      fullPath: '/projekty-i-etykiety'
-      preLoaderRoute: typeof SignedInProjektyIEtykietyRouteImport
+    '/_signed-in/projects-and-labels': {
+      id: '/_signed-in/projects-and-labels'
+      path: '/projects-and-labels'
+      fullPath: '/projects-and-labels'
+      preLoaderRoute: typeof SignedInProjectsAndLabelsRouteImport
       parentRoute: typeof SignedInRoute
     }
   }
 }
 
 interface SignedInRouteChildren {
-  SignedInKontoRoute: typeof SignedInKontoRoute
-  SignedInListaRoute: typeof SignedInListaRoute
-  SignedInProjektyIEtykietyRoute: typeof SignedInProjektyIEtykietyRoute
+  SignedInAccountRoute: typeof SignedInAccountRoute
+  SignedInListRoute: typeof SignedInListRoute
+  SignedInProjectsAndLabelsRoute: typeof SignedInProjectsAndLabelsRoute
   SignedInIndexRoute: typeof SignedInIndexRoute
 }
 
 const SignedInRouteChildren: SignedInRouteChildren = {
-  SignedInKontoRoute: SignedInKontoRoute,
-  SignedInListaRoute: SignedInListaRoute,
-  SignedInProjektyIEtykietyRoute: SignedInProjektyIEtykietyRoute,
+  SignedInAccountRoute: SignedInAccountRoute,
+  SignedInListRoute: SignedInListRoute,
+  SignedInProjectsAndLabelsRoute: SignedInProjectsAndLabelsRoute,
   SignedInIndexRoute: SignedInIndexRoute,
 }
 

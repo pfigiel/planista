@@ -71,7 +71,7 @@ export const TaskView = ({ task, label, onClose }: Props) => {
     else
       void navigate({
         to: '.',
-        search: (previous) => ({ ...previous, zadanie: parent.id }),
+        search: (previous) => ({ ...previous, task: parent.id }),
         replace: true,
       })
   }

@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { ListScreen } from '@/features/list/components/ListScreen'
 import { tasksQuery } from '@/features/tasks/api/tasks'
 
-export const Route = createFileRoute('/_signed-in/lista')({
+export const Route = createFileRoute('/_signed-in/list')({
   loader: ({ context: { queryClient } }) => queryClient.ensureQueryData(tasksQuery),
   component: ListScreen,
 })

@@ -20,7 +20,7 @@ test('projects are listed by name with how many main tasks use them', async ({ p
   await createTask(page, { projectId: first.id })
   await createTask(page, { parentId: task.id })
 
-  await page.goto('/projekty-i-etykiety')
+  await page.goto('/projects-and-labels')
 
   await expect(row(page, 'Projekty', first.name)).toContainText('2 zadania')
   await expect(row(page, 'Projekty', second.name)).toContainText('0 zadań')
@@ -35,7 +35,7 @@ test('renaming refuses a taken name and Escape keeps the old one', async ({ page
   const other = await createGroup(page, 'labels', 'Ważne')
   const renamed = unique('Na dziś')
 
-  await page.goto('/projekty-i-etykiety')
+  await page.goto('/projects-and-labels')
   await row(page, 'Etykiety', label.name)
     .getByRole('button', { name: `Edytuj: ${label.name}` })
     .click()

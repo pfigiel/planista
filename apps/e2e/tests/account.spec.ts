@@ -10,7 +10,7 @@ test('the account page shows who is signed in and saves a picked colour at once'
   const name = unique('Ada')
   const email = await signIn(page, name)
 
-  await page.goto('/konto')
+  await page.goto('/account')
   const card = page.getByRole('region', { name: 'Szczegóły konta' })
   await expect(card).toContainText(name)
   await expect(card).toContainText(email)

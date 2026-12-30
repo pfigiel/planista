@@ -79,13 +79,13 @@ test.describe('on a wide screen', () => {
   test('closing a new task throws it away without asking', async ({ page }) => {
     const title = unique('Niepotrzebne')
 
-    await page.goto('/lista')
+    await page.goto('/list')
     await page.getByRole('link', { name: 'Nowe zadanie' }).click()
     await newTask(page).getByRole('textbox', { name: 'Tytuł' }).fill(title)
     await newTask(page).getByRole('button', { name: 'Anuluj' }).click()
 
     await expect(newTask(page)).toHaveCount(0)
-    await expect(page).toHaveURL(/\/lista$/)
+    await expect(page).toHaveURL(/\/list$/)
     expect(await taskNamed(page, title)).toBeUndefined()
   })
 })
