@@ -1,0 +1,14 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3125rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.more {
+  padding: 2px var(--pl-spacing-xs);
+  color: var(--pl-text-color-dimmed);
+  font-size: 0.8125rem;
+  font-weight: var(--pl-font-weight-semibold);
+}

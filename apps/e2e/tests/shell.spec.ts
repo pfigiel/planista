@@ -20,7 +20,7 @@ test.describe('on a wide screen', () => {
     await views(page).getByRole('link', { name: 'Lista' }).click()
 
     await expect(page).toHaveURL('/lista')
-    await expect(page.getByRole('heading', { name: 'Lista' })).toBeVisible()
+    await expect(page.getByRole('table', { name: 'Lista zadań' })).toBeVisible()
     await expect(views(page).getByRole('link', { name: 'Lista' })).toHaveAttribute(
       'aria-current',
       'page',

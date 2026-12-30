@@ -21,8 +21,10 @@ Setup and commands are in the [workspace README](../../README.md); where a new f
 is the board: on a wide screen five columns that take a dragged card, on a phone one column at a
 time. `filters` holds the filters, the sort and the Done range that the board and the list share, as
 a bar on a wide screen and a panel opened from Filtry on a phone. `tasks`, `people`, `groups` and
-`settings` hold what the API returns and the pieces that show it. `list` and `account` hold one
-screen each, which later tasks fill in.
+`settings` hold what the API returns and the pieces both views use to show it, such as a task's
+deadline, labels and status panel. `list` is the list: one table on a wide screen and shorter rows
+on a phone, subtasks under their parent and finished tasks in a section below. `account` holds one
+screen, which a later task fills in.
 
 Every API call goes through `src/api/requests.ts`, which turns a 401 into a `SignedOutError` that
 `main.tsx` answers by sending the person to sign in. The `_signed-in` route loads people, projects,

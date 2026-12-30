@@ -28,3 +28,13 @@
     @mixin-content;
   }
 }
+
+/* Read out by a screen reader but not shown, for a name the layout already makes plain. */
+@define-mixin visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

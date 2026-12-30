@@ -4,7 +4,7 @@ import { Icon, Sheet, useDisclosure } from '@planista/ui-kit'
 import { TaskCard } from '@/features/board/components/TaskCard'
 import type { BoardColumn } from '@/features/board/utils/board-columns-of'
 import type { Task } from '@/features/tasks/api/tasks'
-import { useChangeStatus } from '@/features/tasks/api/use-change-status'
+import { StatusSheet } from '@/features/tasks/components/StatusSheet'
 import type { Status } from '@/features/tasks/constants/task-fields'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import classes from './MobileBoard.module.css'
@@ -22,7 +22,6 @@ const firstColumn: Status = 'todo'
 /** One column at a time, swiped sideways; a card changes status through a panel of columns. */
 export const MobileBoard = ({ columns, lookups, today, emptyTextOf }: Props) => {
   const { t } = useTranslation()
-  const changeStatus = useChangeStatus()
   const sections = useRef(new Map<Status, HTMLElement>())
   const [jumpOpened, jump] = useDisclosure(false)
   const [current, setCurrent] = useState<Status>(firstColumn)
@@ -53,12 +52,6 @@ export const MobileBoard = ({ columns, lookups, today, emptyTextOf }: Props) => 
   const openMove = (task: Task) => {
     setMoving(task)
     move.open()
-  }
-
-  const moveTo = (status: Status) => {
-    move.close()
-
-    if (moving !== undefined) changeStatus.mutate({ id: moving.id, status })
   }
 
   return (
@@ -110,24 +103,7 @@ export const MobileBoard = ({ columns, lookups, today, emptyTextOf }: Props) => 
           </Sheet.Option>
         ))}
       </Sheet>
-      <Sheet
-        opened={moveOpened}
-        title={t('board.move', { title: moving?.title ?? '' })}
-        closeLabel={t('shell.close')}
-        onClose={move.close}
-      >
-        {columns.map(({ status }) => (
-          <Sheet.Option
-            key={status}
-            current={status === moving?.status}
-            disabled={status === moving?.status}
-            detail={status === moving?.status ? t('board.currentStatus') : undefined}
-            onClick={() => moveTo(status)}
-          >
-            {t(`tasks.status.${status}`)}
-          </Sheet.Option>
-        ))}
-      </Sheet>
+      <StatusSheet opened={moveOpened} task={moving} onClose={move.close} />
     </>
   )
 }

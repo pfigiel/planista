@@ -109,6 +109,20 @@ export const tokens = {
       background: { color: { default: '#DDE7EC', over: '#BCD2DC' } },
     },
   },
+  /** The list on a wide screen: its fixed columns after the title, its rows, and a subtask's tint. */
+  list: {
+    column: {
+      width: {
+        labels: '15.625rem',
+        status: '10rem',
+        priority: '4.25rem',
+        day: '10.625rem',
+        person: '2.5rem',
+      },
+    },
+    row: { height: { task: '3.875rem', subtask: '3.25rem' } },
+    subtask: { background: { color: '#EAF1F4' } },
+  },
   card: { shadow: '0 1px 2px rgb(20 39 47 / 12%), 0 3px 8px rgb(20 39 47 / 12%)' },
   /** Three bars, lit up to the task's priority; red only for an open task of high priority. */
   priority: { color: { on: '#4A7186', high: '#C2211B', off: '#D5E0E6' } },

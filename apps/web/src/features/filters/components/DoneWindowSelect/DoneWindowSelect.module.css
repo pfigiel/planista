@@ -1,0 +1,17 @@
+/* Read out, not shown: the heading beside it says what the range applies to. */
+.hiddenLabel {
+  @mixin visually-hidden;
+}
+
+/* A link-coloured control, so the heading it sits in still reads as a heading. */
+.quiet {
+  --input-height: var(--pl-icon-button-size);
+  --input-bd: transparent;
+  --input-bg: transparent;
+  --input-color: var(--pl-link-color);
+  --input-fz: var(--pl-text-font-size-sm);
+  --input-padding-x: 0.375rem;
+
+  font-weight: var(--pl-font-weight-semibold);
+  text-align-last: right;
+}

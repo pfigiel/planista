@@ -1,0 +1,15 @@
+.root {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.late {
+  color: var(--pl-danger-color-default);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
+.icon {
+  display: flex;
+}
