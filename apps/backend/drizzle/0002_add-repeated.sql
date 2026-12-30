@@ -1,0 +1,1 @@
+ALTER TABLE "tasks" ADD COLUMN "repeated" boolean DEFAULT false NOT NULL;

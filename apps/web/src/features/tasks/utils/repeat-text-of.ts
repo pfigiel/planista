@@ -21,7 +21,7 @@ export const repeatTextOf = (repeat: Repeat, t: TFunction) => {
 
       return days.length === 1
         ? t(`tasks.repeat.weekly.${only}`)
-        : days.map(formatWeekday).join(', ')
+        : days.map((day) => formatWeekday(day)).join(', ')
     }
   }
 }

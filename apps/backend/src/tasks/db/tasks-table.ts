@@ -1,4 +1,5 @@
 import {
+  boolean,
   date,
   index,
   integer,
@@ -29,6 +30,8 @@ export const tasksTable = pgTable(
     deadline: date({ mode: 'string' }),
     projectId: integer().references(() => projectsTable.id, { onDelete: 'set null' }),
     repeat: jsonb().$type<Repeat>(),
+    // Set once finishing a repeating task has made its next copy, so finishing it again makes none.
+    repeated: boolean().notNull().default(false),
     // When the task last moved to Done, for the Done column's window and the date its card shows.
     finishedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),

@@ -1,0 +1,26 @@
+.root {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+}
+
+.button {
+  @mixin transition;
+
+  height: 2.5rem;
+  border: 1px solid var(--pl-menu-border-color);
+  border-radius: var(--pl-radius-sm);
+  background-color: var(--pl-input-background-color);
+  color: var(--pl-text-color-default);
+  font-size: 0.8125rem;
+  font-weight: var(--pl-font-weight-semibold);
+  text-align: center;
+  transition-property: background-color, border-color, color;
+
+  &[aria-pressed='true'] {
+    border-color: var(--pl-segmented-selected-color);
+    background-color: var(--pl-segmented-selected-color);
+    color: var(--pl-segmented-selected-text-color);
+  }
+}
