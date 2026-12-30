@@ -14,16 +14,19 @@
     "deadline": "Termin"
   },
   "doneWindow": {
-    "column": {
-      "label": "Zakres kolumny Gotowe",
+    "label": {
+      "column": "Zakres kolumny Gotowe",
+      "list": "Które ukończone zadania pokazać",
+      "panel": "Pokaż ukończone"
+    },
+    "short": {
       "none": "Ukryte",
       "7": "7 dni",
       "14": "14 dni",
       "30": "30 dni",
       "all": "Wszystkie"
     },
-    "panel": {
-      "label": "Pokaż ukończone",
+    "long": {
       "none": "Nie pokazuj",
       "7": "Ostatnie 7 dni",
       "14": "Ostatnie 14 dni",

@@ -50,27 +50,3 @@
   color: var(--pl-text-color-dimmed);
   font-size: var(--pl-text-font-size-sm);
 }
-
-/* Read out, not shown: the column's name says what the range applies to. */
-.hiddenLabel {
-  position: absolute;
-  overflow: hidden;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* A quiet link-coloured control, so the heading still reads as a heading. */
-.window {
-  --input-height: 2.25rem;
-  --input-bd: transparent;
-  --input-bg: transparent;
-  --input-color: var(--pl-link-color);
-  --input-fz: var(--pl-text-font-size-sm);
-  --input-padding-x: 0.375rem;
-
-  font-weight: var(--pl-font-weight-semibold);
-  text-align-last: right;
-  cursor: pointer;
-}

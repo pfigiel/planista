@@ -2,8 +2,5 @@
   "columns": "Kolumny",
   "empty": "Brak zadań.",
   "doneHidden": "Ukończone zadania są ukryte.",
-  "jump": "Przejdź do kolumny",
-  "move": "Zmień status zadania „{{title}}”",
-  "moveLabel": "Status: {{status}}. Zmień status zadania {{title}}",
-  "currentStatus": "Obecny status"
+  "jump": "Przejdź do kolumny"
 }

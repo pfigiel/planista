@@ -1,0 +1,25 @@
+.root {
+  display: flex;
+  gap: var(--pl-spacing-sm);
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  background-color: var(--pl-board-column-background-color-default);
+
+  @mixin desktop {
+    padding: 0 1.25rem;
+  }
+}
+
+.name {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--pl-font-weight-bold);
+  letter-spacing: -0.01em;
+}
+
+.count {
+  flex: 1;
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-label);
+}

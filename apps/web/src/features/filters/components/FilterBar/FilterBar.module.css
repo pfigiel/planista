@@ -7,12 +7,7 @@
 
 /* Read out, not shown: each select's first option already names what it filters. */
 .hiddenLabel {
-  position: absolute;
-  overflow: hidden;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  @mixin visually-hidden;
 }
 
 .end {

@@ -1,0 +1,25 @@
+.root {
+  display: flex;
+  gap: var(--pl-spacing-sm);
+  align-items: center;
+  color: var(--pl-text-color-default);
+  font-size: var(--pl-text-font-size-sm);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
+.bricks {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+}
+
+.brick {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 2px;
+  background-color: var(--pl-progress-color-open);
+}
+
+.done {
+  background-color: var(--pl-progress-color-done);
+}

@@ -45,5 +45,8 @@
       "month_many": "Co {{count}} miesięcy",
       "month_other": "Co {{count}} miesiąca"
     }
-  }
+  },
+  "move": "Zmień status zadania „{{title}}”",
+  "moveLabel": "Status: {{status}}. Zmień status zadania {{title}}",
+  "currentStatus": "Obecny status"
 }

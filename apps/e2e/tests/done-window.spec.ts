@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { signIn } from '../support/accounts'
-import { bodyOf, createTask, dayFromToday, shownDay, unique } from '../support/api'
+import { bodyOf, createTask, dayFromToday, shownDay, taskOf, unique } from '../support/api'
 import { choose } from '../support/choose'
 
 // The Done setting is one for everyone, so whatever changes it runs here, one test at a time.
@@ -71,4 +71,28 @@ test('the Done range set on one screen holds for the next person', async ({ page
       .getByRole('combobox', { name: 'Zakres kolumny Gotowe' }),
   ).toHaveValue('30 dni')
   await other.close()
+})
+
+test("a list row's status changes from its dropdown, and a finished task moves to Done", async ({
+  page,
+}) => {
+  await signIn(page)
+  await bodyOf(await page.request.patch('/api/settings', { data: { doneWindow: '7' } }))
+  const task = await createTask(page, { title: unique('Zapłacić rachunek') })
+  const table = page.getByRole('table', { name: 'Lista zadań' })
+
+  await page.goto('/lista')
+  await choose(
+    page,
+    table.getByRole('row').filter({ hasText: task.title }).getByRole('combobox'),
+    'Gotowe',
+  )
+
+  await expect(
+    table
+      .getByRole('rowgroup', { name: 'Gotowe' })
+      .getByRole('row')
+      .filter({ hasText: task.title }),
+  ).toBeVisible()
+  await expect.poll(async () => (await taskOf(page, task.id)).status).toBe('done')
 })

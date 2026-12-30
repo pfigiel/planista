@@ -2,20 +2,18 @@ import clsx from 'clsx'
 import type { DragEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@planista/ui-kit'
-import { useFilters } from '@/features/filters/contexts/filters-context'
-import { LabelChip } from '@/features/groups/components/LabelChip'
 import { ProjectName } from '@/features/groups/components/ProjectName'
 import type { Task } from '@/features/tasks/api/tasks'
 import { Assignee } from '@/features/tasks/components/Assignee'
 import { PriorityBars } from '@/features/tasks/components/PriorityBars'
+import { StatusButton } from '@/features/tasks/components/StatusButton'
+import { SubtaskProgress } from '@/features/tasks/components/SubtaskProgress'
+import { TaskDay } from '@/features/tasks/components/TaskDay'
+import { TaskLabels } from '@/features/tasks/components/TaskLabels'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
-import { dayOf } from '@/features/tasks/utils/day-of'
 import { repeatTextOf } from '@/features/tasks/utils/repeat-text-of'
-import { formatDay } from '@/locales/format-day'
+import { shownDayOf } from '@/features/tasks/utils/shown-day-of'
 import classes from './TaskCard.module.css'
-
-// Beyond this many labels a card shows one fewer and counts the rest.
-const labelLimit = 4
 
 type Props = {
   task: Task
@@ -40,55 +38,22 @@ export const TaskCard = ({
   onMove,
 }: Props) => {
   const { t } = useTranslation()
-  const { filters } = useFilters()
   const parent = task.parentId === null ? undefined : lookups.tasks.get(task.parentId)
   const project = task.projectId === null ? undefined : lookups.projects.get(task.projectId)
   const person = task.assigneeId === null ? undefined : lookups.people.get(task.assigneeId)
   const subtasks = lookups.subtasks.get(task.id) ?? []
-  const finishedSubtasks = subtasks.filter((subtask) => subtask.status === 'done').length
-  // The label filtered by comes first, so it never hides behind the count.
-  const labels = lookups.labels
-    .filter((label) => task.labelIds.includes(label.id))
-    .sort((a, b) => Number(b.id === filters.labelId) - Number(a.id === filters.labelId))
-  const shownLabels = labels.length > labelLimit ? labels.slice(0, labelLimit - 1) : labels
-  const hiddenLabels = labels.slice(shownLabels.length)
-  const finished = task.status === 'done'
-  const day =
-    finished && task.finishedAt !== null ? dayOf(new Date(task.finishedAt)) : task.deadline
-  const late = !finished && task.deadline !== null && task.deadline < today
+  const day = shownDayOf(task)
   const hasWhen = day !== null || task.repeat !== null || task.commentCount > 0
   // With nothing else beside it, the avatar moves up beside the date instead of taking a row alone.
   const compact =
     onMove === undefined &&
-    labels.length === 0 &&
+    task.labelIds.length === 0 &&
     task.repeat === null &&
     task.commentCount === 0 &&
     day !== null
 
   const assignee = <Assignee person={person} />
-
-  const labelChips =
-    labels.length === 0 ? null : (
-      <span className={classes.labels}>
-        {shownLabels.map((label) => (
-          <LabelChip key={label.id} label={label} />
-        ))}
-        {hiddenLabels.length === 0 ? null : (
-          <span
-            role="img"
-            aria-label={t('tasks.moreLabels', {
-              names: hiddenLabels.map(({ name }) => name).join(', '),
-            })}
-            title={t('tasks.moreLabels', {
-              names: hiddenLabels.map(({ name }) => name).join(', '),
-            })}
-            className={classes.more}
-          >
-            +{hiddenLabels.length}
-          </span>
-        )}
-      </span>
-    )
+  const labels = <TaskLabels task={task} lookups={lookups} className={classes.labels} />
 
   return (
     <article
@@ -107,51 +72,19 @@ export const TaskCard = ({
       )}
       <div className={classes.top}>
         <h3 className={classes.title}>{task.title}</h3>
-        <PriorityBars priority={task.priority} finished={finished} />
+        <PriorityBars priority={task.priority} finished={task.status === 'done'} />
       </div>
       {project === undefined || parent !== undefined ? null : (
         <div className={classes.meta}>
           <ProjectName project={project} />
         </div>
       )}
-      {subtasks.length === 0 ? null : (
-        <div className={classes.progress}>
-          <span className={classes.bricks}>
-            {subtasks.map((subtask, index) => (
-              <span
-                key={subtask.id}
-                className={clsx(classes.brick, index < finishedSubtasks && classes.brickDone)}
-              />
-            ))}
-          </span>
-          <span
-            aria-label={t('tasks.progress', { done: finishedSubtasks, total: subtasks.length })}
-          >
-            {finishedSubtasks}/{subtasks.length}
-          </span>
-        </div>
-      )}
+      {subtasks.length === 0 ? null : <SubtaskProgress subtasks={subtasks} />}
       {hasWhen ? (
         <div className={classes.when}>
-          {day === null ? null : (
-            <span className={clsx(classes.day, late && classes.late)}>
-              {finished ? (
-                <span
-                  role="img"
-                  aria-label={t('tasks.finished')}
-                  title={t('tasks.finished')}
-                  className={classes.icon}
-                >
-                  <Icon name="check" />
-                </span>
-              ) : (
-                <Icon name="calendar" />
-              )}
-              {formatDay(day)}
-            </span>
-          )}
+          <TaskDay task={task} today={today} />
           {task.repeat === null ? null : (
-            <span className={classes.day}>
+            <span className={classes.item}>
               <Icon name="repeat" />
               {repeatTextOf(task.repeat, t)}
             </span>
@@ -159,7 +92,7 @@ export const TaskCard = ({
           {task.commentCount === 0 ? null : (
             <span
               aria-label={t('tasks.comments', { count: task.commentCount })}
-              className={classes.day}
+              className={classes.item}
             >
               <Icon name="comment" />
               {task.commentCount}
@@ -171,29 +104,15 @@ export const TaskCard = ({
       {onMove === undefined ? (
         compact ? null : (
           <div className={classes.foot}>
-            {labelChips ?? <span />}
+            {task.labelIds.length === 0 ? <span /> : labels}
             {assignee}
           </div>
         )
       ) : (
         <>
-          {labelChips}
+          {labels}
           <div className={classes.foot}>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-label={t('board.moveLabel', {
-                status: t(`tasks.status.${task.status}`),
-                title: task.title,
-              })}
-              className={classes.status}
-              onClick={onMove}
-            >
-              <span className={classes.statusBox}>
-                {t(`tasks.status.${task.status}`)}
-                <Icon name="chevronDown" />
-              </span>
-            </button>
+            <StatusButton task={task} onClick={onMove} />
             {assignee}
           </div>
         </>

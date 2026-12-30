@@ -1,0 +1,116 @@
+.root {
+  --list-columns: minmax(0, 1fr) var(--pl-list-column-width-labels)
+    var(--pl-list-column-width-status) var(--pl-list-column-width-priority)
+    var(--pl-list-column-width-day) var(--pl-list-column-width-person);
+
+  overflow: hidden;
+  border-radius: var(--pl-radius-md);
+  box-shadow: var(--pl-card-shadow);
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: var(--list-columns);
+  column-gap: var(--pl-spacing-md);
+  align-items: center;
+  padding-right: 1.25rem;
+}
+
+.head {
+  min-height: var(--pl-icon-button-size);
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+  font-weight: var(--pl-font-weight-medium);
+}
+
+.titleHead {
+  padding-left: 1.25rem;
+}
+
+.row {
+  min-height: var(--pl-list-row-height-task);
+  border-top: 1px solid var(--pl-border-color);
+}
+
+.subtask {
+  min-height: var(--pl-list-row-height-subtask);
+  background-color: var(--pl-list-subtask-background-color);
+}
+
+.titleCell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: var(--pl-spacing-sm) 0 var(--pl-spacing-sm) 1.25rem;
+}
+
+.title {
+  font-size: var(--pl-text-font-size-md);
+  font-weight: var(--pl-font-weight-semibold);
+  line-height: 1.3;
+
+  .subtask & {
+    font-weight: var(--pl-font-weight-medium);
+  }
+
+  .unmatched & {
+    color: var(--pl-text-color-dimmed);
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0.875rem;
+  align-items: center;
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+}
+
+.item {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* A fixed width per subtask, so the bricks read as a count rather than filling the row. */
+.brick {
+  flex: none;
+  width: 0.875rem;
+  height: 0.4375rem;
+}
+
+.labelsCell {
+  padding: 0.375rem 0;
+}
+
+.dayCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+}
+
+.hiddenLabel {
+  @mixin visually-hidden;
+}
+
+.status {
+  --input-height: 2.25rem;
+  --input-fz: var(--pl-text-font-size-sm);
+  --input-bd: var(--pl-menu-border-color);
+  --input-padding-x: 0.6875rem;
+
+  font-weight: var(--pl-font-weight-medium);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--pl-spacing-md) 1.25rem;
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-label);
+}

@@ -1,3 +1,13 @@
 {
-  "title": "Lista"
+  "title": "Lista zadań",
+  "empty": "Brak zadań.",
+  "doneHidden": "Ukończone zadania są ukryte.",
+  "columns": {
+    "task": "Zadanie",
+    "labels": "Etykiety",
+    "status": "Status",
+    "priority": "Priorytet",
+    "day": "Termin",
+    "person": "Osoba"
+  }
 }

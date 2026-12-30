@@ -63,12 +63,7 @@ export const DesktopBoard = ({ columns, lookups, today, emptyTextOf }: Props) =>
           <div className={classes.heading}>
             <h2 className={classes.name}>{t(`tasks.status.${status}`)}</h2>
             <span className={classes.count}>{tasks.length}</span>
-            {status === 'done' ? (
-              <DoneWindowSelect
-                place="column"
-                classNames={{ label: classes.hiddenLabel, input: classes.window }}
-              />
-            ) : null}
+            {status === 'done' ? <DoneWindowSelect place="column" /> : null}
           </div>
           {tasks.map((task) => (
             <TaskCard
