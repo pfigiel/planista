@@ -94,8 +94,16 @@ export const Picker = ({
   )
 }
 
-export const matchesOf = (options: Option[], typed: string) =>
-  options.filter((option) => option.label.toLocaleLowerCase().includes(typed.toLocaleLowerCase()))
+/** Lower case without diacritics, so "lodz" finds "Łódź". */
+const plainOf = (text: string) =>
+  text
+    .toLocaleLowerCase()
+    .replaceAll('ł', 'l')
+    .normalize('NFD')
+    .replaceAll(/[\u0300-\u036f]/g, '')
+
+export const matchesOf = <Shown extends { label: string }>(options: Shown[], typed: string) =>
+  options.filter((option) => plainOf(option.label).includes(plainOf(typed)))
 
 type CreateOptionProps = Pick<Props, 'options' | 'createLabel'> & { typed: string }
 

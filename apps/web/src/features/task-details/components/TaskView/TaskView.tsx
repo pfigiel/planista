@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon, IconButton, LinkButton, Textarea, useConfirm, useDesktop } from '@planista/ui-kit'
+import { LinkList } from '@/features/links/components/LinkList'
 import { SubtaskList } from '@/features/task-details/components/SubtaskList'
 import { TaskProperties } from '@/features/task-details/components/TaskProperties'
 import { TitleField } from '@/features/task-details/components/TitleField'
@@ -81,6 +82,7 @@ export const TaskView = ({ task, label, onClose }: Props) => {
         />
       </section>
       {parent === undefined ? <SubtaskList task={task} lookups={lookups} today={today} /> : null}
+      <LinkList task={task} lookups={lookups} />
     </>
   )
 

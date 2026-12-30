@@ -130,8 +130,12 @@ export const tokens = {
     row: { height: { task: '3.875rem', subtask: '3.25rem' } },
     subtask: { background: { color: '#EAF1F4' } },
   },
-  /** A task's details: the width of the panel of fields beside it, and of each field's caption. */
-  task: { aside: { width: '24.5rem' }, caption: { width: '6rem' } },
+  /** A task's details: the panel of fields beside it, each field's caption, a link's kind. */
+  task: {
+    aside: { width: '24.5rem' },
+    caption: { width: '6rem' },
+    link: { kind: { width: '11.875rem' } },
+  },
   card: { shadow: '0 1px 2px rgb(20 39 47 / 12%), 0 3px 8px rgb(20 39 47 / 12%)' },
   /** Three bars, lit up to the task's priority; red only for an open task of high priority. */
   priority: { color: { on: '#4A7186', high: '#C2211B', off: '#D5E0E6' } },

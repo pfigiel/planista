@@ -25,8 +25,9 @@ a bar on a wide screen and a panel opened from Filtry on a phone. `tasks`, `peop
 deadline, labels and status panel. `list` is the list: one table on a wide screen and shorter rows
 on a phone, subtasks under their parent and finished tasks in a section below. `task-details` is an
 open task: a window over the view on a wide screen and the page itself on a phone, at a `?zadanie=`
-address of the `_signed-in` route, so the back button closes it. `account` holds one screen, which a
-later task fills in.
+address of the `_signed-in` route, so the back button closes it. `links` adds the tasks one blocks,
+is blocked by or relates to, below the subtasks. `account` holds one screen, which a later task
+fills in.
 
 Every API call goes through `src/api/requests.ts`, which turns a 401 into a `SignedOutError` that
 `main.tsx` answers by sending the person to sign in. The `_signed-in` route loads people, projects,

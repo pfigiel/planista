@@ -1,0 +1,22 @@
+{
+  "title": "Powiązania",
+  "add": "Dodaj powiązanie",
+  "kind": "Rodzaj powiązania",
+  "task": "Powiązane zadanie",
+  "kinds": {
+    "blocked_by": "Zablokowane przez",
+    "blocks": "Blokuje",
+    "relates": "Powiązane z"
+  },
+  "choose": "Wybierz zadanie",
+  "search": "Szukaj zadania",
+  "nothingFound": "Nie ma takiego zadania.",
+  "remove": "Usuń powiązanie z zadaniem {{title}}",
+  "removeEmpty": "Usuń pusty wiersz",
+  "refused": {
+    "LOOP": "Tak się nie da, bo zadania blokowałyby się nawzajem.",
+    "ALREADY_LINKED": "Te zadania są już powiązane.",
+    "PARENT_AND_SUBTASK": "Zadanie nie może być powiązane ze swoim podzadaniem."
+  },
+  "failed": "Nie udało się zapisać powiązania."
+}
