@@ -1,6 +1,6 @@
 {
   "title": "Lista zadań",
-  "empty": "Brak zadań.",
+  "empty": "Brak zadań",
   "doneHidden": "Ukończone zadania są ukryte.",
   "columns": {
     "task": "Zadanie",
