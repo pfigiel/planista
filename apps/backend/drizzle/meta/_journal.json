@@ -15,6 +15,13 @@
       "when": 1798636231155,
       "tag": "0001_create-tasks",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798642471846,
+      "tag": "0002_add-repeated",
+      "breakpoints": true
     }
   ]
 }

@@ -8,6 +8,7 @@ import { idOf, validate } from '../validation'
 import { repeatOf, type Repeat } from './constants/repeat'
 import { priorities, statuses, type Status } from './constants/task-fields'
 import { taskLabelsTable, tasksTable } from './db'
+import { createNextCopy } from './utils/create-next-copy'
 
 const id = z.number().int().positive()
 
@@ -168,6 +169,9 @@ export const tasks = new Hono<SignedIn>()
         .where(eq(tasksTable.id, taskId))
 
       if (labelIds !== undefined) await setLabels(transaction, taskId, labelIds)
+
+      if (values.status === 'done' && current.status !== 'done' && current.parentId === null)
+        await createNextCopy(transaction, taskId)
     })
 
     return context.json(await taskById(taskId))

@@ -9,7 +9,8 @@ export type Props = {
   value: string | null
   /** How the day reads, formatted by the app, or what to show without one. */
   text: string
-  clearLabel: string
+  /** The clear button's name; left out where the day can't be cleared. */
+  clearLabel?: string
   className?: string
   onChange: (value: string | null) => void
 }
@@ -31,7 +32,7 @@ export const DateField = ({ label, value, text, clearLabel, className, onChange 
       <Icon name="calendar" />
       {text}
     </span>
-    {value === null ? null : (
+    {value === null || clearLabel === undefined ? null : (
       <span className={classes.clear}>
         <IconButton label={clearLabel} icon="close" onClick={() => onChange(null)} />
       </span>

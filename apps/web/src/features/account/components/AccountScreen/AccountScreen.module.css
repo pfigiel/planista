@@ -1,0 +1,62 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-sm);
+  width: 100%;
+  max-width: var(--pl-column-width-wide);
+  margin: 0 auto;
+  padding: var(--pl-spacing-lg) var(--pl-spacing-md);
+
+  @mixin desktop {
+    padding: 1.75rem var(--pl-spacing-lg);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-lg);
+  padding: var(--pl-spacing-lg);
+  border-radius: var(--pl-radius-sm);
+  box-shadow: var(--pl-card-shadow);
+
+  @mixin desktop {
+    padding: 1.75rem;
+  }
+}
+
+.person {
+  display: flex;
+  gap: var(--pl-spacing-md);
+  align-items: center;
+}
+
+.avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 2rem;
+}
+
+.who {
+  min-width: 0;
+}
+
+.name {
+  font-size: 1.25rem;
+  font-weight: var(--pl-font-weight-bold);
+  line-height: 1.3;
+}
+
+.email {
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.colours {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding-top: 1.375rem;
+  border-top: 1px solid var(--pl-border-color);
+}

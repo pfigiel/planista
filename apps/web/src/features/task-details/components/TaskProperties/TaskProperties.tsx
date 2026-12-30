@@ -6,6 +6,8 @@ import { LabelChip } from '@/features/groups/components/LabelChip'
 import { ProjectName } from '@/features/groups/components/ProjectName'
 import { peopleQuery } from '@/features/people/api/people'
 import { LabelPicker, ProjectPicker } from '@/features/task-details/components/GroupPickers'
+import { RepeatField } from '@/features/task-details/components/RepeatField'
+import { movedRepeatOf } from '@/features/task-details/utils/repeat-of'
 import type { Task, TaskChange } from '@/features/tasks/api/tasks'
 import { Assignee } from '@/features/tasks/components/Assignee'
 import { PriorityBars } from '@/features/tasks/components/PriorityBars'
@@ -40,6 +42,14 @@ export const TaskProperties = ({ task, lookups, onChange, onStatusChange }: Prop
   const parent = task.parentId === null ? undefined : lookups.tasks.get(task.parentId)
   const project = parent?.projectId == null ? undefined : lookups.projects.get(parent.projectId)
   const person = task.assigneeId === null ? undefined : lookups.people.get(task.assigneeId)
+
+  // A repeating task always has a deadline, and its schedule moves with it.
+  const changeDeadline = (deadline: string | null) =>
+    onChange(
+      deadline === null || task.repeat === null
+        ? { deadline }
+        : { deadline, repeat: movedRepeatOf(task.repeat, deadline) },
+    )
 
   const row = (caption: string, field: ReactNode) => (
     <div className={classes.row}>
@@ -110,8 +120,8 @@ export const TaskProperties = ({ task, lookups, onChange, onStatusChange }: Prop
           label={t('taskDetails.deadline')}
           value={task.deadline}
           text={task.deadline === null ? t('taskDetails.noDeadline') : formatDay(task.deadline)}
-          clearLabel={t('taskDetails.clearDeadline')}
-          onChange={(deadline) => onChange({ deadline })}
+          clearLabel={task.repeat === null ? t('taskDetails.clearDeadline') : undefined}
+          onChange={changeDeadline}
         />,
       )}
       {parent === undefined ? (
@@ -130,6 +140,15 @@ export const TaskProperties = ({ task, lookups, onChange, onStatusChange }: Prop
               labelIds={task.labelIds}
               labelClassName={classes.hiddenLabel}
               onChange={(labelIds) => onChange({ labelIds })}
+            />,
+          )}
+          {row(
+            t('taskDetails.repeat.label'),
+            <RepeatField
+              repeat={task.repeat}
+              deadline={task.deadline}
+              labelClassName={classes.hiddenLabel}
+              onChange={(repeat, deadline) => onChange({ repeat, ...(deadline && { deadline }) })}
             />,
           )}
         </>

@@ -1,0 +1,18 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-sm);
+  min-width: 0;
+}
+
+.line {
+  display: flex;
+  gap: var(--pl-spacing-sm);
+  align-items: center;
+  font-size: var(--pl-text-font-size-sm);
+}
+
+.unit {
+  flex: 1;
+  min-width: 0;
+}

@@ -44,5 +44,34 @@
   },
   "newLabel": "Nowe zadanie",
   "createTask": "Utwórz zadanie",
-  "removeSubtask": "Usuń podzadanie {{title}}"
+  "removeSubtask": "Usuń podzadanie {{title}}",
+  "repeat": {
+    "label": "Powtarzanie",
+    "never": "Nie powtarza się",
+    "daily": "Codziennie",
+    "weekly": "W wybrane dni",
+    "monthly": "Co miesiąc",
+    "yearly": "Co rok",
+    "interval": "Co jakiś czas",
+    "weekdays": "Dni tygodnia",
+    "day": "Dzień miesiąca",
+    "ofMonth": "dnia miesiąca",
+    "every": "Co",
+    "count": "Liczba",
+    "unit": "Jednostka",
+    "units": {
+      "day_one": "dzień",
+      "day_few": "dni",
+      "day_many": "dni",
+      "day_other": "dnia",
+      "week_one": "tydzień",
+      "week_few": "tygodnie",
+      "week_many": "tygodni",
+      "week_other": "tygodnia",
+      "month_one": "miesiąc",
+      "month_few": "miesiące",
+      "month_many": "miesięcy",
+      "month_other": "miesiąca"
+    }
+  }
 }

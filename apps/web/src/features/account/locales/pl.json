@@ -1,3 +1,16 @@
 {
-  "title": "Szczegóły konta"
+  "title": "Szczegóły konta",
+  "colour": "Kolor awatara",
+  "colours": [
+    "Fioletowy",
+    "Bordowy",
+    "Różowy",
+    "Pomarańczowy",
+    "Żółty",
+    "Zielony",
+    "Turkusowy",
+    "Błękitny",
+    "Niebieski",
+    "Grafitowy"
+  ]
 }
