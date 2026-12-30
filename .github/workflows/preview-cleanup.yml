@@ -1,0 +1,38 @@
+name: preview cleanup
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    name: delete the preview
+    runs-on: ubuntu-latest
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      BRANCH: pr-${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # Deleting the database branch takes the preview API deployed on it along.
+      - run: |
+          if pnpm --silent neon branches get "$BRANCH" --project-id "$NEON_PROJECT_ID" >/dev/null 2>&1; then
+            pnpm --silent neon branches delete "$BRANCH" --project-id "$NEON_PROJECT_ID"
+          fi
+      # Through the REST API, as in ci.yml, which deletes an alias by its ID rather than its name. A pull
+      # request closed before its first preview deployed has no alias, which the lookup answers with 404.
+      - run: |
+          api="https://api.vercel.com"
+          auth="Authorization: Bearer $VERCEL_TOKEN"
+          origin=${{ vars.WEB_ORIGIN }}
+          host=${origin#https://}
+          alias=${host%.vercel.app}-$BRANCH.vercel.app
+          response=$(curl -sS -w '\n%{http_code}' -H "$auth" "$api/v4/aliases/$alias?teamId=$VERCEL_ORG_ID")
+          status=${response##*$'\n'}
+          [ "$status" = 404 ] && exit 0
+          [ "$status" = 200 ]
+          uid=$(node -p "JSON.parse(process.argv[1]).uid" "${response%$'\n'*}")
+          curl -fsS -X DELETE -H "$auth" "$api/v2/aliases/$uid?teamId=$VERCEL_ORG_ID" >/dev/null

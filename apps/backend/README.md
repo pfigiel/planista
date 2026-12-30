@@ -1,0 +1,56 @@
+# @planista/backend
+
+The API: [Hono](https://hono.dev) over Postgres through [Drizzle](https://orm.drizzle.team), run on
+Node locally and as a [Neon](https://neon.com) Function in production.
+
+`src/app.ts` is the app. `src/main.ts` serves it with `@hono/node-server` on `PORT`, 3000 unless
+set; `src/function.ts` hands it to Neon, configured in `neon.ts`. Every route sits under `/api`:
+`GET http://localhost:3000/api/health` answers `{ "status": "ok" }` once the database does.
+
+`src/db` connects to `DATABASE_URL`, and each domain declares its tables in `db/*-table.ts`. Locally
+`pnpm dev` starts Postgres from `compose.yaml`, on port 5442 (the e2e suite's on 5443), and reads
+`.env.development`; Neon supplies `DATABASE_URL` in production.
+
+## Auth
+
+[Better Auth](https://better-auth.com), run inside this API rather than as a hosted service, so
+users live in our own Postgres. It offers email and password only. `src/auth/auth-server.ts`
+configures it, `src/auth/db` holds its tables, and every route under `/api/auth` is its own.
+
+Sign-up is turned off in Better Auth itself, so `/api/auth/sign-up/email` refuses everyone. The app
+sends no email, so there is no email confirmation or password reset either.
+
+### Accounts
+
+Accounts are made in advance, and passwords changed, by the developer with one script:
+
+```sh
+pnpm account:set --email ada@example.com --password '…' --name Ada   # creates the account
+pnpm account:set --email ada@example.com --password '…'              # changes its password
+```
+
+It reads `.env.development`, so it works on the local database as it is. For a deployed database,
+pass that database's `DATABASE_URL` in front of it. Changing a password signs that person out
+everywhere.
+
+### Origins
+
+The browser never calls this API across origins. The web app proxies `/api` to it — Vite in
+development, a rewrite in `apps/web/vercel.ts` once deployed — so the session cookie belongs to the
+web app's origin and is first-party, which Safari insists on. That is also why the API has no CORS,
+and why `WEB_ORIGIN`, the web app's address, is the base URL Better Auth signs in on.
+
+| Variable             | What it is                                                        |
+| -------------------- | ----------------------------------------------------------------- |
+| `WEB_ORIGIN`         | The web app's address, through which the browser reaches this API |
+| `BETTER_AUTH_SECRET` | Signs sessions; changing it signs everyone out                    |
+
+Locally `.env.development` holds a secret of its own; `pnpm setup:auth` sets the deployed one.
+
+## Migrations
+
+1. Change a table, then run `pnpm db:generate --name <what-changes>` here to write the SQL into
+   `drizzle/`, and commit it.
+2. `pnpm dev` applies it locally; CI applies it to Neon before deploying the API.
+
+Generated SQL can be edited before it is committed.

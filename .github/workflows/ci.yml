@@ -1,0 +1,129 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+# A new push supersedes the run before it, deploy included.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static:
+    name: static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm lint:css
+      - run: pnpm type:check
+      - run: pnpm knip
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+  e2e:
+    name: end-to-end tests
+    needs: [static, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm --filter @planista/e2e exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-traces
+          path: apps/e2e/test-results
+          retention-days: 7
+  deploy-api:
+    name: deploy the API
+    needs: e2e
+    runs-on: ubuntu-latest
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
+      # A pull request gets a database branch of its own, copied from main and deleted on close.
+      BRANCH:
+        ${{ github.event_name == 'push' && 'main' || format('pr-{0}',
+        github.event.pull_request.number) }}
+    outputs:
+      api-origin: ${{ steps.url.outputs.api-origin }}
+      web-origin: ${{ steps.origin.outputs.web-origin }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # shortcut: assumes production is on vercel.app; a custom domain needs another preview host.
+      - id: origin
+        run: |
+          origin=${{ vars.WEB_ORIGIN }}
+          [ "$BRANCH" = main ] || origin=${origin%.vercel.app}-$BRANCH.vercel.app
+          echo "web-origin=$origin" >> "$GITHUB_OUTPUT"
+      - run:
+          pnpm --silent neon branches get "$BRANCH" --project-id "$NEON_PROJECT_ID" >/dev/null 2>&1
+          || pnpm --silent neon branches create --name "$BRANCH" --parent main --project-id
+          "$NEON_PROJECT_ID"
+      - name: migrate the database
+        run: |
+          DATABASE_URL=$(pnpm --silent neon connection-string "$BRANCH" --project-id "$NEON_PROJECT_ID")
+          echo "::add-mask::$DATABASE_URL"
+          DATABASE_URL="$DATABASE_URL" pnpm --filter @planista/backend db:migrate
+      - run:
+          pnpm --silent neon deploy --config apps/backend/neon.ts --branch "$BRANCH" --project-id
+          "$NEON_PROJECT_ID" --yes --no-env-pull
+        env:
+          WEB_ORIGIN: ${{ steps.origin.outputs.web-origin }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+      - id: url
+        run: |
+          origin=$(pnpm --silent neon functions get api --branch "$BRANCH" --project-id "$NEON_PROJECT_ID" -o json |
+            node -p "new URL(JSON.parse(require('fs').readFileSync(0)).invocation_url).origin")
+          echo "api-origin=$origin" >> "$GITHUB_OUTPUT"
+  deploy-web:
+    name: deploy the web app
+    needs: deploy-api
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      TARGET: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+      PROD: ${{ github.event_name == 'push' && '--prod' || '' }}
+      # vercel.ts rewrites /api to it.
+      API_ORIGIN: ${{ needs.deploy-api.outputs.api-origin }}
+      WEB_ORIGIN: ${{ needs.deploy-api.outputs.web-origin }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm --silent vercel pull --yes --environment "$TARGET" --token "$VERCEL_TOKEN"
+      - run: pnpm --silent vercel build $PROD --token "$VERCEL_TOKEN"
+      - id: deploy
+        run:
+          echo "url=$(pnpm --silent vercel deploy --prebuilt $PROD --token "$VERCEL_TOKEN")" >>
+          "$GITHUB_OUTPUT"
+      # The preview's address must be known before it deploys, since the preview API only accepts it.
+      - if: github.event_name == 'pull_request'
+        run: |
+          # Through the REST API: the CLI's alias command needs the token's user, which a team token lacks.
+          api="https://api.vercel.com"
+          auth="Authorization: Bearer $VERCEL_TOKEN"
+          id=$(curl -fsS -H "$auth" "$api/v13/deployments/${URL#https://}?teamId=$VERCEL_ORG_ID" |
+            node -p "JSON.parse(require('fs').readFileSync(0)).id")
+          curl -fsS -X POST -H "$auth" -H "Content-Type: application/json" \
+            -d "{\"alias\": \"${WEB_ORIGIN#https://}\"}" \
+            "$api/v2/deployments/$id/aliases?teamId=$VERCEL_ORG_ID" >/dev/null
+          gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $WEB_ORIGIN"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.deploy.outputs.url }}

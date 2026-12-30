@@ -1,0 +1,24 @@
+# Named, since the folder name alone would share containers with any other project's apps/backend.
+name: planista
+services:
+  postgres:
+    # The major version Neon creates projects on.
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - 5442:5432
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 1s
+  # The e2e suite's own, so its data never mixes with what you build up in development.
+  postgres-e2e:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - 5443:5432
+    tmpfs: /var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 1s

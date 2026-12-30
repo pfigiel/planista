@@ -1,0 +1,4 @@
+{
+  "extends": "@planista/tsconfig/node.json",
+  "include": ["src", "scripts", "eslint.config.ts", "neon.ts", "drizzle.config.ts"]
+}

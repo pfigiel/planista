@@ -7,11 +7,11 @@ file only points to them.
 
 ## Resources
 
-| Resource                                                                          | What it holds                                                                                                                   |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| [Planista requirements, version one](https://claude.ai/artifact/LBYrJ3t6n19vxmaxLEvrja) | The spec (a Claude Doc). Everything in it is settled and is the source of truth for behaviour.                                  |
-| [Planista board](https://claude.ai/artifact/P7BP725Q7bFKjw1mXqVNMZ)                   | The designs (a Claude Design artifact): 38 artboards, desktop and mobile. The people, tasks, projects and labels are sample data. |
-| [anacrusis](https://github.com/pfigiel/anacrusis)                                  | The bootstrap project Planista starts from: workspace, tooling, coding standards, CI and deploys.                               |
+| Resource                                                                                | What it holds                                                                                                                     |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [Planista requirements, version one](https://claude.ai/artifact/LBYrJ3t6n19vxmaxLEvrja) | The spec (a Claude Doc). Everything in it is settled and is the source of truth for behaviour.                                    |
+| [Planista board](https://claude.ai/artifact/P7BP725Q7bFKjw1mXqVNMZ)                     | The designs (a Claude Design artifact): 38 artboards, desktop and mobile. The people, tasks, projects and labels are sample data. |
+| [anacrusis](https://github.com/pfigiel/anacrusis)                                       | The bootstrap project Planista starts from: workspace, tooling, coding standards, CI and deploys.                                 |
 
 Both claude.ai links open only for the account that owns them.
 
@@ -31,8 +31,8 @@ Both claude.ai links open only for the account that owns them.
 
 ## Tasks
 
-The order below follows dependencies. Tasks 4 to 15 can be reordered where they don't depend on
-each other.
+The order below follows dependencies. Tasks 4 to 15 can be reordered where they don't depend on each
+other.
 
 ### 1. Bootstrap from anacrusis
 
@@ -48,8 +48,8 @@ Polish only.
 ### 2. Sign-in and accounts
 
 - Better Auth with email and password only, with sign-up turned off in the auth settings
-- A login screen matching the designs: field validation, one shared error message, password
-  manager support, the eye icon
+- A login screen matching the designs: field validation, one shared error message, password manager
+  support, the eye icon
 - Sessions that last until sign-out
 - A developer script that creates accounts and sets passwords, since the app has no registration or
   password reset

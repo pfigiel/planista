@@ -1,0 +1,33 @@
+{
+  "name": "@planista/backend",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "docker compose up --wait --detach && drizzle-kit migrate && tsx watch --env-file=.env.development --env-file-if-exists=.env.local src/main.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "account:set": "tsx --env-file-if-exists=.env.development --env-file-if-exists=.env.local scripts/set-account.ts",
+    "lint": "eslint .",
+    "type:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.8",
+    "better-auth": "catalog:",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.18",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@planista/eslint-config": "workspace:*",
+    "@planista/tsconfig": "workspace:*",
+    "@neon/config": "1.14.17",
+    "@types/node": "catalog:",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "eslint": "catalog:",
+    "jiti": "catalog:",
+    "tsx": "4.23.15",
+    "typescript": "catalog:"
+  }
+}
