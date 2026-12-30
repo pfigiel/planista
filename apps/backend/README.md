@@ -50,6 +50,26 @@ and why `WEB_ORIGIN`, the web app's address, is the base URL Better Auth signs i
 
 Locally `.env.development` holds a secret of its own; `pnpm setup:auth` sets the deployed one.
 
+## API
+
+Every route sits behind `signedIn`, which answers 401 without a session. Requests are checked with
+[zod](https://zod.dev) through `validate` in `src/validation`, which answers 400 with
+`{ code: 'INVALID', issues }`. A rule a request breaks answers with its own `code`, such as
+`NAME_TAKEN` or `LOOP`, so the web app can say what went wrong.
+
+| Domain         | Routes                    | What it holds                                                                |
+| -------------- | ------------------------- | ---------------------------------------------------------------------------- |
+| `src/people`   | `/people`, `/people/me`   | Everyone's name and avatar colour; each person's own colour and sort         |
+| `src/settings` | `/settings`               | The shared Done setting, one row for everyone                                |
+| `src/groups`   | `/projects`, `/labels`    | Named groups with a colour the app assigns, unique whatever the case         |
+| `src/tasks`    | `/tasks`                  | Tasks and subtasks, their labels and repeat schedule                         |
+| `src/comments` | `/tasks/:taskId/comments` | Comments, which only their author changes                                    |
+| `src/links`    | `/tasks/:taskId/links`    | "Blocks" and "relates to" links, read from either task, never forming a loop |
+
+`GET /tasks` returns every task and subtask at once, with label ids and comment counts: two people's
+tasks are few, and the web app filters and sorts them. A subtask leaves its project, labels and
+repeat empty, since it takes them from its parent.
+
 ## Migrations
 
 1. Change a table, then run `pnpm db:generate --name <what-changes>` here to write the SQL into
