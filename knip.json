@@ -17,6 +17,10 @@
         "entry": ["src/routing/routeTree.gen.ts"]
       }
     },
+    // styles.css imports the font, and knip reads no CSS imports.
+    "packages/ui-kit": {
+      "ignoreDependencies": ["@fontsource-variable/onest"]
+    },
     "apps/backend": {
       "entry": ["src/main.ts", "src/function.ts", "neon.ts", "scripts/*.ts"]
     }

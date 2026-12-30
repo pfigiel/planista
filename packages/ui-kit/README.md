@@ -16,7 +16,12 @@ the root [CLAUDE.md](../../CLAUDE.md#design-tokens).
 
 `UiProvider` is the only provider an app mounts. The theme is fixed: `src/theme/tokens.ts` holds
 every token, and `UiProvider` resolves them into the `--pl-*` custom properties stylesheets read.
-There is one colour scheme, light, whatever the system prefers.
+There is one colour scheme, light, whatever the system prefers. The font is Onest, bundled from
+`@fontsource-variable/onest` rather than loaded from Google, and `globals.css` draws one focus ring
+for every control.
+
+The `desktop` mixin in `src/mixins.css` holds the one breakpoint, since a custom property cannot
+reach a media query.
 
 ## Stylesheets
 

@@ -1,0 +1,44 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--pl-spacing-xs) * 1.5);
+}
+
+.label {
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
+.input {
+  --input-height: var(--pl-input-height);
+  --input-radius: var(--pl-radius-sm);
+  --input-bd: var(--pl-input-border-color-default);
+  --input-bg: var(--pl-input-background-color);
+  --input-color: var(--pl-text-color-default);
+  --input-fz: var(--pl-text-font-size-md);
+  --input-padding-x: 0.875rem;
+
+  @mixin transition;
+
+  transition-property: border-color;
+
+  @media (hover: hover) {
+    &:hover {
+      --input-bd: var(--pl-input-border-color-hover);
+    }
+  }
+
+  &[data-error] {
+    --input-bd: var(--pl-danger-color-default);
+  }
+}
+
+/* Room for an icon button at the end, such as the password field's eye. */
+.section {
+  --input-right-section-width: calc(var(--pl-icon-button-size) + 0.375rem);
+}
+
+.error {
+  color: var(--pl-danger-color-default);
+  font-size: var(--pl-text-font-size-sm);
+}

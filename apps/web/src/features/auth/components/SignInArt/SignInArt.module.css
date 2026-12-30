@@ -1,0 +1,26 @@
+.desktop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mirrored, so the bars lean towards the logo on the left. */
+.mobile {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6.375rem;
+  transform: scaleX(-1);
+}
+
+@each $tone in dark, muted, light, pink, white {
+  .$(tone) {
+    fill: var(--pl-brand-color-$(tone));
+  }
+}
+
+.accent {
+  fill: var(--pl-accent-color-default);
+}
