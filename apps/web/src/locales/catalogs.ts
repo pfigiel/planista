@@ -1,6 +1,7 @@
 import accountPl from '@/features/account/locales/pl.json'
 import authPl from '@/features/auth/locales/pl.json'
 import boardPl from '@/features/board/locales/pl.json'
+import commentsPl from '@/features/comments/locales/pl.json'
 import filtersPl from '@/features/filters/locales/pl.json'
 import groupsPl from '@/features/groups/locales/pl.json'
 import linksPl from '@/features/links/locales/pl.json'
@@ -15,6 +16,7 @@ const pl = {
   account: accountPl,
   auth: authPl,
   board: boardPl,
+  comments: commentsPl,
   filters: filtersPl,
   groups: groupsPl,
   links: linksPl,

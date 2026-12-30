@@ -1,0 +1,15 @@
+{
+  "title": "Komentarze",
+  "new": "Nowy komentarz",
+  "placeholder": "Napisz komentarz",
+  "add": "Dodaj komentarz",
+  "edit": "Edytuj komentarz",
+  "editAction": "Edytuj",
+  "deleteAction": "Usuń",
+  "save": "Zapisz",
+  "delete": {
+    "title": "Usunąć komentarz?",
+    "text": "Tego nie da się cofnąć.",
+    "yes": "Usuń"
+  }
+}
