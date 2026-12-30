@@ -7,7 +7,6 @@ import { ProjectName } from '@/features/groups/components/ProjectName'
 import { peopleQuery } from '@/features/people/api/people'
 import { LabelPicker, ProjectPicker } from '@/features/task-details/components/GroupPickers'
 import type { Task, TaskChange } from '@/features/tasks/api/tasks'
-import { useChangeTask } from '@/features/tasks/api/use-change-task'
 import { Assignee } from '@/features/tasks/components/Assignee'
 import { PriorityBars } from '@/features/tasks/components/PriorityBars'
 import {
@@ -16,7 +15,6 @@ import {
   type Priority,
   type Status,
 } from '@/features/tasks/constants/task-fields'
-import { useMoveTask } from '@/features/tasks/hooks/use-move-task'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import { dayOf } from '@/features/tasks/utils/day-of'
 import { formatDay } from '@/locales/format-day'
@@ -31,19 +29,17 @@ const priorities = (Object.keys(priorityRanks) as Priority[]).reverse()
 type Props = {
   task: Task
   lookups: TaskLookups
+  onChange: (change: TaskChange) => void
+  onStatusChange: (status: Status) => void
 }
 
 /** The task's fields, each saved the moment it changes. */
-export const TaskProperties = ({ task, lookups }: Props) => {
+export const TaskProperties = ({ task, lookups, onChange, onStatusChange }: Props) => {
   const { t } = useTranslation()
   const { data: people } = useSuspenseQuery(peopleQuery)
-  const changeTask = useChangeTask()
-  const moveTask = useMoveTask()
   const parent = task.parentId === null ? undefined : lookups.tasks.get(task.parentId)
   const project = parent?.projectId == null ? undefined : lookups.projects.get(parent.projectId)
   const person = task.assigneeId === null ? undefined : lookups.people.get(task.assigneeId)
-
-  const change = (taskChange: TaskChange) => changeTask.mutate({ id: task.id, change: taskChange })
 
   const row = (caption: string, field: ReactNode) => (
     <div className={classes.row}>
@@ -67,7 +63,7 @@ export const TaskProperties = ({ task, lookups }: Props) => {
           value={task.status}
           classNames={{ label: classes.hiddenLabel }}
           // Only the statuses above can come back.
-          onChange={(status) => void moveTask(task, status as Status)}
+          onChange={(status) => onStatusChange(status as Status)}
         />,
       )}
       {task.status === 'done' && task.finishedAt !== null
@@ -90,7 +86,7 @@ export const TaskProperties = ({ task, lookups }: Props) => {
           value={task.assigneeId ?? nobody}
           icon={<Assignee person={person} />}
           classNames={{ label: classes.hiddenLabel, input: classes.withIcon }}
-          onChange={(id) => change({ assigneeId: id === nobody ? null : id })}
+          onChange={(id) => onChange({ assigneeId: id === nobody ? null : id })}
         />,
       )}
       {row(
@@ -105,7 +101,7 @@ export const TaskProperties = ({ task, lookups }: Props) => {
           icon={<PriorityBars priority={task.priority} finished={false} />}
           classNames={{ label: classes.hiddenLabel, input: classes.withIcon }}
           // Only the priorities above can come back.
-          onChange={(priority) => change({ priority: priority as Priority })}
+          onChange={(priority) => onChange({ priority: priority as Priority })}
         />,
       )}
       {row(
@@ -115,7 +111,7 @@ export const TaskProperties = ({ task, lookups }: Props) => {
           value={task.deadline}
           text={task.deadline === null ? t('taskDetails.noDeadline') : formatDay(task.deadline)}
           clearLabel={t('taskDetails.clearDeadline')}
-          onChange={(deadline) => change({ deadline })}
+          onChange={(deadline) => onChange({ deadline })}
         />,
       )}
       {parent === undefined ? (
@@ -125,7 +121,7 @@ export const TaskProperties = ({ task, lookups }: Props) => {
             <ProjectPicker
               projectId={task.projectId}
               labelClassName={classes.hiddenLabel}
-              onChange={(projectId) => change({ projectId })}
+              onChange={(projectId) => onChange({ projectId })}
             />,
           )}
           {row(
@@ -133,7 +129,7 @@ export const TaskProperties = ({ task, lookups }: Props) => {
             <LabelPicker
               labelIds={task.labelIds}
               labelClassName={classes.hiddenLabel}
-              onChange={(labelIds) => change({ labelIds })}
+              onChange={(labelIds) => onChange({ labelIds })}
             />,
           )}
         </>

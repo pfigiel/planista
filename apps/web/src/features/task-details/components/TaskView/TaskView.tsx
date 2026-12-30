@@ -1,16 +1,21 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Icon, IconButton, LinkButton, Textarea, useConfirm, useDesktop } from '@planista/ui-kit'
-import { CommentList } from '@/features/comments/components/CommentList'
-import { LinkList } from '@/features/links/components/LinkList'
+import { Icon, LinkButton, useConfirm } from '@planista/ui-kit'
+import { SavedComments } from '@/features/comments/components/SavedComments'
+import { SavedLinks } from '@/features/links/components/SavedLinks'
+import { DescriptionField } from '@/features/task-details/components/DescriptionField'
 import { SubtaskList } from '@/features/task-details/components/SubtaskList'
+import { SubtaskRow } from '@/features/task-details/components/SubtaskRow'
+import { TaskLayout } from '@/features/task-details/components/TaskLayout'
 import { TaskProperties } from '@/features/task-details/components/TaskProperties'
 import { TitleField } from '@/features/task-details/components/TitleField'
+import { useAddSubtask } from '@/features/task-details/hooks/use-add-subtask'
 import { useDeleteTask } from '@/features/task-details/hooks/use-delete-task'
-import type { Task } from '@/features/tasks/api/tasks'
+import type { Task, TaskChange } from '@/features/tasks/api/tasks'
 import { useChangeTask } from '@/features/tasks/api/use-change-task'
 import { TaskLink } from '@/features/tasks/components/TaskLink'
+import { useMoveTask } from '@/features/tasks/hooks/use-move-task'
 import { useTaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import { dayOf } from '@/features/tasks/utils/day-of'
 import classes from './TaskView.module.css'
@@ -22,23 +27,26 @@ type Props = {
   onClose: () => void
 }
 
-/** Everything about one task: its title and description, subtasks, and fields to the side. */
+/** A saved task: every field, subtask, link and comment saved the moment it changes. */
 export const TaskView = ({ task, label, onClose }: Props) => {
   const { t } = useTranslation()
-  const desktop = useDesktop()
   const navigate = useNavigate()
   const confirm = useConfirm()
   const lookups = useTaskLookups()
   const changeTask = useChangeTask()
+  const moveTask = useMoveTask()
   const deleteTask = useDeleteTask()
+  const addSubtask = useAddSubtask()
   const [description, setDescription] = useState(task.description)
+  const [pendingSubtask, setPendingSubtask] = useState('')
   const parent = task.parentId === null ? undefined : lookups.tasks.get(task.parentId)
-  const subtaskCount = lookups.subtasks.get(task.id)?.length ?? 0
+  const subtasks = lookups.subtasks.get(task.id) ?? []
   const today = dayOf(new Date())
 
+  const change = (taskChange: TaskChange) => changeTask.mutate({ id: task.id, change: taskChange })
+
   const saveDescription = () => {
-    if (description !== task.description)
-      changeTask.mutate({ id: task.id, change: { description } })
+    if (description !== task.description) change({ description })
   }
 
   const remove = async () => {
@@ -47,9 +55,9 @@ export const TaskView = ({ task, label, onClose }: Props) => {
         parent === undefined ? 'taskDetails.delete.title' : 'taskDetails.delete.subtaskTitle',
       ),
       text:
-        subtaskCount === 0
+        subtasks.length === 0
           ? t('taskDetails.delete.text')
-          : t('taskDetails.delete.withSubtasks', { count: subtaskCount }),
+          : t('taskDetails.delete.withSubtasks', { count: subtasks.length }),
       yes: t('taskDetails.delete.yes'),
       no: t('tasks.cancel'),
     })
@@ -68,73 +76,59 @@ export const TaskView = ({ task, label, onClose }: Props) => {
       })
   }
 
-  const main = (
-    <>
-      <section className={classes.section}>
-        <h3 className={classes.heading}>{t('taskDetails.description')}</h3>
-        <Textarea
-          label={t('taskDetails.description')}
-          hiddenLabel
-          placeholder={t('taskDetails.descriptionPlaceholder')}
-          value={description}
-          classNames={{ input: classes.description }}
-          onChange={setDescription}
-          onBlur={saveDescription}
-        />
-      </section>
-      {parent === undefined ? <SubtaskList task={task} lookups={lookups} today={today} /> : null}
-      <LinkList task={task} lookups={lookups} />
-      <CommentList taskId={task.id} lookups={lookups} />
-    </>
-  )
-
-  const properties = (
-    <>
-      <TaskProperties task={task} lookups={lookups} />
-      <div className={classes.danger}>
-        <LinkButton onClick={() => void remove()}>
-          <span className={classes.delete}>
-            <Icon name="trash" />
-            {t(parent === undefined ? 'taskDetails.delete.task' : 'taskDetails.delete.subtask')}
-          </span>
-        </LinkButton>
-      </div>
-    </>
-  )
-
-  const parentLink =
-    parent === undefined ? null : (
-      <TaskLink taskId={parent.id} className={classes.parent}>
-        <Icon name="subtask" />
-        <span className={classes.parentTitle}>{parent.title}</span>
-      </TaskLink>
-    )
-
-  if (!desktop)
-    return (
-      <main aria-label={label} className={classes.page}>
-        <div className={classes.top}>
-          <IconButton label={t('taskDetails.back')} icon="back" onClick={onClose} />
-          {parentLink}
-        </div>
-        <TitleField task={task} />
-        <div data-surface className={classes.card}>
-          {properties}
-        </div>
-        {main}
-      </main>
-    )
-
   return (
-    <div className={classes.window}>
-      <div className={classes.main}>
-        {parentLink}
-        <TitleField task={task} />
-        {main}
-      </div>
-      <aside data-surface aria-label={t('taskDetails.properties')} className={classes.aside}>
-        {properties}
-      </aside>
-    </div>
+    <TaskLayout
+      label={label}
+      top={
+        parent === undefined ? undefined : (
+          <TaskLink taskId={parent.id} className={classes.parent}>
+            <Icon name="subtask" />
+            <span className={classes.parentTitle}>{parent.title}</span>
+          </TaskLink>
+        )
+      }
+      title={<TitleField title={task.title} onSave={(title) => change({ title })} />}
+      main={
+        <>
+          <DescriptionField
+            value={description}
+            onChange={setDescription}
+            onBlur={saveDescription}
+          />
+          {parent === undefined ? (
+            <SubtaskList
+              progress={subtasks}
+              rows={subtasks.map((subtask) => (
+                <SubtaskRow key={subtask.id} subtask={subtask} lookups={lookups} today={today} />
+              ))}
+              pending={pendingSubtask}
+              onPendingChange={setPendingSubtask}
+              onAdd={(title) => addSubtask.mutate({ parentId: task.id, title })}
+            />
+          ) : null}
+          <SavedLinks task={task} lookups={lookups} />
+          <SavedComments taskId={task.id} lookups={lookups} />
+        </>
+      }
+      properties={
+        <>
+          <TaskProperties
+            task={task}
+            lookups={lookups}
+            onChange={change}
+            onStatusChange={(status) => void moveTask(task, status)}
+          />
+          <div className={classes.danger}>
+            <LinkButton onClick={() => void remove()}>
+              <span className={classes.delete}>
+                <Icon name="trash" />
+                {t(parent === undefined ? 'taskDetails.delete.task' : 'taskDetails.delete.subtask')}
+              </span>
+            </LinkButton>
+          </div>
+        </>
+      }
+      onClose={onClose}
+    />
   )
 }

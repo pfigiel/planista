@@ -4,6 +4,8 @@ import { Icon, useDisclosure } from '@planista/ui-kit'
 import { FiltersSheet } from '@/features/filters/components/FiltersSheet'
 import { useFilters } from '@/features/filters/contexts/filters-context'
 import { views } from '@/features/shell/constants/views'
+import { TaskLink } from '@/features/tasks/components/TaskLink'
+import { newTask } from '@/features/tasks/constants/new-task'
 import classes from './ViewBar.module.css'
 
 export const ViewBar = () => {
@@ -24,6 +26,12 @@ export const ViewBar = () => {
           {t(view.label)}
         </Link>
       ))}
+      <TaskLink taskId={newTask} className={classes.item}>
+        <span className={`${classes.pill} ${classes.add}`}>
+          <Icon name="plus" className={classes.icon} />
+        </span>
+        {t('shell.add')}
+      </TaskLink>
       {onView ? (
         <>
           <button type="button" className={classes.item} onClick={filtersSheet.open}>

@@ -1,12 +1,8 @@
-import { useSuspenseQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon, IconButton, LinkButton, SearchPicker, Select } from '@planista/ui-kit'
 import { RequestError } from '@/api/requests'
-import { linkKinds, linksQueryOf, type Link, type LinkKind } from '@/features/links/api/links'
-import { useRemoveLink } from '@/features/links/api/use-remove-link'
-import { useSaveLink } from '@/features/links/api/use-save-link'
-import type { Task } from '@/features/tasks/api/tasks'
+import { linkKinds, type Link, type LinkKind } from '@/features/links/api/links'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import classes from './LinkList.module.css'
 
@@ -17,29 +13,25 @@ const newRow = 'new'
 const refusals = ['LOOP', 'ALREADY_LINKED', 'PARENT_AND_SUBTASK'] as const
 
 type Props = {
-  task: Task
+  links: Link[]
+  /** Tasks the search leaves out besides those linked already: the task itself, its parent and
+   * subtasks. */
+  excludedIds: number[]
   lookups: TaskLookups
+  /** Saves a new link or a change to one, throwing a `RequestError` when the API refuses it. */
+  onSave: (kind: LinkKind, otherId: number, link: Link | undefined) => Promise<void>
+  onRemove: (link: Link) => void
 }
 
 /** The tasks this one blocks, is blocked by or relates to, each row changed or removed in place. */
-export const LinkList = ({ task, lookups }: Props) => {
+export const LinkList = ({ links, excludedIds, lookups, onSave, onRemove }: Props) => {
   const { t } = useTranslation()
-  const { data: links } = useSuspenseQuery(linksQueryOf(task.id))
-  const saveLink = useSaveLink()
-  const removeLink = useRemoveLink()
   const [adding, setAdding] = useState<LinkKind>()
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const linked = new Set(links.map((link) => link.taskId))
+  const excluded = new Set([...excludedIds, ...links.map((link) => link.taskId)])
 
-  // Leaves out the task itself, its parent and subtasks, and tasks it is linked to already.
   const options = [...lookups.tasks.values()]
-    .filter(
-      (other) =>
-        other.id !== task.id &&
-        other.id !== task.parentId &&
-        other.parentId !== task.id &&
-        !linked.has(other.id),
-    )
+    .filter((other) => !excluded.has(other.id))
     .sort(
       (a, b) =>
         Number(a.status === 'done') - Number(b.status === 'done') ||
@@ -53,7 +45,7 @@ export const LinkList = ({ task, lookups }: Props) => {
 
   const save = async (row: string, kind: LinkKind, otherId: number, link?: Link) => {
     try {
-      await saveLink.mutateAsync({ taskId: task.id, linkId: link?.id, kind, otherId })
+      await onSave(kind, otherId, link)
       setErrors(({ [row]: _saved, ...rest }) => rest)
 
       if (link === undefined) setAdding(undefined)
@@ -69,7 +61,7 @@ export const LinkList = ({ task, lookups }: Props) => {
   }
 
   const remove = (link: Link) => {
-    removeLink.mutate({ taskId: task.id, linkId: link.id })
+    onRemove(link)
     setErrors(({ [link.id]: _removed, ...rest }) => rest)
   }
 
