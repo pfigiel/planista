@@ -1,0 +1,21 @@
+.root {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--pl-avatar-size);
+  height: var(--pl-avatar-size);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--avatar-background);
+  color: var(--avatar-text);
+  font-size: 1.125rem;
+  font-weight: var(--pl-font-weight-bold);
+  line-height: 1;
+}
+
+@each $colour in 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 {
+  .colour$(colour) {
+    --avatar-background: var(--pl-avatar-$(colour)-background);
+    --avatar-text: var(--pl-avatar-$(colour)-text);
+  }
+}

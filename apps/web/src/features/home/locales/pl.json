@@ -1,8 +1,0 @@
-{
-  "title": "Planista",
-  "api": {
-    "checking": "Sprawdzanie API…",
-    "up": "API działa",
-    "down": "API nie odpowiada"
-  }
-}

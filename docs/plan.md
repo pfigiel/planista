@@ -70,11 +70,14 @@ Plus the base API for reading and changing them. Nothing may assume exactly two 
 
 ### 4. App shell and PWA
 
-- Header with the logo and avatar; the avatar menu (popup on desktop, bottom panel on mobile)
-- The mobile footer: Tablica, Lista, Dodaj and Filtry
-- Routing, including a web address for each task, where the back button closes the task
+- Header with the logo, the views and the avatar; the avatar menu (popup on desktop, bottom panel on
+  mobile)
+- The mobile footer with Tablica and Lista
+- Routes for the board, the list, account details and projects and labels
 - PWA manifest, icons and installability. Offline mode is not in version one.
-- Polish date formatting, such as “pon. 28 gru”, never relative words
+
+Each of the rest moved to the task that first uses it: Polish date formatting to 5, the Filtry
+button to 6, a web address for each task to 8, and “Nowe zadanie” and Dodaj to 11.
 
 Artboards: `Main`, `MenuDesktop`, `MenuMobile`
 
@@ -87,6 +90,7 @@ Artboards: `Main`, `MenuDesktop`, `MenuMobile`
 - The mobile board shows one column at a time and swipes between columns. Tapping a column's name
   jumps to any column.
 - The “Pokaż podzadania” toggle shows subtask cards.
+- Polish date formatting, such as “pon. 28 gru”, never relative words
 
 Artboards: `Main`, `BoardMobile`, `BoardMobileSubs`
 
@@ -98,7 +102,7 @@ Artboards: `Main`, `BoardMobile`, `BoardMobileSubs`
 - The shared Done window: none, 7, 14 or 30 days, or all
 - Column counts that cover only the cards shown
 - All of these shared between the board and the list. On mobile they sit in the Filtry panel, which
-  shows how many filters are active.
+  shows how many filters are active, opened from Filtry in the mobile footer.
 
 ### 7. List view
 
@@ -112,7 +116,8 @@ Artboards: `ListDesktop`, `ListMobile`, `ListMobileFiltered`, `ListMobileSubs`
 
 ### 8. Task details
 
-- Opens as a window over the view on desktop and as a full page on mobile
+- Opens as a window over the view on desktop and as a full page on mobile, at a web address of its
+  own, where the back button closes the task
 - Every field edits in place and saves on change. Title editing has the pencil and check icons and
   Escape restores the old title.
 - Pickers for labels (many) and a project (one). Typing a new name offers “Utwórz”, which is where
@@ -140,6 +145,7 @@ Artboards: `LinkDesktop`, `LinkMobile`
 
 ### 11. New task
 
+- Opened from “Nowe zadanie” in the desktop header and Dodaj in the mobile footer
 - The same view as task details, with “Utwórz zadanie” (and “Anuluj” on desktop)
 - Starting values come from the active filters
 - Nothing is saved until the task is created. The task is then saved with its subtasks, links and

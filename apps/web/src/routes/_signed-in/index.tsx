@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { HomeScreen } from '@/features/home/components/HomeScreen'
+import { BoardScreen } from '@/features/board/components/BoardScreen'
 
 export const Route = createFileRoute('/_signed-in/')({
-  component: HomeScreen,
+  component: BoardScreen,
 })

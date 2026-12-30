@@ -1,0 +1,6 @@
+.root {
+  display: flex;
+  gap: var(--pl-spacing-xs);
+  align-items: center;
+  margin-left: -0.875rem;
+}

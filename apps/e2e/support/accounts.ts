@@ -34,8 +34,8 @@ export const createAccount = async (name = 'Ada') => {
 }
 
 // Signed in through the API, for tests about something other than signing in.
-export const signIn = async (page: Page) => {
-  const email = await createAccount()
+export const signIn = async (page: Page, name?: string) => {
+  const email = await createAccount(name)
   const response = await page.request.post('/api/auth/sign-in/email', {
     data: { email, password },
     // Better Auth rejects a request without the origin it trusts, which a browser always sends.

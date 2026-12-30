@@ -1,11 +1,33 @@
 .root {
-  --app-shell-padding: var(--pl-spacing-lg);
+  --app-shell-padding: var(--pl-spacing-md);
+
+  @mixin desktop {
+    --app-shell-padding: var(--pl-spacing-lg);
+  }
 }
 
+/* A band of the brand's deep blue rather than a surface, the same whatever it sits above. */
 .header {
   display: flex;
-  gap: var(--pl-spacing-md);
+  gap: 0.625rem;
   align-items: center;
-  padding-inline: var(--pl-spacing-lg);
-  border-bottom-color: var(--pl-border-color);
+  padding-inline: var(--pl-spacing-md);
+  border: 0;
+  background-color: var(--pl-shell-header-background-color);
+  color: var(--pl-shell-header-text-color);
+
+  @mixin desktop {
+    gap: 1.25rem;
+    padding-inline: var(--pl-spacing-lg);
+  }
+}
+
+.footer {
+  display: flex;
+  padding: var(--pl-spacing-sm) var(--pl-spacing-sm) calc(0.875rem + env(safe-area-inset-bottom));
+  border-top-color: var(--pl-border-color);
+
+  @mixin desktop {
+    display: none;
+  }
 }

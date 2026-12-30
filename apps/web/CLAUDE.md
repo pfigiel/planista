@@ -35,7 +35,7 @@ routes ends up split across both.
 
 Take text a user reads from a message catalog, never from a literal in a component.
 
-- ✅ `t('home.title')`
+- ✅ `t('board.title')`
 - ❌ `'Hello, world'`
 
 Polish is the only locale; the catalogs make another language a set of files rather than a rewrite.
