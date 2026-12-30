@@ -1,0 +1,16 @@
+.root {
+  display: flex;
+  gap: 0.4375rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.folder {
+  display: flex;
+}
+
+@each $colour in 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 {
+  .colour$(colour) {
+    color: var(--pl-project-$(colour));
+  }
+}

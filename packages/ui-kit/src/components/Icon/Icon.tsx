@@ -26,6 +26,27 @@ const glyphs = {
   signOut: <path d="M6.5 2.5h-4v11h4M6 8h8M11 5l3 3-3 3" />,
   back: <path d="M13.5 8h-11M6.5 4l-4 4 4 4" />,
   close: <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />,
+  chevronDown: <path d="M3.5 6l4.5 4.5L12.5 6" />,
+  subtask: <path d="M3 2v7a2 2 0 0 0 2 2h7M9.5 8.5 12 11l-2.5 2.5" />,
+  // Filled rather than outlined, so it can carry a project's colour.
+  folder: (
+    <path
+      fill="currentColor"
+      stroke="none"
+      d="M1.5 3.5a1 1 0 0 1 1-1h3.6l1.6 1.8h5.8a1 1 0 0 1 1 1v7.2a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"
+    />
+  ),
+  calendar: (
+    <>
+      <rect x="2" y="3" width="12" height="11" rx="1.5" />
+      <path d="M2 6.5h12M5 1.5v3M11 1.5v3" />
+    </>
+  ),
+  check: <path d="M3 8.5l3.5 3.5L13 4.5" />,
+  repeat: (
+    <path d="M2.5 7V6a2 2 0 0 1 2-2h8M10.5 2l2 2-2 2M13.5 9v1a2 2 0 0 1-2 2h-8M5.5 14l-2-2 2-2" />
+  ),
+  comment: <path d="M2 3h12v8H7.5L4.5 13.5V11H2z" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof glyphs

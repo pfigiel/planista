@@ -1,0 +1,1 @@
+export { MobileBoard } from './MobileBoard'

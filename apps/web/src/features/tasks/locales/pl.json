@@ -1,0 +1,49 @@
+{
+  "status": {
+    "backlog": "Backlog",
+    "todo": "Do zrobienia",
+    "in_progress": "W toku",
+    "blocked": "Zablokowane",
+    "done": "Gotowe"
+  },
+  "priority": {
+    "low": "Niski priorytet",
+    "normal": "Normalny priorytet",
+    "high": "Wysoki priorytet"
+  },
+  "project": "Projekt",
+  "finished": "Ukończono",
+  "assigned": "Przypisane: {{name}}",
+  "unassigned": "Nieprzypisane",
+  "comments": "Komentarze: {{count}}",
+  "progress": "Ukończone podzadania: {{done}} z {{total}}",
+  "moreLabels": "Pozostałe etykiety: {{names}}",
+  "repeat": {
+    "daily": "Codziennie",
+    "yearly": "Co rok",
+    "monthly": "{{day}}. dnia miesiąca",
+    "weekly": {
+      "1": "W poniedziałki",
+      "2": "We wtorki",
+      "3": "W środy",
+      "4": "W czwartki",
+      "5": "W piątki",
+      "6": "W soboty",
+      "7": "W niedziele"
+    },
+    "every": {
+      "day_one": "Codziennie",
+      "day_few": "Co {{count}} dni",
+      "day_many": "Co {{count}} dni",
+      "day_other": "Co {{count}} dni",
+      "week_one": "Co tydzień",
+      "week_few": "Co {{count}} tygodnie",
+      "week_many": "Co {{count}} tygodni",
+      "week_other": "Co {{count}} tygodnia",
+      "month_one": "Co miesiąc",
+      "month_few": "Co {{count}} miesiące",
+      "month_many": "Co {{count}} miesięcy",
+      "month_other": "Co {{count}} miesiąca"
+    }
+  }
+}

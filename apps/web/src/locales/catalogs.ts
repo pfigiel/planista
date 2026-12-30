@@ -4,6 +4,7 @@ import boardPl from '@/features/board/locales/pl.json'
 import groupsPl from '@/features/groups/locales/pl.json'
 import listPl from '@/features/list/locales/pl.json'
 import shellPl from '@/features/shell/locales/pl.json'
+import tasksPl from '@/features/tasks/locales/pl.json'
 
 export const defaultLocale = 'pl'
 
@@ -14,6 +15,7 @@ const pl = {
   groups: groupsPl,
   list: listPl,
   shell: shellPl,
+  tasks: tasksPl,
 }
 
 export const catalogs = { pl }

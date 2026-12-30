@@ -102,7 +102,8 @@ Artboards: `Main`, `BoardMobile`, `BoardMobileSubs`
 - The shared Done window: none, 7, 14 or 30 days, or all
 - Column counts that cover only the cards shown
 - All of these shared between the board and the list. On mobile they sit in the Filtry panel, which
-  shows how many filters are active, opened from Filtry in the mobile footer.
+  shows how many filters are active, opened from Filtry in the mobile footer. The “Pokaż podzadania”
+  toggle sits there too on mobile.
 
 ### 7. List view
 

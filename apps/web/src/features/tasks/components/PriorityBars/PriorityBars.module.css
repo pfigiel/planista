@@ -1,0 +1,24 @@
+.root {
+  --priority-lit: var(--pl-priority-color-on);
+
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 3px;
+}
+
+.urgent {
+  --priority-lit: var(--pl-priority-color-high);
+}
+
+.bar {
+  width: 1rem;
+  height: 4px;
+  border-radius: 1px;
+  background-color: var(--pl-priority-color-off);
+}
+
+.lit {
+  background-color: var(--priority-lit);
+}

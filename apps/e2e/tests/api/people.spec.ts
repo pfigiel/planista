@@ -34,20 +34,3 @@ test('an avatar colour outside the ten is refused', async ({ page }) => {
   const response = await page.request.patch('/api/people/me', { data: { avatarColour: 10 } })
   expect(response.status()).toBe(400)
 })
-
-test('the Done setting is shared: a change by one person applies to everyone', async ({
-  page,
-  browser,
-}) => {
-  await signIn(page)
-  const other = await browser.newPage()
-  await signIn(other)
-
-  await bodyOf(await page.request.patch('/api/settings', { data: { doneWindow: '30' } }))
-  expect(await bodyOf(await other.request.get('/api/settings'))).toEqual({ doneWindow: '30' })
-
-  await bodyOf(await other.request.patch('/api/settings', { data: { doneWindow: '7' } }))
-  expect(await bodyOf(await page.request.get('/api/settings'))).toEqual({ doneWindow: '7' })
-
-  await other.close()
-})

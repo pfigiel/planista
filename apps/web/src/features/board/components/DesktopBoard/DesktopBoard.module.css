@@ -1,0 +1,51 @@
+.root {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(var(--pl-board-column-width-desktop), 1fr));
+  gap: 0.75rem;
+  overflow-x: auto;
+}
+
+.column {
+  @mixin transition;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0 var(--pl-spacing-sm) 0.75rem;
+  border-radius: var(--pl-radius-md);
+  background-color: var(--pl-board-column-background-color-default);
+  transition-property: background-color;
+}
+
+.over {
+  background-color: var(--pl-board-column-background-color-over);
+}
+
+.heading {
+  display: flex;
+  gap: var(--pl-spacing-sm);
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.75rem;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--pl-font-weight-bold);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.count {
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-label);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--pl-spacing-sm) 0.75rem;
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+}
