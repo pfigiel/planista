@@ -2,7 +2,6 @@
   display: flex;
   gap: 0.625rem;
   align-items: flex-start;
-  margin-left: -0.5625rem;
 }
 
 .field {
