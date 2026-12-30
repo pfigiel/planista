@@ -1,21 +1,28 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon, IconButton, Textarea } from '@planista/ui-kit'
-import type { Task } from '@/features/tasks/api/tasks'
-import { useChangeTask } from '@/features/tasks/api/use-change-task'
 import classes from './TitleField.module.css'
 
 type Props = {
-  task: Task
+  title: string
+  /** For a new task, which opens with its title being typed. */
+  startEditing?: boolean
+  /** Set from outside when a new task is created without a title. */
+  invalid?: boolean
+  onSave: (title: string) => void
 }
 
 /** The title, edited in place: Enter or the check saves it, Escape brings the old one back. */
-export const TitleField = ({ task }: Props) => {
+export const TitleField = ({
+  title: saved,
+  startEditing = false,
+  invalid = false,
+  onSave,
+}: Props) => {
   const { t } = useTranslation()
-  const changeTask = useChangeTask()
   const field = useRef<HTMLTextAreaElement>(null)
-  const [title, setTitle] = useState(task.title)
-  const [editing, setEditing] = useState(false)
+  const [title, setTitle] = useState(saved)
+  const [editing, setEditing] = useState(startEditing)
   const [empty, setEmpty] = useState(false)
 
   // Set when a key or the check has already dealt with the title, so leaving the field does not.
@@ -33,7 +40,7 @@ export const TitleField = ({ task }: Props) => {
     setEmpty(false)
     setTitle(trimmed)
 
-    if (trimmed !== task.title) changeTask.mutate({ id: task.id, change: { title: trimmed } })
+    if (trimmed !== saved) onSave(trimmed)
 
     return true
   }
@@ -49,7 +56,7 @@ export const TitleField = ({ task }: Props) => {
   }
 
   const restore = () => {
-    setTitle(task.title)
+    setTitle(saved)
     setEmpty(false)
     finish()
   }
@@ -71,7 +78,7 @@ export const TitleField = ({ task }: Props) => {
 
     if (handled.current) handled.current = false
     else if (title.trim() === '') {
-      setTitle(task.title)
+      setTitle(saved)
       setEmpty(false)
     } else commit()
   }
@@ -85,6 +92,7 @@ export const TitleField = ({ task }: Props) => {
           hiddenLabel
           placeholder={t('taskDetails.titlePlaceholder')}
           value={title}
+          focusOnMount={startEditing}
           classNames={{ input: classes.input }}
           className={classes.field}
           onChange={setTitle}
@@ -107,7 +115,7 @@ export const TitleField = ({ task }: Props) => {
           </button>
         )}
       </div>
-      {empty ? (
+      {empty || (invalid && title.trim() === '') ? (
         <p role="alert" className={classes.error}>
           {t('taskDetails.titleEmpty')}
         </p>

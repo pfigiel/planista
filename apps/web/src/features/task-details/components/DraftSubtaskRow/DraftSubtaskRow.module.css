@@ -1,0 +1,16 @@
+/* A row of a new task's subtask, which is only a title until the task is created. */
+.root {
+  display: flex;
+  gap: var(--pl-spacing-sm);
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 0.25rem 0 0.75rem;
+  border-bottom: 1px solid var(--pl-border-color);
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-medium);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import type { newTask } from '@/features/tasks/constants/new-task'
 
 type Props = {
-  taskId: number
+  /** A saved task's id, or `newTask` for one still to be written. */
+  taskId: number | typeof newTask
   className?: string
   children: ReactNode
 }

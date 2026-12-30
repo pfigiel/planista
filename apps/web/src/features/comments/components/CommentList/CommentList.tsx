@@ -3,8 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Avatar, Button, LinkButton, Textarea, useConfirm } from '@planista/ui-kit'
 import { sessionQuery } from '@/features/auth/api/session-query'
-import { commentsQueryOf, type Comment } from '@/features/comments/api/comments'
-import { useCommentActions } from '@/features/comments/api/use-comment-actions'
+import type { Comment } from '@/features/comments/api/comments'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import { dayOf } from '@/features/tasks/utils/day-of'
 import { formatDay } from '@/locales/format-day'
@@ -12,31 +11,42 @@ import { formatTime } from '@/locales/format-time'
 import classes from './CommentList.module.css'
 
 type Props = {
-  taskId: number
+  comments: Comment[]
   lookups: TaskLookups
+  /** What is typed in the new comment's field, kept by the caller: a new task saves it too. */
+  pending: string
+  onPendingChange: (pending: string) => void
+  onAdd: (body: string) => void
+  onChange: (id: number, body: string) => void
+  onRemove: (id: number) => void
 }
 
 /** A task's comments, oldest first; each person edits and deletes only their own. */
-export const CommentList = ({ taskId, lookups }: Props) => {
+export const CommentList = ({
+  comments,
+  lookups,
+  pending,
+  onPendingChange,
+  onAdd,
+  onChange,
+  onRemove,
+}: Props) => {
   const { t } = useTranslation()
   const confirm = useConfirm()
-  const { data: comments } = useSuspenseQuery(commentsQueryOf(taskId))
   const { data: session } = useSuspenseQuery(sessionQuery)
-  const { add, change, remove } = useCommentActions(taskId)
-  const [draft, setDraft] = useState('')
   const [editing, setEditing] = useState<{ id: number; body: string }>()
 
   const addComment = () => {
-    if (draft.trim() === '') return
+    if (pending.trim() === '') return
 
-    add.mutate(draft.trim())
-    setDraft('')
+    onAdd(pending.trim())
+    onPendingChange('')
   }
 
   const saveEdit = () => {
     if (editing === undefined || editing.body.trim() === '') return
 
-    change.mutate({ id: editing.id, body: editing.body.trim() })
+    onChange(editing.id, editing.body.trim())
     setEditing(undefined)
   }
 
@@ -49,7 +59,7 @@ export const CommentList = ({ taskId, lookups }: Props) => {
         no: t('tasks.cancel'),
       })
     )
-      remove.mutate(comment.id)
+      onRemove(comment.id)
   }
 
   const commentOf = (comment: Comment) => {
@@ -125,12 +135,14 @@ export const CommentList = ({ taskId, lookups }: Props) => {
               label={t('comments.new')}
               hiddenLabel
               placeholder={t('comments.placeholder')}
-              value={draft}
+              value={pending}
               className={classes.newField}
               classNames={{ input: classes.input }}
-              onChange={setDraft}
+              onChange={onPendingChange}
             />
-            {draft.trim() === '' ? null : <Button onClick={addComment}>{t('comments.add')}</Button>}
+            {pending.trim() === '' ? null : (
+              <Button onClick={addComment}>{t('comments.add')}</Button>
+            )}
           </div>
         </div>
       </div>

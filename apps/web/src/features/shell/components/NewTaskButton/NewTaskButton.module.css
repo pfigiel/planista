@@ -1,0 +1,24 @@
+.root {
+  @mixin transition;
+
+  display: none;
+  gap: var(--pl-spacing-sm);
+  align-items: center;
+  min-height: var(--pl-icon-button-size);
+  padding: 0 1.125rem;
+  border-radius: var(--pl-radius-sm);
+  background-color: var(--pl-accent-color-default);
+  color: var(--pl-accent-color-contrast);
+  font-size: var(--pl-text-font-size-md);
+  font-weight: var(--pl-font-weight-bold);
+  text-decoration: none;
+  transition-property: filter;
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+
+  @mixin desktop {
+    display: flex;
+  }
+}

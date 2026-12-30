@@ -53,7 +53,8 @@ export type TaskChange = Partial<
 export const changeTask = async (id: number, change: TaskChange) =>
   (await (await send(`${tasksUrl}/${id}`, json('PATCH', change))).json()) as Task
 
-export const createTask = async (task: TaskChange & Pick<Task, 'title' | 'parentId'>) =>
+/** A subtask names its parent; a main task leaves `parentId` out. */
+export const createTask = async (task: TaskChange & Pick<Task, 'title'> & { parentId?: number }) =>
   (await (await send(tasksUrl, json('POST', task))).json()) as Task
 
 export const deleteTask = async (id: number) => {

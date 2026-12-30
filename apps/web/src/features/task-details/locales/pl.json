@@ -41,5 +41,8 @@
     "withSubtasks_many": "Razem z nim znikną jego podzadania ({{count}}). Tego nie da się cofnąć.",
     "withSubtasks_other": "Razem z nim znikną jego podzadania ({{count}}). Tego nie da się cofnąć.",
     "yes": "Usuń"
-  }
+  },
+  "newLabel": "Nowe zadanie",
+  "createTask": "Utwórz zadanie",
+  "removeSubtask": "Usuń podzadanie {{title}}"
 }
