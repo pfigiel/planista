@@ -28,17 +28,21 @@ export const Modal = ({ opened, label, closeLabel, children, onClose }: Props) =
   }
 
   return (
-    <MantineModal.Root opened={opened} size="auto" closeOnEscape={false} onClose={onClose}>
-      <MantineModal.Overlay className={classes.overlay} />
-      <MantineModal.Content
-        aria-label={label}
-        className={classes.content}
-        onKeyDown={closeOnEscape}
-      >
+    <MantineModal.Root
+      opened={opened}
+      size="auto"
+      closeOnEscape={false}
+      // Through the root, which gives each part its own class; a part's `className` also reaches
+      // the inner wrapper Mantine positions the window with.
+      classNames={{ overlay: classes.overlay, content: classes.content, body: classes.body }}
+      onClose={onClose}
+    >
+      <MantineModal.Overlay />
+      <MantineModal.Content aria-label={label} onKeyDown={closeOnEscape}>
         <span className={classes.close}>
           <IconButton label={closeLabel} icon="close" onClick={onClose} />
         </span>
-        <MantineModal.Body className={classes.body}>{children}</MantineModal.Body>
+        <MantineModal.Body>{children}</MantineModal.Body>
       </MantineModal.Content>
     </MantineModal.Root>
   )

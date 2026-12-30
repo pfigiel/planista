@@ -76,6 +76,7 @@ test('deleting a label after confirming keeps its tasks and clears its filter', 
     .getByRole('button', { name: `Usuń: ${label.name}` })
     .click()
   const dialog = page.getByRole('dialog', { name: `Usunąć etykietę „${label.name}”?` })
+  await expect(dialog).toBeInViewport({ ratio: 1 })
   await expect(dialog).toContainText('Zadania z tą etykietą (1) zostaną, ale bez niej.')
   await dialog.getByRole('button', { name: 'Usuń' }).click()
 

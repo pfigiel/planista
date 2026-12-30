@@ -23,6 +23,8 @@ test.describe('on a wide screen', () => {
     await page.getByRole('link', { name: 'Nowe zadanie' }).click()
     const window = newTask(page)
 
+    await expect(window).toBeInViewport({ ratio: 1 })
+
     await expect(window.getByRole('textbox', { name: 'Tytuł' })).toBeFocused()
     await window.getByRole('button', { name: 'Utwórz zadanie' }).click()
     await expect(window.getByRole('alert')).toHaveText('Wpisz tytuł.')

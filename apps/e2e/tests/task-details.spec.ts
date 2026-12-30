@@ -18,6 +18,8 @@ test.describe('on a wide screen', () => {
     await page.getByRole('link', { name: task.title, exact: true }).click()
 
     await expect(details(page, task.title)).toBeVisible()
+    // Over the screen, not laid out somewhere below the board.
+    await expect(details(page, task.title)).toBeInViewport({ ratio: 1 })
     await expect(page).toHaveURL(new RegExp(`zadanie=${task.id}`))
 
     await page.goBack()
