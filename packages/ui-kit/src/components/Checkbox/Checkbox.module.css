@@ -1,0 +1,35 @@
+.root {
+  --checkbox-size: 1.375rem;
+  --checkbox-radius: var(--pl-radius-sm);
+  --checkbox-color: var(--pl-checkbox-checked-color);
+}
+
+.body {
+  align-items: center;
+  min-height: var(--pl-icon-button-size);
+}
+
+.input {
+  @mixin transition;
+
+  border: 1.5px solid var(--pl-input-border-color-default);
+  background-color: var(--pl-input-background-color);
+  cursor: pointer;
+  transition-property: background-color, border-color;
+
+  &:checked {
+    border-color: var(--pl-checkbox-checked-color);
+    background-color: var(--pl-checkbox-checked-color);
+  }
+}
+
+.icon {
+  color: var(--pl-checkbox-check-color);
+}
+
+.label {
+  padding-left: 0.625rem;
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-medium);
+  cursor: pointer;
+}

@@ -86,9 +86,52 @@ export const tokens = {
     border: { color: '#AFC1CB' },
     shadow: '0 0 0 1px #AFC1CB, 0 10px 28px rgb(20 39 47 / 25%)',
     overlay: { color: 'rgb(20 39 47 / 55%)' },
+    current: { background: { color: '#DDE7EC' } },
   },
+  checkbox: { checked: { color: '#2B5C75' }, check: { color: '#FFFFFF' } },
   /** A single column of fields, such as sign-in, and the column a screen's content reads in. */
   column: { width: { narrow: '23.75rem', wide: '40rem' } },
+  /** A column of the board: its least width side by side, its width one at a time on a phone, and
+   * the colour it turns while a card is dragged over it. */
+  board: {
+    column: {
+      width: { desktop: '14rem', mobile: '20.625rem' },
+      background: { color: { default: '#DDE7EC', over: '#BCD2DC' } },
+    },
+  },
+  card: { shadow: '0 1px 2px rgb(20 39 47 / 12%), 0 3px 8px rgb(20 39 47 / 12%)' },
+  /** Three bars, lit up to the task's priority; red only for an open task of high priority. */
+  priority: { color: { on: '#4A7186', high: '#C2211B', off: '#D5E0E6' } },
+  progress: { color: { done: '#2B5C75', open: '#CBD9E0' } },
+  /** The empty circle standing in for an avatar when nobody is assigned. */
+  unassigned: { border: { color: '#6F8894' } },
+  /** The spec's palettes, in the order the API hands them out; a group stores which one it has. */
+  project: {
+    0: '#B87400',
+    1: '#5F8A35',
+    2: '#7A5BB5',
+    3: '#C2527A',
+    4: '#2E8C86',
+    5: '#3B78B8',
+    6: '#A4622F',
+    7: '#2B4C9B',
+    8: '#7B3B63',
+    9: '#4A5A63',
+  },
+  label: {
+    0: { background: '#D3EBD9', text: '#1D4A2B' },
+    1: { background: '#D6E4FA', text: '#1F3F73' },
+    2: { background: '#E6DCF5', text: '#47307A' },
+    3: { background: '#CBEAE8', text: '#134E4A' },
+    4: { background: '#E4EFC0', text: '#41520F' },
+    5: { background: '#D9E0E4', text: '#2E3F48' },
+    6: { background: '#FBDDC8', text: '#6B3410' },
+    7: { background: '#F9D6E3', text: '#74203F' },
+    8: { background: '#F6E3A8', text: '#54400A' },
+    9: { background: '#D2E6F2', text: '#1C4358' },
+    10: { background: '#F3D3C9', text: '#6A2A1A' },
+    11: { background: '#DAD7F2', text: '#37307A' },
+  },
   motion: { duration: '200ms', easing: 'ease' },
 } as const
 

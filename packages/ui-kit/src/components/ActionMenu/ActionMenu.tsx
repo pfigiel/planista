@@ -1,16 +1,15 @@
-import { Drawer, Menu, UnstyledButton } from '@mantine/core'
-import { useDisclosure, useMediaQuery } from '@mantine/hooks'
+import { Menu, UnstyledButton } from '@mantine/core'
+import { useDisclosure } from '@mantine/hooks'
 import { createContext, use, type ReactNode } from 'react'
+import { useDesktop } from '../../hooks/use-desktop'
 import { Icon, type IconName } from '../Icon'
+import { Sheet } from '../Sheet'
 import classes from './ActionMenu.module.css'
 
-// The `desktop` mixin's width, which a stylesheet cannot hand to script.
-const desktopQuery = '(min-width: 48em)'
+type SheetState = { close: () => void }
 
-type Sheet = { close: () => void }
-
-// Set inside the bottom panel, where an item is a button of its own rather than Mantine's menu item.
-const SheetContext = createContext<Sheet | null>(null)
+// Set inside the bottom panel, where an item is one of the panel's options rather than Mantine's menu item.
+const SheetContext = createContext<SheetState | null>(null)
 
 export type Props = {
   /** Names the button and the popup it opens. */
@@ -44,16 +43,15 @@ const Item = ({ icon, children, onClick }: ItemProps) => {
   }
 
   return (
-    <UnstyledButton data-surface className={classes.sheetItem} onClick={choose}>
-      <Icon name={icon} />
+    <Sheet.Option icon={icon} onClick={choose}>
       {children}
-    </UnstyledButton>
+    </Sheet.Option>
   )
 }
 
 /** A popup of actions on a wide screen, and a panel rising from the bottom on a phone. */
 const ActionMenuRoot = ({ label, title, closeLabel, trigger, children }: Props) => {
-  const desktop = useMediaQuery(desktopQuery, true, { getInitialValueInEffect: false })
+  const desktop = useDesktop()
   const [opened, sheet] = useDisclosure(false)
 
   if (desktop)
@@ -84,27 +82,9 @@ const ActionMenuRoot = ({ label, title, closeLabel, trigger, children }: Props) 
       >
         {trigger}
       </UnstyledButton>
-      <Drawer
-        opened={opened}
-        position="bottom"
-        size="auto"
-        title={title}
-        closeButtonProps={{
-          'aria-label': closeLabel,
-          icon: <Icon name="close" className={classes.closeIcon} />,
-        }}
-        classNames={{
-          overlay: classes.overlay,
-          content: classes.sheet,
-          header: classes.sheetHeader,
-          title: classes.sheetTitle,
-          close: classes.sheetClose,
-          body: classes.sheetBody,
-        }}
-        onClose={sheet.close}
-      >
+      <Sheet opened={opened} title={title} closeLabel={closeLabel} onClose={sheet.close}>
         <SheetContext value={{ close: sheet.close }}>{children}</SheetContext>
-      </Drawer>
+      </Sheet>
     </>
   )
 }
