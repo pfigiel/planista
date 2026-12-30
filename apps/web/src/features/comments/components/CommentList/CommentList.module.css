@@ -89,9 +89,10 @@
 }
 
 .input {
+  --input-bd: var(--pl-menu-border-color);
+
   min-height: var(--pl-icon-button-size);
   padding: 0.625rem 0.75rem;
-  border-color: var(--pl-menu-border-color);
   font-size: var(--pl-text-font-size-label);
   line-height: 1.45;
 }

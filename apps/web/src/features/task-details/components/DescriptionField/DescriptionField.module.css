@@ -12,9 +12,10 @@
 }
 
 .input {
+  --input-bd: var(--pl-menu-border-color);
+
   min-height: 4rem;
   padding: 0.625rem 0.75rem;
-  border-color: var(--pl-menu-border-color);
   font-size: var(--pl-text-font-size-md);
   line-height: 1.5;
 }

@@ -32,9 +32,8 @@
     border-color: var(--pl-input-border-color-hover);
   }
 
-  .input:focus-visible + & {
-    outline: var(--pl-focus-width) solid var(--pl-focus-color);
-    outline-offset: var(--pl-focus-offset);
+  .input:focus + & {
+    border-color: var(--pl-focus-color);
   }
 }
 

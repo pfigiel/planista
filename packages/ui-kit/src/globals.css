@@ -6,8 +6,9 @@ html {
   font-size: 100%;
 }
 
-/* One focus ring for every control, shown only for keyboard focus. */
-:focus-visible {
+/* One focus ring for every control, shown only for keyboard focus. A field that takes text shows
+   focus through its border instead, since a click into it counts as keyboard focus too. */
+:focus-visible:not(input:not([type='checkbox'], [type='radio']), textarea, select) {
   outline: var(--pl-focus-width) solid var(--pl-focus-color);
   outline-offset: var(--pl-focus-offset);
 }

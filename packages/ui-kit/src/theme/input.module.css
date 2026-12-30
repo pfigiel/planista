@@ -17,6 +17,7 @@
   --input-color: var(--pl-text-color-default);
   --input-fz: var(--pl-text-font-size-md);
   --input-padding-x: 0.875rem;
+  --input-bd-focus: var(--pl-focus-color);
 
   @mixin transition;
 
@@ -28,8 +29,15 @@
     }
   }
 
+  /* The border itself rather than `--input-bd`, which a screen may set for its own fields. */
+  &:focus,
+  &:focus-within {
+    border-color: var(--input-bd-focus);
+  }
+
   &[data-error] {
     --input-bd: var(--pl-danger-color-default);
+    --input-bd-focus: var(--pl-danger-color-default);
   }
 }
 
