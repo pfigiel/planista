@@ -14,8 +14,11 @@
 .input {
   @mixin transition;
 
+  /* As tall as its lines: the fields' shared height would leave room under a single one. */
+  --input-height: auto;
+  --input-bd: transparent;
+
   padding: 0.3125rem var(--pl-spacing-sm);
-  border-color: transparent;
   background-color: transparent;
   font-size: var(--pl-heading-font-size-md);
   font-weight: var(--pl-font-weight-bold);
@@ -24,11 +27,10 @@
   transition-property: border-color, background-color;
 
   &:hover {
-    border-color: var(--pl-border-color);
+    --input-bd: var(--pl-border-color);
   }
 
   &:focus {
-    border-color: var(--pl-input-border-color-hover);
     background-color: var(--pl-input-background-color);
   }
 
