@@ -1,0 +1,41 @@
+.root {
+  display: flex;
+  flex: 1;
+}
+
+.item {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.1875rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  color: var(--pl-text-color-default);
+  font-size: 0.8125rem;
+  font-weight: var(--pl-font-weight-semibold);
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pill {
+  @mixin transition;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.375rem;
+  height: 1.875rem;
+  border-radius: var(--pl-radius-sm);
+  transition-property: background-color;
+
+  .item[aria-current='page'] & {
+    background-color: var(--pl-shell-footer-active-background-color);
+  }
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}

@@ -1,0 +1,29 @@
+.root {
+  display: none;
+  flex: 1;
+  gap: var(--pl-spacing-xs);
+
+  @mixin desktop {
+    display: flex;
+  }
+}
+
+.tab {
+  @mixin transition;
+
+  display: flex;
+  gap: var(--pl-spacing-sm);
+  align-items: center;
+  min-height: var(--pl-icon-button-size);
+  padding-inline: var(--pl-spacing-md);
+  border-radius: var(--pl-radius-sm);
+  color: inherit;
+  font-size: var(--pl-text-font-size-md);
+  font-weight: var(--pl-font-weight-semibold);
+  text-decoration: none;
+  transition-property: background-color;
+
+  &[aria-current='page'] {
+    background-color: var(--pl-shell-header-active-background-color);
+  }
+}

@@ -16,9 +16,12 @@ Setup and commands are in the [workspace README](../../README.md); where a new f
 | `src/App.tsx`            | The providers every screen sits inside                                |
 | `src/routing/router.tsx` | The router                                                            |
 
-`src/features/shell` frames every screen in ui-kit's `AppShell`: a header over the content.
-`src/features/auth` signs people in and out; `src/features/home` is a placeholder home page, which
-asks the API's health check whether it is up, until the board replaces it.
+`src/features/auth` signs people in and out; `src/features/shell` frames every screen in ui-kit's
+`AppShell`: the header, the bar of views along the bottom on a phone and the account menu. `board`,
+`list`, `account` and `groups` hold one screen each, which later tasks fill in.
+
+The app installs as a PWA from `public/manifest.webmanifest`. Its icons in `public` are the logo's
+five bars on the brand's deep blue, rendered once to PNG; redraw them if the logo changes.
 
 ## Routing
 

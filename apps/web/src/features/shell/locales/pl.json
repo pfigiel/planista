@@ -1,3 +1,16 @@
 {
-  "name": "Planista"
+  "name": "Planista",
+  "views": {
+    "label": "Widoki",
+    "board": "Tablica",
+    "list": "Lista"
+  },
+  "account": {
+    "menu": "Menu konta",
+    "title": "Konto",
+    "details": "Szczegóły konta",
+    "groups": "Projekty i etykiety"
+  },
+  "back": "Wróć",
+  "close": "Zamknij"
 }

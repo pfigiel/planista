@@ -1,12 +1,18 @@
+import accountPl from '@/features/account/locales/pl.json'
 import authPl from '@/features/auth/locales/pl.json'
-import homePl from '@/features/home/locales/pl.json'
+import boardPl from '@/features/board/locales/pl.json'
+import groupsPl from '@/features/groups/locales/pl.json'
+import listPl from '@/features/list/locales/pl.json'
 import shellPl from '@/features/shell/locales/pl.json'
 
 export const defaultLocale = 'pl'
 
 const pl = {
+  account: accountPl,
   auth: authPl,
-  home: homePl,
+  board: boardPl,
+  groups: groupsPl,
+  list: listPl,
   shell: shellPl,
 }
 
