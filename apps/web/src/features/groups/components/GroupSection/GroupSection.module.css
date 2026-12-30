@@ -1,0 +1,22 @@
+.root {
+  overflow: hidden;
+  border-radius: var(--pl-radius-sm);
+  box-shadow: var(--pl-card-shadow);
+}
+
+.band {
+  padding: 0.75rem 1.25rem;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--pl-spacing-md) 1.25rem;
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+}

@@ -1,0 +1,13 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-md);
+  width: 100%;
+  max-width: var(--pl-column-width-wide);
+  margin: 0 auto;
+  padding: var(--pl-spacing-lg) var(--pl-spacing-md);
+
+  @mixin desktop {
+    padding: 1.75rem var(--pl-spacing-lg);
+  }
+}

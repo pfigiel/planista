@@ -1,3 +1,34 @@
 {
-  "title": "Projekty i etykiety"
+  "title": "Projekty i etykiety",
+  "name": "Nazwa",
+  "save": "Zatwierdź",
+  "edit": "Edytuj: {{name}}",
+  "deleteLabel": "Usuń: {{name}}",
+  "delete": "Usuń",
+  "taskCount_one": "{{count}} zadanie",
+  "taskCount_few": "{{count}} zadania",
+  "taskCount_many": "{{count}} zadań",
+  "taskCount_other": "{{count}} zadania",
+  "projects": {
+    "title": "Projekty",
+    "empty": "Nie ma żadnych projektów. Nowy dodasz w polu „Projekt” w zadaniu.",
+    "taken": "Taki projekt już istnieje.",
+    "deleteTitle": "Usunąć projekt „{{name}}”?",
+    "deleteText_zero": "Żadne zadanie nie należy do tego projektu. Tego nie da się cofnąć.",
+    "deleteText_one": "Zadania z tego projektu ({{count}}) zostaną, ale bez projektu. Tego nie da się cofnąć.",
+    "deleteText_few": "Zadania z tego projektu ({{count}}) zostaną, ale bez projektu. Tego nie da się cofnąć.",
+    "deleteText_many": "Zadania z tego projektu ({{count}}) zostaną, ale bez projektu. Tego nie da się cofnąć.",
+    "deleteText_other": "Zadania z tego projektu ({{count}}) zostaną, ale bez projektu. Tego nie da się cofnąć."
+  },
+  "labels": {
+    "title": "Etykiety",
+    "empty": "Nie ma żadnych etykiet. Nową dodasz w polu „Etykiety” w zadaniu.",
+    "taken": "Taka etykieta już istnieje.",
+    "deleteTitle": "Usunąć etykietę „{{name}}”?",
+    "deleteText_zero": "Żadne zadanie nie ma tej etykiety. Tego nie da się cofnąć.",
+    "deleteText_one": "Zadania z tą etykietą ({{count}}) zostaną, ale bez niej. Tego nie da się cofnąć.",
+    "deleteText_few": "Zadania z tą etykietą ({{count}}) zostaną, ale bez niej. Tego nie da się cofnąć.",
+    "deleteText_many": "Zadania z tą etykietą ({{count}}) zostaną, ale bez niej. Tego nie da się cofnąć.",
+    "deleteText_other": "Zadania z tą etykietą ({{count}}) zostaną, ale bez niej. Tego nie da się cofnąć."
+  }
 }

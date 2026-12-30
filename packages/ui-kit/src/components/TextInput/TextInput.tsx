@@ -1,28 +1,40 @@
 import { TextInput as MantineTextInput } from '@mantine/core'
+import type { KeyboardEvent } from 'react'
 
 export type Props = {
   label: string
+  /** Read out instead of shown, where what surrounds the field already names it. */
+  hiddenLabel?: boolean
   className?: string
   type?: 'text' | 'email'
   autoComplete?: string
   readOnly?: boolean
+  /** Focused as it appears, for a field the person opened to type into. */
+  focusOnMount?: boolean
   error?: string
   value: string
   onChange?: (value: string) => void
+  onBlur?: () => void
+  onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void
 }
 
 export const TextInput = ({
   label,
+  hiddenLabel = false,
   className,
   type = 'text',
   autoComplete,
   readOnly,
+  focusOnMount,
   error,
   value,
   onChange,
+  onBlur,
+  onKeyDown,
 }: Props) => (
   <MantineTextInput
-    label={label}
+    label={hiddenLabel ? undefined : label}
+    aria-label={hiddenLabel ? label : undefined}
     className={className}
     type={type}
     autoComplete={autoComplete}
@@ -31,8 +43,14 @@ export const TextInput = ({
     spellCheck={type === 'email' ? false : undefined}
     inputMode={type === 'email' ? 'email' : undefined}
     readOnly={readOnly}
+    // eslint-disable-next-line jsx-a11y/no-autofocus -- only where the person just asked for the field
+    autoFocus={focusOnMount}
     error={error}
+    // Announced as it appears, like every other message about what was typed.
+    errorProps={{ role: 'alert' }}
     value={value}
     onChange={(event) => onChange?.(event.currentTarget.value)}
+    onBlur={onBlur}
+    onKeyDown={onKeyDown}
   />
 )
