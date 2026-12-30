@@ -1,0 +1,45 @@
+import { Modal as MantineModal } from '@mantine/core'
+import type { KeyboardEvent, ReactNode } from 'react'
+import { IconButton } from '../IconButton'
+import classes from './Modal.module.css'
+
+export type Props = {
+  opened: boolean
+  /** Read out as the window's name; the content shows its own heading. */
+  label: string
+  closeLabel: string
+  children: ReactNode
+  onClose: () => void
+}
+
+/** A large window over the page on a wide screen, closed by its button, Escape or the backdrop. */
+export const Modal = ({ opened, label, closeLabel, children, onClose }: Props) => {
+  // A field that uses Escape itself, such as one restoring what it held, prevents the default; a
+  // dropdown marks itself the way Mantine's own Escape handling expects.
+  const closeOnEscape = (event: KeyboardEvent) => {
+    const target = event.target as HTMLElement
+
+    if (
+      event.key === 'Escape' &&
+      !event.defaultPrevented &&
+      target.dataset.mantineStopPropagation !== 'true'
+    )
+      onClose()
+  }
+
+  return (
+    <MantineModal.Root opened={opened} size="auto" closeOnEscape={false} onClose={onClose}>
+      <MantineModal.Overlay className={classes.overlay} />
+      <MantineModal.Content
+        aria-label={label}
+        className={classes.content}
+        onKeyDown={closeOnEscape}
+      >
+        <span className={classes.close}>
+          <IconButton label={closeLabel} icon="close" onClick={onClose} />
+        </span>
+        <MantineModal.Body className={classes.body}>{children}</MantineModal.Body>
+      </MantineModal.Content>
+    </MantineModal.Root>
+  )
+}

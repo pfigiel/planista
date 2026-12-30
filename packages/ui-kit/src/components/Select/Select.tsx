@@ -1,4 +1,5 @@
 import { Select as MantineSelect, NativeSelect } from '@mantine/core'
+import type { ReactNode } from 'react'
 import { useDesktop } from '../../hooks/use-desktop'
 import { Icon } from '../Icon'
 import classes from './Select.module.css'
@@ -9,6 +10,8 @@ export type Props = {
   label: string
   options: Option[]
   value: string
+  /** Drawn before the value, such as the chosen person's avatar. */
+  icon?: ReactNode
   className?: string
   /** Slots for a call site that lays the field out differently, such as hiding the label. */
   classNames?: { label?: string; input?: string }
@@ -16,7 +19,7 @@ export type Props = {
 }
 
 /** A dropdown list on a wide screen, and the phone's own picker on a phone. */
-export const Select = ({ label, options, value, className, classNames, onChange }: Props) => {
+export const Select = ({ label, options, value, icon, className, classNames, onChange }: Props) => {
   const desktop = useDesktop()
 
   if (!desktop)
@@ -25,6 +28,7 @@ export const Select = ({ label, options, value, className, classNames, onChange 
         label={label}
         data={options}
         value={value}
+        leftSection={icon}
         className={className}
         classNames={classNames}
         onChange={(event) => onChange(event.currentTarget.value)}
@@ -36,6 +40,7 @@ export const Select = ({ label, options, value, className, classNames, onChange 
       label={label}
       data={options}
       value={value}
+      leftSection={icon}
       // Every option stands for something, "all" included, so choosing the current one keeps it.
       allowDeselect={false}
       withCheckIcon={false}

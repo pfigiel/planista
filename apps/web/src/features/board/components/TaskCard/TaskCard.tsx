@@ -10,6 +10,7 @@ import { StatusButton } from '@/features/tasks/components/StatusButton'
 import { SubtaskProgress } from '@/features/tasks/components/SubtaskProgress'
 import { TaskDay } from '@/features/tasks/components/TaskDay'
 import { TaskLabels } from '@/features/tasks/components/TaskLabels'
+import { TaskLink } from '@/features/tasks/components/TaskLink'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import { repeatTextOf } from '@/features/tasks/utils/repeat-text-of'
 import { shownDayOf } from '@/features/tasks/utils/shown-day-of'
@@ -71,7 +72,11 @@ export const TaskCard = ({
         </div>
       )}
       <div className={classes.top}>
-        <h3 className={classes.title}>{task.title}</h3>
+        <h3 className={classes.title}>
+          <TaskLink taskId={task.id} className={classes.open}>
+            {task.title}
+          </TaskLink>
+        </h3>
         <PriorityBars priority={task.priority} finished={task.status === 'done'} />
       </div>
       {project === undefined || parent !== undefined ? null : (

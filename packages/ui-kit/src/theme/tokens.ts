@@ -50,7 +50,7 @@ export const tokens = {
   icon: { button: { size: '2.75rem', hover: { background: { color: '#DFE8EC' } } } },
   focus: { color: '#3897B8', width: '3px', offset: '2px' },
   spacing: { xs: '0.25rem', sm: '0.5rem', md: '1rem', lg: '1.5rem', xl: '2rem', xxl: '3.5rem' },
-  radius: { sm: '0.375rem', md: '0.625rem', full: '9999px' },
+  radius: { sm: '0.375rem', md: '0.625rem', lg: '0.75rem', full: '9999px' },
   /** The dark band across the top, and the bar of views along the bottom on a phone. */
   shell: {
     header: {
@@ -88,6 +88,13 @@ export const tokens = {
     overlay: { color: 'rgb(20 39 47 / 55%)' },
     current: { background: { color: '#DDE7EC' } },
   },
+  /** A window over the page, and the smaller one asking to confirm an action. */
+  modal: {
+    width: '70rem',
+    overlay: { color: 'rgb(20 39 47 / 55%)' },
+    shadow: '0 18px 48px rgb(20 39 47 / 35%)',
+  },
+  confirm: { width: '25rem' },
   checkbox: { checked: { color: '#2B5C75' }, check: { color: '#FFFFFF' } },
   segmented: {
     track: { color: '#D5E0E6' },
@@ -123,6 +130,8 @@ export const tokens = {
     row: { height: { task: '3.875rem', subtask: '3.25rem' } },
     subtask: { background: { color: '#EAF1F4' } },
   },
+  /** A task's details: the width of the panel of fields beside it, and of each field's caption. */
+  task: { aside: { width: '24.5rem' }, caption: { width: '6rem' } },
   card: { shadow: '0 1px 2px rgb(20 39 47 / 12%), 0 3px 8px rgb(20 39 47 / 12%)' },
   /** Three bars, lit up to the task's priority; red only for an open task of high priority. */
   priority: { color: { on: '#4A7186', high: '#C2211B', off: '#D5E0E6' } },

@@ -13,6 +13,7 @@ export type Task = {
   id: number
   parentId: number | null
   title: string
+  description: string
   status: Status
   priority: Priority
   assigneeId: string | null
@@ -33,5 +34,28 @@ export const tasksQuery = queryOptions({
   queryFn: async () => (await (await send(tasksUrl)).json()) as Task[],
 })
 
-export const changeTask = async (id: number, change: Partial<Pick<Task, 'status'>>) =>
+/** What a person sets on a task; the rest the API works out. */
+export type TaskChange = Partial<
+  Pick<
+    Task,
+    | 'title'
+    | 'description'
+    | 'status'
+    | 'priority'
+    | 'assigneeId'
+    | 'deadline'
+    | 'projectId'
+    | 'labelIds'
+    | 'repeat'
+  >
+>
+
+export const changeTask = async (id: number, change: TaskChange) =>
   (await (await send(`${tasksUrl}/${id}`, json('PATCH', change))).json()) as Task
+
+export const createTask = async (task: TaskChange & Pick<Task, 'title' | 'parentId'>) =>
+  (await (await send(tasksUrl, json('POST', task))).json()) as Task
+
+export const deleteTask = async (id: number) => {
+  await send(`${tasksUrl}/${id}`, { method: 'DELETE' })
+}

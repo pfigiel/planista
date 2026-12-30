@@ -1,5 +1,6 @@
 /* The 44px tap target reaches beyond the box drawn inside it. */
 .root {
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;

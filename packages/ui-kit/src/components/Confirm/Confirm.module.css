@@ -1,0 +1,35 @@
+.overlay {
+  background-color: var(--pl-modal-overlay-color);
+}
+
+.content {
+  @mixin surface 1;
+
+  width: min(var(--pl-confirm-width), calc(100vw - 2.5rem));
+  border-radius: var(--pl-radius-lg);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: var(--pl-spacing-lg);
+}
+
+.title {
+  @mixin heading sm;
+
+  margin: 0;
+}
+
+.text {
+  margin: 0;
+  font-size: var(--pl-text-font-size-md);
+}
+
+.actions {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  padding-top: var(--pl-spacing-sm);
+}

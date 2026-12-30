@@ -1,0 +1,31 @@
+.overlay {
+  background-color: var(--pl-modal-overlay-color);
+}
+
+/* Portalled out of the page, so it names its surface instead of taking one by nesting. */
+.content {
+  @mixin surface 1;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--pl-modal-width), 100%);
+  max-height: calc(100dvh - 2 * var(--pl-spacing-xl));
+  overflow: hidden;
+  border-radius: var(--pl-radius-lg);
+  box-shadow: var(--pl-modal-shadow);
+}
+
+.close {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  right: 1.25rem;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+}

@@ -80,6 +80,20 @@ test.describe('on a wide screen', () => {
     )
   })
 
+  test('finishing a row whose subtasks are open asks first', async ({ page }) => {
+    const task = await createTask(page, { title: unique('Przeprowadzka') })
+    await createTask(page, { title: unique('Zamówić kartony'), parentId: task.id })
+
+    await page.goto('/lista')
+    await choose(page, row(page, task.title).first().getByRole('combobox'), 'Gotowe')
+    const question = page.getByRole('dialog', { name: 'Zakończyć zadanie?' })
+
+    await expect(question).toBeVisible()
+    await question.getByRole('button', { name: 'Anuluj' }).click()
+    await expect(question).toHaveCount(0)
+    expect((await taskOf(page, task.id)).status).toBe('todo')
+  })
+
   test('the filters stay set when switching between the board and the list', async ({ page }) => {
     const project = await createGroup(page, 'projects', 'Wspólny')
     const inside = await createTask(page, { title: unique('W projekcie'), projectId: project.id })

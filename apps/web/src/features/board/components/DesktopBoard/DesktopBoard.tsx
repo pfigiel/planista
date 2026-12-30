@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { TaskCard } from '@/features/board/components/TaskCard'
 import type { BoardColumn } from '@/features/board/utils/board-columns-of'
 import { DoneWindowSelect } from '@/features/filters/components/DoneWindowSelect'
-import { useChangeStatus } from '@/features/tasks/api/use-change-status'
 import type { Status } from '@/features/tasks/constants/task-fields'
+import { useMoveTask } from '@/features/tasks/hooks/use-move-task'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import classes from './DesktopBoard.module.css'
 
@@ -19,7 +19,7 @@ type Props = {
 /** Five columns side by side; a card dragged to another column takes its status. */
 export const DesktopBoard = ({ columns, lookups, today, emptyTextOf }: Props) => {
   const { t } = useTranslation()
-  const changeStatus = useChangeStatus()
+  const moveTask = useMoveTask()
   const [dragged, setDragged] = useState<number>()
   const [over, setOver] = useState<Status>()
 
@@ -44,7 +44,7 @@ export const DesktopBoard = ({ columns, lookups, today, emptyTextOf }: Props) =>
     const id = Number(event.dataTransfer.getData('text/plain'))
     const task = lookups.tasks.get(id)
 
-    if (task !== undefined && task.status !== status) changeStatus.mutate({ id, status })
+    if (task !== undefined) void moveTask(task, status)
 
     endDrag()
   }
