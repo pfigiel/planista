@@ -4,13 +4,14 @@ import { Icon, Select } from '@planista/ui-kit'
 import { ProjectName } from '@/features/groups/components/ProjectName'
 import { DoneHeading } from '@/features/list/components/DoneHeading'
 import type { ListRow } from '@/features/list/utils/list-rows-of'
-import { useChangeStatus } from '@/features/tasks/api/use-change-status'
 import { Assignee } from '@/features/tasks/components/Assignee'
 import { PriorityBars } from '@/features/tasks/components/PriorityBars'
 import { SubtaskProgress } from '@/features/tasks/components/SubtaskProgress'
 import { TaskDay } from '@/features/tasks/components/TaskDay'
 import { TaskLabels } from '@/features/tasks/components/TaskLabels'
+import { TaskLink } from '@/features/tasks/components/TaskLink'
 import { statuses, type Status } from '@/features/tasks/constants/task-fields'
+import { useMoveTask } from '@/features/tasks/hooks/use-move-task'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import { repeatTextOf } from '@/features/tasks/utils/repeat-text-of'
 import classes from './ListTable.module.css'
@@ -26,7 +27,7 @@ type Props = {
 /** Every task in one table on a wide screen, the finished ones in a section of their own. */
 export const ListTable = ({ open, finished, lookups, today, doneEmptyText }: Props) => {
   const { t } = useTranslation()
-  const changeStatus = useChangeStatus()
+  const moveTask = useMoveTask()
   const statusOptions = statuses.map((status) => ({
     value: status,
     label: t(`tasks.status.${status}`),
@@ -45,7 +46,9 @@ export const ListTable = ({ open, finished, lookups, today, doneEmptyText }: Pro
         className={clsx(classes.row, subtask && classes.subtask, !matched && classes.unmatched)}
       >
         <div role="cell" className={classes.titleCell}>
-          <span className={classes.title}>{task.title}</span>
+          <TaskLink taskId={task.id} className={classes.title}>
+            {task.title}
+          </TaskLink>
           {hasMeta ? (
             <span className={classes.meta}>
               {project === undefined || subtask ? null : <ProjectName project={project} />}
@@ -67,7 +70,7 @@ export const ListTable = ({ open, finished, lookups, today, doneEmptyText }: Pro
         <div role="cell" className={classes.labelsCell}>
           <TaskLabels task={task} lookups={lookups} />
         </div>
-        <div role="cell">
+        <div role="cell" className={classes.raised}>
           <Select
             label={t('tasks.moveLabel', {
               status: t(`tasks.status.${task.status}`),
@@ -77,7 +80,7 @@ export const ListTable = ({ open, finished, lookups, today, doneEmptyText }: Pro
             value={task.status}
             classNames={{ label: classes.hiddenLabel, input: classes.status }}
             // Only the statuses above can come back.
-            onChange={(status) => changeStatus.mutate({ id: task.id, status: status as Status })}
+            onChange={(status) => void moveTask(task, status as Status)}
           />
         </div>
         <div role="cell">

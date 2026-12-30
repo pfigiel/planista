@@ -1,0 +1,41 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--pl-task-caption-width) minmax(0, 1fr);
+  gap: 0 0.75rem;
+  align-items: center;
+}
+
+.caption {
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+}
+
+.hiddenLabel {
+  @mixin visually-hidden;
+}
+
+.withIcon {
+  padding-left: 2.625rem;
+}
+
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.625rem;
+  align-items: center;
+  min-height: var(--pl-icon-button-size);
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-medium);
+}
+
+.note {
+  margin: 0;
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+}

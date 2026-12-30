@@ -1,6 +1,7 @@
 .root {
   @mixin transition;
 
+  position: relative;
   display: flex;
   flex: none;
   flex-direction: column;
@@ -96,4 +97,8 @@
   .phone & {
     padding-bottom: 0;
   }
+}
+
+.open {
+  @mixin stretched-link;
 }

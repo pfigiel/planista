@@ -48,5 +48,14 @@
   },
   "move": "Zmień status zadania „{{title}}”",
   "moveLabel": "Status: {{status}}. Zmień status zadania {{title}}",
-  "currentStatus": "Obecny status"
+  "currentStatus": "Obecny status",
+  "cancel": "Anuluj",
+  "finishOpen": {
+    "title": "Zakończyć zadanie?",
+    "text_one": "1 podzadanie jest nadal otwarte i takie zostanie.",
+    "text_few": "{{count}} podzadania są nadal otwarte i takie zostaną.",
+    "text_many": "{{count}} podzadań jest nadal otwartych i takie zostaną.",
+    "text_other": "{{count}} podzadania jest nadal otwartych i takie zostaną.",
+    "yes": "Zakończ mimo to"
+  }
 }

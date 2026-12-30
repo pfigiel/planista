@@ -9,3 +9,12 @@
     font-size: 1.5rem;
   }
 }
+
+/* No box of its own, so the screen lays out as if the wrapper were not there. */
+.screen {
+  display: contents;
+
+  &[hidden] {
+    display: none;
+  }
+}

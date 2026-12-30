@@ -38,3 +38,16 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* A link whose click area covers its nearest positioned ancestor, such as a whole card; controls inside that ancestor sit above it with `position: relative`. */
+@define-mixin stretched-link {
+  color: inherit;
+  text-decoration: none;
+
+  /* stylelint-disable-next-line nesting-selector-no-missing-scoping-root -- a mixin's & is whichever rule includes it */
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+}

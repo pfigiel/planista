@@ -48,6 +48,9 @@ const glyphs = {
     <path d="M2.5 7V6a2 2 0 0 1 2-2h8M10.5 2l2 2-2 2M13.5 9v1a2 2 0 0 1-2 2h-8M5.5 14l-2-2 2-2" />
   ),
   comment: <path d="M2 3h12v8H7.5L4.5 13.5V11H2z" />,
+  pencil: <path d="M10.5 2.5l3 3-8 8H2.5v-3zM8.5 4.5l3 3" />,
+  plus: <path d="M8 2.5v11M2.5 8h11" />,
+  trash: <path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.8 6.5v4.5M9.2 6.5v4.5" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof glyphs

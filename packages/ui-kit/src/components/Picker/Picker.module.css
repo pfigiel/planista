@@ -1,0 +1,72 @@
+.input {
+  cursor: pointer;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-items: center;
+  min-height: var(--pl-icon-button-size);
+  padding: 0.375rem 2.125rem 0.375rem 0.375rem;
+  cursor: pointer;
+}
+
+.field {
+  flex: 1 1 3rem;
+  min-width: 3rem;
+  height: 1.875rem;
+  padding: 0 0.375rem;
+}
+
+.remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.875rem;
+  color: inherit;
+}
+
+/* Portalled out of the page, so it names its surface instead of taking one by nesting. */
+.dropdown {
+  @mixin surface 1;
+
+  max-height: 16.75rem;
+  overflow-y: auto;
+  padding: var(--pl-spacing-xs);
+  border: 0;
+  border-radius: var(--pl-radius-md);
+  box-shadow: var(--pl-menu-shadow);
+}
+
+.option {
+  @mixin transition;
+
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: var(--pl-spacing-xs) var(--pl-spacing-sm);
+  border-radius: var(--pl-radius-sm);
+  color: var(--pl-text-color-default);
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-medium);
+  transition-property: background-color;
+
+  &[data-combobox-selected],
+  &:hover {
+    background-color: var(--pl-icon-button-hover-background-color);
+  }
+}
+
+.optionLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.create {
+  gap: var(--pl-spacing-sm);
+  color: var(--pl-link-color);
+  font-weight: var(--pl-font-weight-semibold);
+}

@@ -1,5 +1,6 @@
 import { MantineProvider } from '@mantine/core'
 import type { ReactNode } from 'react'
+import { ConfirmProvider } from '../components/Confirm'
 import { cssVariablesResolver } from './css-variables'
 import { theme } from './theme'
 
@@ -14,6 +15,6 @@ export const UiProvider = ({ children }: Props) => (
     cssVariablesResolver={cssVariablesResolver}
     forceColorScheme="light"
   >
-    {children}
+    <ConfirmProvider>{children}</ConfirmProvider>
   </MantineProvider>
 )

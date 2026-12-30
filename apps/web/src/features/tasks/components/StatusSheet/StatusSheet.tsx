@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Sheet } from '@planista/ui-kit'
 import type { Task } from '@/features/tasks/api/tasks'
-import { useChangeStatus } from '@/features/tasks/api/use-change-status'
 import { statuses, type Status } from '@/features/tasks/constants/task-fields'
+import { useMoveTask } from '@/features/tasks/hooks/use-move-task'
 
 type Props = {
   opened: boolean
@@ -14,12 +14,12 @@ type Props = {
 /** The phone's way to change a task's status: every status, the current one marked. */
 export const StatusSheet = ({ opened, task, onClose }: Props) => {
   const { t } = useTranslation()
-  const changeStatus = useChangeStatus()
+  const moveTask = useMoveTask()
 
   const moveTo = (status: Status) => {
     onClose()
 
-    if (task !== undefined) changeStatus.mutate({ id: task.id, status })
+    if (task !== undefined) void moveTask(task, status)
   }
 
   return (

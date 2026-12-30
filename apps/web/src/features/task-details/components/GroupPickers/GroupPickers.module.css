@@ -1,0 +1,7 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.875rem;
+  padding: 0 2px 0 0.625rem;
+  font-size: var(--pl-text-font-size-sm);
+}
