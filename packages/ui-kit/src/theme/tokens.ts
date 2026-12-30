@@ -89,6 +89,16 @@ export const tokens = {
     current: { background: { color: '#DDE7EC' } },
   },
   checkbox: { checked: { color: '#2B5C75' }, check: { color: '#FFFFFF' } },
+  segmented: {
+    track: { color: '#D5E0E6' },
+    selected: { color: '#2B5C75', text: { color: '#FFFFFF' } },
+  },
+  /** A filter narrowing what the views show, and the tint it takes while it is set. */
+  filter: {
+    height: '2.75rem',
+    active: { border: { color: '#2B5C75' }, background: { color: '#DDEBF1' } },
+  },
+  link: { color: '#2B5C75' },
   /** A single column of fields, such as sign-in, and the column a screen's content reads in. */
   column: { width: { narrow: '23.75rem', wide: '40rem' } },
   /** A column of the board: its least width side by side, its width one at a time on a phone, and

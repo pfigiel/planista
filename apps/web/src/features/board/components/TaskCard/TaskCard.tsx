@@ -2,6 +2,7 @@ import clsx from 'clsx'
 import type { DragEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '@planista/ui-kit'
+import { useFilters } from '@/features/filters/contexts/filters-context'
 import { LabelChip } from '@/features/groups/components/LabelChip'
 import { ProjectName } from '@/features/groups/components/ProjectName'
 import type { Task } from '@/features/tasks/api/tasks'
@@ -39,12 +40,16 @@ export const TaskCard = ({
   onMove,
 }: Props) => {
   const { t } = useTranslation()
+  const { filters } = useFilters()
   const parent = task.parentId === null ? undefined : lookups.tasks.get(task.parentId)
   const project = task.projectId === null ? undefined : lookups.projects.get(task.projectId)
   const person = task.assigneeId === null ? undefined : lookups.people.get(task.assigneeId)
   const subtasks = lookups.subtasks.get(task.id) ?? []
   const finishedSubtasks = subtasks.filter((subtask) => subtask.status === 'done').length
-  const labels = lookups.labels.filter((label) => task.labelIds.includes(label.id))
+  // The label filtered by comes first, so it never hides behind the count.
+  const labels = lookups.labels
+    .filter((label) => task.labelIds.includes(label.id))
+    .sort((a, b) => Number(b.id === filters.labelId) - Number(a.id === filters.labelId))
   const shownLabels = labels.length > labelLimit ? labels.slice(0, labelLimit - 1) : labels
   const hiddenLabels = labels.slice(shownLabels.length)
   const finished = task.status === 'done'

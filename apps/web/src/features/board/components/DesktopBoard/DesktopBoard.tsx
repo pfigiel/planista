@@ -3,6 +3,7 @@ import { useState, type DragEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TaskCard } from '@/features/board/components/TaskCard'
 import type { BoardColumn } from '@/features/board/utils/board-columns-of'
+import { DoneWindowSelect } from '@/features/filters/components/DoneWindowSelect'
 import { useChangeStatus } from '@/features/tasks/api/use-change-status'
 import type { Status } from '@/features/tasks/constants/task-fields'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
@@ -62,6 +63,12 @@ export const DesktopBoard = ({ columns, lookups, today, emptyTextOf }: Props) =>
           <div className={classes.heading}>
             <h2 className={classes.name}>{t(`tasks.status.${status}`)}</h2>
             <span className={classes.count}>{tasks.length}</span>
+            {status === 'done' ? (
+              <DoneWindowSelect
+                place="column"
+                classNames={{ label: classes.hiddenLabel, input: classes.window }}
+              />
+            ) : null}
           </div>
           {tasks.map((task) => (
             <TaskCard

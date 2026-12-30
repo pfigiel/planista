@@ -1,0 +1,32 @@
+.input {
+  cursor: pointer;
+}
+
+/* Portalled out of the page, so it names its surface instead of taking one by nesting. */
+.dropdown {
+  @mixin surface 1;
+
+  padding: var(--pl-spacing-xs);
+  border: 0;
+  border-radius: var(--pl-radius-md);
+  box-shadow: var(--pl-menu-shadow);
+}
+
+.option {
+  @mixin transition;
+
+  padding: var(--pl-spacing-sm) 0.625rem;
+  border-radius: var(--pl-radius-sm);
+  color: var(--pl-text-color-default);
+  font-size: var(--pl-text-font-size-label);
+  transition-property: background-color;
+
+  &[data-combobox-selected],
+  &:hover {
+    background-color: var(--pl-icon-button-hover-background-color);
+  }
+
+  &[data-checked] {
+    font-weight: var(--pl-font-weight-semibold);
+  }
+}

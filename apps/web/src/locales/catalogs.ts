@@ -1,6 +1,7 @@
 import accountPl from '@/features/account/locales/pl.json'
 import authPl from '@/features/auth/locales/pl.json'
 import boardPl from '@/features/board/locales/pl.json'
+import filtersPl from '@/features/filters/locales/pl.json'
 import groupsPl from '@/features/groups/locales/pl.json'
 import listPl from '@/features/list/locales/pl.json'
 import shellPl from '@/features/shell/locales/pl.json'
@@ -12,6 +13,7 @@ const pl = {
   account: accountPl,
   auth: authPl,
   board: boardPl,
+  filters: filtersPl,
   groups: groupsPl,
   list: listPl,
   shell: shellPl,

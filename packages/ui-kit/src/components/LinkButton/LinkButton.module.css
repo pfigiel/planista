@@ -1,0 +1,16 @@
+.root {
+  @mixin transition;
+
+  min-height: var(--pl-icon-button-size);
+  padding: 0 var(--pl-spacing-sm);
+  color: var(--pl-link-color);
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-semibold);
+  transition-property: color;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--pl-text-color-default);
+    }
+  }
+}

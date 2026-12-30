@@ -4,12 +4,18 @@ import classes from './Button.module.css'
 
 export type Props = {
   type?: 'button' | 'submit'
+  className?: string
   children: ReactNode
   onClick?: () => void
 }
 
-export const Button = ({ type = 'button', children, onClick }: Props) => (
-  <MantineButton type={type} classNames={{ root: classes.root }} onClick={onClick}>
+export const Button = ({ type = 'button', className, children, onClick }: Props) => (
+  <MantineButton
+    type={type}
+    className={className}
+    classNames={{ root: classes.root }}
+    onClick={onClick}
+  >
     {children}
   </MantineButton>
 )

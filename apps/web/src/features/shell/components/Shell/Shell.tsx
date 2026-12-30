@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { AppShell } from '@planista/ui-kit'
+import { FiltersProvider } from '@/features/filters/contexts/filters-context'
 import { AccountMenu } from '@/features/shell/components/AccountMenu'
 import { Logo } from '@/features/shell/components/Logo'
 import { ViewBar } from '@/features/shell/components/ViewBar'
@@ -11,16 +12,18 @@ type Props = {
 }
 
 export const Shell = ({ children }: Props) => (
-  <AppShell
-    header={
-      <>
-        <Logo className={classes.logo} />
-        <ViewTabs />
-        <AccountMenu />
-      </>
-    }
-    footer={<ViewBar />}
-  >
-    {children}
-  </AppShell>
+  <FiltersProvider>
+    <AppShell
+      header={
+        <>
+          <Logo className={classes.logo} />
+          <ViewTabs />
+          <AccountMenu />
+        </>
+      }
+      footer={<ViewBar />}
+    >
+      {children}
+    </AppShell>
+  </FiltersProvider>
 )

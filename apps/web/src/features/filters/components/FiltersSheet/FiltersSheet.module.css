@@ -1,0 +1,15 @@
+.label {
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+  font-weight: var(--pl-font-weight-regular);
+}
+
+.input {
+  --input-height: var(--pl-filter-height);
+
+  font-weight: var(--pl-font-weight-medium);
+}
+
+.done {
+  --button-height: var(--pl-menu-item-height-mobile);
+}
