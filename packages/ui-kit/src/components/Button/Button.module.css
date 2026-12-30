@@ -1,0 +1,19 @@
+.root {
+  --button-height: var(--pl-input-height);
+  --button-radius: var(--pl-radius-sm);
+  --button-bg: var(--pl-accent-color-default);
+  --button-hover: var(--pl-accent-color-default);
+  --button-color: var(--pl-accent-color-contrast);
+  --button-fz: var(--pl-text-font-size-md);
+
+  @mixin transition;
+
+  font-weight: var(--pl-font-weight-bold);
+  transition-property: filter;
+
+  @media (hover: hover) {
+    &:hover {
+      filter: brightness(0.95);
+    }
+  }
+}

@@ -20,6 +20,9 @@ configures it, `src/auth/db` holds its tables, and every route under `/api/auth`
 Sign-up is turned off in Better Auth itself, so `/api/auth/sign-up/email` refuses everyone. The app
 sends no email, so there is no email confirmation or password reset either.
 
+People stay signed in until they sign out: a session lasts 400 days, the longest a browser keeps a
+cookie, and every day of use pushes its expiry forward.
+
 ### Accounts
 
 Accounts are made in advance, and passwords changed, by the developer with one script:

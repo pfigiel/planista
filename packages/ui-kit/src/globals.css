@@ -6,6 +6,12 @@ html {
   font-size: 100%;
 }
 
+/* One focus ring for every control, shown only for keyboard focus. */
+:focus-visible {
+  outline: var(--pl-focus-width) solid var(--pl-focus-color);
+  outline-offset: var(--pl-focus-offset);
+}
+
 /* Every transition reads this token, so zeroing it here stops them all at once. The selector is
    doubled to outrank the `:root` block Mantine injects at runtime with the rest of the theme. */
 @media (prefers-reduced-motion: reduce) {

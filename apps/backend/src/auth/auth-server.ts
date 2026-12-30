@@ -20,6 +20,12 @@ export const authServer = betterAuth({
       verifications: verificationsTable,
     },
   }),
+  session: {
+    // People stay signed in until they sign out. 400 days is the longest a browser keeps a cookie,
+    // and every day of use pushes the expiry forward again.
+    expiresIn: 60 * 60 * 24 * 400,
+    updateAge: 60 * 60 * 24,
+  },
   emailAndPassword: {
     enabled: true,
     // Accounts are made in advance with scripts/set-account.ts, which is also how passwords change.

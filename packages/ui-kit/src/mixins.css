@@ -21,3 +21,10 @@
 
   background-color: var(--pl-surface-background-color);
 }
+
+/* Wide enough for the two-column and side-by-side layouts; custom properties cannot reach a media query, so the width lives here once. */
+@define-mixin desktop {
+  @media (width >= 48em) {
+    @mixin-content;
+  }
+}

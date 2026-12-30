@@ -1,5 +1,6 @@
 import { Button as MantineButton } from '@mantine/core'
 import type { ReactNode } from 'react'
+import classes from './Button.module.css'
 
 export type Props = {
   type?: 'button' | 'submit'
@@ -8,7 +9,7 @@ export type Props = {
 }
 
 export const Button = ({ type = 'button', children, onClick }: Props) => (
-  <MantineButton type={type} onClick={onClick}>
+  <MantineButton type={type} classNames={{ root: classes.root }} onClick={onClick}>
     {children}
   </MantineButton>
 )

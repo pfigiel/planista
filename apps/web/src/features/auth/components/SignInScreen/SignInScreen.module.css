@@ -1,0 +1,84 @@
+/* Mobile: a dark band with the logo above the form. Desktop: the form beside a dark panel of bars. */
+.root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+
+  @mixin desktop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.band {
+  position: relative;
+  height: 11rem;
+  overflow: hidden;
+  background-color: var(--pl-brand-color-deep);
+  color: var(--pl-brand-color-white);
+
+  @mixin desktop {
+    grid-column: 1;
+    height: auto;
+    padding: 2.5rem var(--pl-spacing-xxl) 0;
+    background-color: transparent;
+    color: inherit;
+  }
+}
+
+.logo {
+  position: absolute;
+  top: var(--pl-spacing-lg);
+  left: 1.25rem;
+
+  --logo-ink: var(--pl-brand-color-white);
+
+  @mixin desktop {
+    position: static;
+
+    --logo-ink: var(--pl-brand-color-deep);
+  }
+}
+
+.mobileOnly {
+  @mixin desktop {
+    display: none;
+  }
+}
+
+.main {
+  padding: 1.75rem 1.25rem;
+
+  @mixin desktop {
+    display: flex;
+    grid-column: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--pl-spacing-xxl) 3.75rem;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+
+  @mixin desktop {
+    max-width: var(--pl-column-width-narrow);
+  }
+}
+
+.art {
+  display: none;
+
+  @mixin desktop {
+    position: relative;
+    display: block;
+    grid-row: 1 / -1;
+    grid-column: 2;
+    overflow: hidden;
+    background-color: var(--pl-brand-color-deep);
+  }
+}
