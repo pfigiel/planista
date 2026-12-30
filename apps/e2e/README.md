@@ -1,0 +1,15 @@
+# @planista/e2e
+
+End-to-end tests: [Playwright](https://playwright.dev) driving the app in Chromium.
+
+## Running
+
+`pnpm e2e` from the repository root. It installs Chromium if it is missing, then Playwright starts
+the API on port 3100 and the app on 5273 itself, so the suite runs beside `pnpm dev` on 3000
+and 5173. It never reuses a server already on its ports. To watch tests run,
+`pnpm --filter @planista/e2e exec playwright test --ui`.
+
+A failed test is examined through its trace, kept in `test-results`.
+
+The app cannot create accounts, so `support/accounts.ts` makes each test its own through the same
+`account:set` script the developer uses, against the suite's own database.

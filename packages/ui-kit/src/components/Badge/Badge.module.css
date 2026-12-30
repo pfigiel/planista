@@ -1,0 +1,21 @@
+.root {
+  flex: none;
+  padding: var(--pl-spacing-xs) var(--pl-spacing-sm);
+  border: 1px solid transparent;
+  border-radius: var(--pl-radius-full);
+  font-size: var(--pl-text-font-size-xs);
+  font-weight: var(--pl-font-weight-semibold);
+  white-space: nowrap;
+}
+
+@each $tone in accent, danger {
+  .$(tone) {
+    background-color: var(--pl-$(tone)-color-subtle);
+    color: var(--pl-$(tone)-color-default);
+  }
+}
+
+.pending {
+  border: 1px dashed var(--pl-text-color-dimmed);
+  color: var(--pl-text-color-dimmed);
+}

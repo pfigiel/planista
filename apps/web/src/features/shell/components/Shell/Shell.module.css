@@ -1,0 +1,17 @@
+.header {
+  display: flex;
+  flex: 1;
+  gap: var(--pl-spacing-md);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.name {
+  font-weight: var(--pl-font-weight-bold);
+}
+
+.account {
+  display: flex;
+  gap: var(--pl-spacing-md);
+  align-items: center;
+}

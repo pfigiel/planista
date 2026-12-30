@@ -1,0 +1,13 @@
+{
+  "signIn": {
+    "title": "Zaloguj się",
+    "submit": "Zaloguj się"
+  },
+  "email": "E-mail",
+  "password": "Hasło",
+  "signOut": "Wyloguj się",
+  "errors": {
+    "invalidCredentials": "Nieprawidłowy adres e-mail lub hasło.",
+    "unknown": "Coś poszło nie tak. Spróbuj ponownie."
+  }
+}
