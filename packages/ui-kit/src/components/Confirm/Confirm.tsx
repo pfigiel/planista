@@ -48,11 +48,13 @@ export const ConfirmProvider = ({ children }: Props) => {
         centered
         size="auto"
         zIndex={400}
+        // Through the root, as `Modal` explains: a part's `className` reaches the positioning wrapper.
+        classNames={{ overlay: classes.overlay, content: classes.content, body: classes.body }}
         onClose={() => answer(false)}
       >
-        <Modal.Overlay className={classes.overlay} />
-        <Modal.Content role="alertdialog" aria-label={shown?.title} className={classes.content}>
-          <Modal.Body className={classes.body}>
+        <Modal.Overlay />
+        <Modal.Content role="alertdialog" aria-label={shown?.title}>
+          <Modal.Body>
             <h2 className={classes.title}>{shown?.title}</h2>
             <p className={classes.text}>{shown?.text}</p>
             <div className={classes.actions}>
