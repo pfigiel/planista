@@ -1,5 +1,5 @@
 import { TextInput as MantineTextInput } from '@mantine/core'
-import type { KeyboardEvent } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 
 export type Props = {
   label: string
@@ -9,6 +9,11 @@ export type Props = {
   type?: 'text' | 'email'
   autoComplete?: string
   readOnly?: boolean
+  placeholder?: string
+  /** Inside the field before the text, such as an icon saying what typing does. */
+  leftSection?: ReactNode
+  /** Inside the field after the text, such as a button acting on it. */
+  rightSection?: ReactNode
   /** Focused as it appears, for a field the person opened to type into. */
   focusOnMount?: boolean
   error?: string
@@ -25,6 +30,9 @@ export const TextInput = ({
   type = 'text',
   autoComplete,
   readOnly,
+  placeholder,
+  leftSection,
+  rightSection,
   focusOnMount,
   error,
   value,
@@ -43,6 +51,11 @@ export const TextInput = ({
     spellCheck={type === 'email' ? false : undefined}
     inputMode={type === 'email' ? 'email' : undefined}
     readOnly={readOnly}
+    placeholder={placeholder}
+    leftSection={leftSection}
+    rightSection={rightSection}
+    // A button there must take clicks, which Mantine's sections let through by default.
+    rightSectionPointerEvents="all"
     // eslint-disable-next-line jsx-a11y/no-autofocus -- only where the person just asked for the field
     autoFocus={focusOnMount}
     error={error}

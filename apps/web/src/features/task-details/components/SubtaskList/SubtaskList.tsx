@@ -1,6 +1,6 @@
 import type { FormEvent, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Icon } from '@planista/ui-kit'
+import { Icon, IconButton, TextInput } from '@planista/ui-kit'
 import type { Task } from '@/features/tasks/api/tasks'
 import { SubtaskProgress } from '@/features/tasks/components/SubtaskProgress'
 import classes from './SubtaskList.module.css'
@@ -8,19 +8,19 @@ import classes from './SubtaskList.module.css'
 type Props = {
   /** Saved subtasks, whose progress shows beside the heading. */
   progress: Task[]
-  rows: ReactNode
+  rows: ReactNode[]
   /** What is typed in the field, kept by the caller: a new task saves it with the rest. */
   pending: string
   onPendingChange: (pending: string) => void
   onAdd: (title: string) => void
 }
 
-/** A task's subtasks, and a field that adds one on Enter. */
+/** A task's subtasks, and a field that adds one on Enter or its button. */
 export const SubtaskList = ({ progress, rows, pending, onPendingChange, onAdd }: Props) => {
   const { t } = useTranslation()
 
-  const add = (event: FormEvent) => {
-    event.preventDefault()
+  const add = (event?: FormEvent) => {
+    event?.preventDefault()
 
     if (pending.trim() === '') return
 
@@ -39,21 +39,24 @@ export const SubtaskList = ({ progress, rows, pending, onPendingChange, onAdd }:
           />
         )}
       </div>
-      <div data-surface className={classes.box}>
-        {rows}
-        <form className={classes.add} onSubmit={add}>
-          <label className={classes.addLabel}>
-            <Icon name="plus" />
-            <input
-              aria-label={t('taskDetails.addSubtask')}
-              placeholder={t('taskDetails.addSubtask')}
-              value={pending}
-              className={classes.addInput}
-              onChange={(event) => onPendingChange(event.currentTarget.value)}
-            />
-          </label>
-        </form>
-      </div>
+      {rows.length === 0 ? null : (
+        <div data-surface className={classes.box}>
+          {rows}
+        </div>
+      )}
+      <form onSubmit={add}>
+        <TextInput
+          label={t('taskDetails.addSubtask')}
+          hiddenLabel
+          placeholder={t('taskDetails.addSubtask')}
+          value={pending}
+          leftSection={<Icon name="plus" />}
+          rightSection={
+            <IconButton label={t('taskDetails.confirmSubtask')} icon="check" onClick={add} />
+          }
+          onChange={onPendingChange}
+        />
+      </form>
     </section>
   )
 }
