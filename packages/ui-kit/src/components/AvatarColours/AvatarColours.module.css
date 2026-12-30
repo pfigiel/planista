@@ -1,0 +1,26 @@
+.root {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--pl-avatar-size));
+  gap: var(--pl-spacing-sm);
+  justify-content: space-between;
+}
+
+.swatch {
+  @mixin transition;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pl-avatar-size);
+  height: var(--pl-avatar-size);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--avatar-background);
+  color: var(--avatar-text);
+  transition-property: box-shadow;
+
+  &[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2px var(--pl-surface-background-color),
+      0 0 0 4px var(--pl-avatar-ring-color);
+  }
+}
