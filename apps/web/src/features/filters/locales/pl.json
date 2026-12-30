@@ -1,0 +1,38 @@
+{
+  "project": "Projekt",
+  "allProjects": "Wszystkie projekty",
+  "label": "Etykieta",
+  "allLabels": "Wszystkie etykiety",
+  "person": "Osoba",
+  "allPeople": "Wszystkie osoby",
+  "unassigned": "Nieprzypisane",
+  "clear": "Wyczyść filtry",
+  "showSubtasks": "Pokaż podzadania",
+  "sort": {
+    "label": "Sortowanie",
+    "priority": "Priorytet",
+    "deadline": "Termin"
+  },
+  "doneWindow": {
+    "column": {
+      "label": "Zakres kolumny Gotowe",
+      "none": "Ukryte",
+      "7": "7 dni",
+      "14": "14 dni",
+      "30": "30 dni",
+      "all": "Wszystkie"
+    },
+    "panel": {
+      "label": "Pokaż ukończone",
+      "none": "Nie pokazuj",
+      "7": "Ostatnie 7 dni",
+      "14": "Ostatnie 14 dni",
+      "30": "Ostatnie 30 dni",
+      "all": "Wszystkie"
+    }
+  },
+  "open": "Filtry",
+  "openCount": "Filtry ({{count}})",
+  "title": "Filtry i sortowanie",
+  "showTasks": "Pokaż zadania"
+}

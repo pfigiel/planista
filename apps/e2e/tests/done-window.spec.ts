@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { signIn } from '../support/accounts'
 import { bodyOf, createTask, dayFromToday, shownDay, unique } from '../support/api'
+import { choose } from '../support/choose'
 
 // The Done setting is one for everyone, so whatever changes it runs here, one test at a time.
 test.describe.configure({ mode: 'serial' })
@@ -29,7 +30,7 @@ test('the Done setting is shared: a change by one person applies to everyone', a
   await other.close()
 })
 
-test('a finished task shows in Done with the day it finished, until Done is hidden', async ({
+test('a finished task shows in Done with the day it finished, until the column is set to hide them', async ({
   page,
 }) => {
   await signIn(page)
@@ -43,9 +44,31 @@ test('a finished task shows in Done with the day it finished, until Done is hidd
   await expect(shown.getByRole('img', { name: 'Ukończono' })).toBeVisible()
   await expect(shown).toContainText(shownDay(dayFromToday(0)))
 
-  await page.request.patch('/api/settings', { data: { doneWindow: 'none' } })
-  await page.reload()
+  await choose(page, done.getByRole('combobox', { name: 'Zakres kolumny Gotowe' }), 'Ukryte')
 
   await expect(done.getByRole('article')).toHaveCount(0)
   await expect(done).toContainText('Ukończone zadania są ukryte.')
+})
+
+test('the Done range set on one screen holds for the next person', async ({ page, browser }) => {
+  await signIn(page)
+  await page.goto('/')
+  await choose(
+    page,
+    page
+      .getByRole('region', { name: 'Gotowe', exact: true })
+      .getByRole('combobox', { name: 'Zakres kolumny Gotowe' }),
+    '30 dni',
+  )
+
+  const other = await browser.newPage()
+  await signIn(other)
+  await other.goto('/')
+
+  await expect(
+    other
+      .getByRole('region', { name: 'Gotowe', exact: true })
+      .getByRole('combobox', { name: 'Zakres kolumny Gotowe' }),
+  ).toHaveValue('30 dni')
+  await other.close()
 })

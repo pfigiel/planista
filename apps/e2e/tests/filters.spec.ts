@@ -1,0 +1,140 @@
+import { expect, test, type Page } from '@playwright/test'
+import { signIn } from '../support/accounts'
+import { bodyOf, createGroup, createTask, dayFromToday, unique } from '../support/api'
+import { choose } from '../support/choose'
+
+const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
+const card = (page: Page, title: string) => page.getByRole('article').filter({ hasText: title })
+
+test.describe('on a wide screen', () => {
+  test.beforeEach(async ({ page }) => {
+    await signIn(page)
+  })
+
+  test('a project filter narrows the board and its counts, until cleared', async ({ page }) => {
+    const project = await createGroup(page, 'projects', 'Remont')
+    const inside = await createTask(page, {
+      title: unique('W projekcie'),
+      projectId: project.id,
+      status: 'in_progress',
+    })
+    await createTask(page, {
+      title: unique('Drugie w projekcie'),
+      projectId: project.id,
+      status: 'in_progress',
+    })
+    const outside = await createTask(page, {
+      title: unique('Poza projektem'),
+      status: 'in_progress',
+    })
+
+    await page.goto('/')
+    await choose(page, page.getByRole('combobox', { name: 'Projekt' }), project.name)
+
+    await expect(card(page, inside.title)).toBeVisible()
+    await expect(card(page, outside.title)).toHaveCount(0)
+    await expect(column(page, 'W toku').getByRole('heading', { level: 2 })).toHaveText('W toku')
+    await expect(column(page, 'W toku')).toContainText('W toku2')
+
+    await page.getByRole('button', { name: 'Wyczyść filtry' }).click()
+
+    await expect(card(page, outside.title)).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Wyczyść filtry' })).toBeHidden()
+  })
+
+  test('a label filter takes subtasks by their parent, and puts that label first', async ({
+    page,
+  }) => {
+    const labels = await Promise.all(
+      ['A', 'B', 'C', 'D', 'E'].map((name) => createGroup(page, 'labels', `Filtr ${name}`)),
+    )
+    const last = labels[4]
+    const parent = await createTask(page, {
+      title: unique('Z etykietami'),
+      labelIds: labels.map(({ id }) => id),
+    })
+    const subtask = await createTask(page, { parentId: parent.id, title: unique('Podzadanie') })
+    const other = await createTask(page, { title: unique('Bez etykiet') })
+
+    await page.goto('/')
+    await page.getByLabel('Pokaż podzadania').check()
+    await choose(page, page.getByRole('combobox', { name: 'Etykieta' }), last?.name ?? '')
+
+    await expect(card(page, subtask.title)).toBeVisible()
+    await expect(card(page, other.title)).toHaveCount(0)
+    await expect(card(page, parent.title).getByText(last?.name ?? '')).toBeVisible()
+  })
+
+  test('the person filter can show only unassigned tasks', async ({ page }) => {
+    const session = await bodyOf<{ user: { id: string } }>(
+      await page.request.get('/api/auth/get-session'),
+    )
+    const mine = await createTask(page, { title: unique('Moje'), assigneeId: session.user.id })
+    const nobodys = await createTask(page, { title: unique('Niczyje') })
+
+    await page.goto('/')
+    await choose(page, page.getByRole('combobox', { name: 'Osoba' }), 'Nieprzypisane')
+
+    await expect(card(page, nobodys.title)).toBeVisible()
+    await expect(card(page, mine.title)).toHaveCount(0)
+  })
+
+  test('sorting by deadline is saved for the person', async ({ page }) => {
+    const later = await createTask(page, {
+      title: unique('Później, pilne'),
+      status: 'backlog',
+      priority: 'high',
+      deadline: dayFromToday(20),
+    })
+    const sooner = await createTask(page, {
+      title: unique('Wcześniej, zwykłe'),
+      status: 'backlog',
+      priority: 'low',
+      deadline: dayFromToday(5),
+    })
+    const order = async () => {
+      await expect(card(page, later.title)).toBeVisible()
+      const titles = await column(page, 'Backlog')
+        .getByRole('heading', { level: 3 })
+        .allTextContents()
+
+      return titles.indexOf(sooner.title) < titles.indexOf(later.title) ? 'deadline' : 'priority'
+    }
+
+    await page.goto('/')
+    expect(await order()).toBe('priority')
+
+    await page.getByRole('radiogroup', { name: 'Sortowanie' }).getByText('Termin').click()
+    await expect.poll(order).toBe('deadline')
+
+    await page.reload()
+    await expect(page.getByRole('radio', { name: 'Termin' })).toBeChecked()
+    expect(await order()).toBe('deadline')
+  })
+})
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  test('the filters sit in a panel, and the bar counts them', async ({ page }) => {
+    await signIn(page)
+    const project = await createGroup(page, 'projects', 'Ogród')
+    const inside = await createTask(page, {
+      title: unique('Przyciąć żywopłot'),
+      projectId: project.id,
+    })
+    const outside = await createTask(page, { title: unique('Umyć okna') })
+    const bar = page.getByRole('contentinfo')
+
+    await page.goto('/')
+    await bar.getByRole('button', { name: 'Filtry' }).click()
+    const panel = page.getByRole('dialog', { name: 'Filtry i sortowanie' })
+    await panel.getByRole('combobox', { name: 'Projekt' }).selectOption({ label: project.name })
+    await panel.getByRole('button', { name: 'Pokaż zadania' }).click()
+
+    await expect(panel).toBeHidden()
+    await expect(bar.getByRole('button', { name: 'Filtry (1)' })).toBeVisible()
+    await expect(card(page, inside.title)).toBeAttached()
+    await expect(card(page, outside.title)).toHaveCount(0)
+  })
+})

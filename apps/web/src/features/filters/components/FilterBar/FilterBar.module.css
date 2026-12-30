@@ -1,0 +1,20 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem var(--pl-spacing-md);
+  align-items: center;
+}
+
+/* Read out, not shown: each select's first option already names what it filters. */
+.hiddenLabel {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.end {
+  margin-left: auto;
+}

@@ -11,6 +11,7 @@ const glyphs = {
     </>
   ),
   list: <path d="M2 4h12M2 8h12M2 12h12" />,
+  filter: <path d="M2 4h12M4.5 8h7M6.5 12h3" />,
   user: (
     <>
       <circle cx="8" cy="5.5" r="2.7" />

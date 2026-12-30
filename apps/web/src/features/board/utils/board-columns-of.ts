@@ -1,10 +1,9 @@
+import type { BoardSort } from '@/features/people/api/use-change-board-sort'
 import type { DoneWindow } from '@/features/settings/api/settings'
 import type { Task } from '@/features/tasks/api/tasks'
 import { priorityRanks, statuses, type Status } from '@/features/tasks/constants/task-fields'
 import { dayOf } from '@/features/tasks/utils/day-of'
 import { daysBetween } from '@/features/tasks/utils/days-between'
-
-export type BoardSort = 'priority' | 'deadline'
 
 type Options = {
   showSubtasks: boolean

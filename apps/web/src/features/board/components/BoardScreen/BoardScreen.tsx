@@ -1,11 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Checkbox, useDesktop } from '@planista/ui-kit'
+import { useDesktop } from '@planista/ui-kit'
 import { sessionQuery } from '@/features/auth/api/session-query'
 import { DesktopBoard } from '@/features/board/components/DesktopBoard'
 import { MobileBoard } from '@/features/board/components/MobileBoard'
-import { boardColumnsOf, type BoardSort } from '@/features/board/utils/board-columns-of'
+import { boardColumnsOf } from '@/features/board/utils/board-columns-of'
+import { FilterBar } from '@/features/filters/components/FilterBar'
+import { useFilters } from '@/features/filters/contexts/filters-context'
+import { matchesFilters } from '@/features/filters/utils/matches-filters'
+import type { BoardSort } from '@/features/people/api/use-change-board-sort'
 import { settingsQuery } from '@/features/settings/api/settings'
 import { tasksQuery } from '@/features/tasks/api/tasks'
 import type { Status } from '@/features/tasks/constants/task-fields'
@@ -20,10 +23,18 @@ export const BoardScreen = () => {
   const { data: settings } = useSuspenseQuery(settingsQuery)
   const { data: session } = useSuspenseQuery(sessionQuery)
   const lookups = useTaskLookups()
-  const [showSubtasks, setShowSubtasks] = useState(false)
+  const { filters, showSubtasks } = useFilters()
   const today = dayOf(new Date())
 
-  const columns = boardColumnsOf(tasks, {
+  const shown = tasks.filter((task) =>
+    matchesFilters(
+      task,
+      task.parentId === null ? undefined : lookups.tasks.get(task.parentId),
+      filters,
+    ),
+  )
+
+  const columns = boardColumnsOf(shown, {
     showSubtasks,
     doneWindow: settings.doneWindow,
     sort: (session?.user.boardSort ?? 'priority') as BoardSort,
@@ -40,13 +51,7 @@ export const BoardScreen = () => {
 
   return (
     <div className={classes.root}>
-      <div className={classes.toolbar}>
-        <Checkbox
-          label={t('board.showSubtasks')}
-          checked={showSubtasks}
-          onChange={setShowSubtasks}
-        />
-      </div>
+      <FilterBar />
       <DesktopBoard columns={columns} lookups={lookups} today={today} emptyTextOf={emptyTextOf} />
     </div>
   )

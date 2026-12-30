@@ -1,0 +1,11 @@
+.input {
+  --input-height: var(--pl-filter-height);
+  --input-fz: var(--pl-text-font-size-label);
+
+  font-weight: var(--pl-font-weight-medium);
+}
+
+.set {
+  --input-bd: var(--pl-filter-active-border-color);
+  --input-bg: var(--pl-filter-active-background-color);
+}
