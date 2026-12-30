@@ -27,10 +27,10 @@ export const AccountMenu = () => {
         />
       }
     >
-      <ActionMenu.Item icon="user" onClick={() => void navigate({ to: '/konto' })}>
+      <ActionMenu.Item icon="user" onClick={() => void navigate({ to: '/account' })}>
         {t('shell.account.details')}
       </ActionMenu.Item>
-      <ActionMenu.Item icon="tag" onClick={() => void navigate({ to: '/projekty-i-etykiety' })}>
+      <ActionMenu.Item icon="tag" onClick={() => void navigate({ to: '/projects-and-labels' })}>
         {t('shell.account.groups')}
       </ActionMenu.Item>
       <ActionMenu.Item icon="signOut" onClick={() => signOut.mutate()}>

@@ -22,11 +22,9 @@ export const Route = createFileRoute('/_signed-in')({
       throw redirect({ to: '/sign-in' })
   },
   // The task open over the screen, at an address of its own so that back closes it.
-  validateSearch: (search: Record<string, unknown>): { zadanie?: number | typeof newTask } =>
-    typeof search.zadanie === 'number' || search.zadanie === newTask
-      ? { zadanie: search.zadanie }
-      : {},
-  loaderDeps: ({ search }) => ({ taskId: search.zadanie }),
+  validateSearch: (search: Record<string, unknown>): { task?: number | typeof newTask } =>
+    typeof search.task === 'number' || search.task === newTask ? { task: search.task } : {},
+  loaderDeps: ({ search }) => ({ taskId: search.task }),
   // What the filters and every view read, whichever screen opens first, and all an open task shows,
   // so its window opens complete.
   loader: ({ context: { queryClient }, deps: { taskId } }) =>

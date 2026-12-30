@@ -79,9 +79,14 @@ which.
 
 ### Language
 
-Write code, comments, commit messages and documentation in English.
+Write everything technical in English — code, comments, commit messages, documentation, and the URL
+paths and query parameters of the app — and keep Polish to the text a user reads in the interface.
 
-The product itself is Polish; how its text and values reach the user is under
+- ✅ `/list?task=12`; `createFileRoute('/_signed-in/account')`
+- ❌ `/lista?zadanie=12`; `createFileRoute('/_signed-in/konto')`
+
+An address is part of the code: routes, links and specs spell it, and a Polish one ties them to the
+interface's language. How the interface's text and values reach the user is under
 [Localisation](apps/web/CLAUDE.md#localisation) in the web app's rules.
 
 ## Naming

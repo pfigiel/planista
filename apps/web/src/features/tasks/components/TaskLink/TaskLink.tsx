@@ -13,7 +13,7 @@ type Props = {
 export const TaskLink = ({ taskId, className, children }: Props) => (
   <Link
     to="."
-    search={(previous) => ({ ...previous, zadanie: taskId })}
+    search={(previous) => ({ ...previous, task: taskId })}
     state={(previous) => ({ ...previous, taskDepth: (previous.taskDepth ?? 0) + 1 })}
     draggable={false}
     className={className}

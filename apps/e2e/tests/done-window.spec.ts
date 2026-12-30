@@ -81,7 +81,7 @@ test("a list row's status changes from its dropdown, and a finished task moves t
   const task = await createTask(page, { title: unique('Zapłacić rachunek') })
   const table = page.getByRole('table', { name: 'Lista zadań' })
 
-  await page.goto('/lista')
+  await page.goto('/list')
   await choose(
     page,
     table.getByRole('row').filter({ hasText: task.title }).getByRole('combobox'),

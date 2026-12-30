@@ -18,7 +18,7 @@ export const Shell = ({ children }: Props) => {
   const desktop = useDesktop()
   const taskOpen = useSearch({
     from: '/_signed-in',
-    select: (search) => search.zadanie !== undefined,
+    select: (search) => search.task !== undefined,
   })
   // On a phone an open task is the page, and the screen beneath keeps its place, hidden.
   const taskPage = taskOpen && !desktop
