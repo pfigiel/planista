@@ -1,4 +1,5 @@
-import { boolean, pgTable, smallint, text, timestamp } from 'drizzle-orm/pg-core'
+import { boolean, integer, pgTable, smallint, text, timestamp } from 'drizzle-orm/pg-core'
+import { labelsTable, projectsTable } from '../../groups/db'
 
 export const boardSorts = ['priority', 'deadline'] as const
 
@@ -17,4 +18,10 @@ export const usersTable = pgTable('users', {
   avatarColour: smallint().notNull().default(0),
   // How the board and the list order tasks for this person.
   boardSort: text({ enum: boardSorts }).notNull().default('priority'),
+  // What the board and the list are filtered by for this person, kept across reloads and devices.
+  filterProjectId: integer().references(() => projectsTable.id, { onDelete: 'set null' }),
+  filterLabelId: integer().references(() => labelsTable.id, { onDelete: 'set null' }),
+  // A person's id, or `unassigned`.
+  filterAssignee: text(),
+  showSubtasks: boolean().notNull().default(false),
 })

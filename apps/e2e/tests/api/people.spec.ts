@@ -28,6 +28,15 @@ test('everyone is listed, and each person sets their own avatar colour and sort'
   expect(refreshed.user).toMatchObject({ avatarColour: 7, boardSort: 'deadline' })
 })
 
+test('a saved filter must name a project or label that exists', async ({ page }) => {
+  await signIn(page)
+
+  const response = await page.request.patch('/api/people/me', {
+    data: { filterProjectId: 2147483000 },
+  })
+  expect(response.status()).toBe(400)
+})
+
 test('an avatar colour outside the ten is refused', async ({ page }) => {
   await signIn(page)
 

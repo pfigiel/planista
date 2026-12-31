@@ -26,6 +26,10 @@ export const authServer = betterAuth({
     additionalFields: {
       avatarColour: { type: 'number', input: false, defaultValue: 0 },
       boardSort: { type: 'string', input: false, defaultValue: 'priority' },
+      filterProjectId: { type: 'number', input: false, required: false },
+      filterLabelId: { type: 'number', input: false, required: false },
+      filterAssignee: { type: 'string', input: false, required: false },
+      showSubtasks: { type: 'boolean', input: false, defaultValue: false },
     },
   },
   session: {

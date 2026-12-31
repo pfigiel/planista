@@ -1,4 +1,4 @@
-import type { BoardSort } from '@/features/people/api/use-change-board-sort'
+import type { BoardSort } from '@/features/people/api/use-change-own-view'
 import type { DoneWindow } from '@/features/settings/api/settings'
 import type { Task } from '@/features/tasks/api/tasks'
 import { statuses } from '@/features/tasks/constants/task-fields'

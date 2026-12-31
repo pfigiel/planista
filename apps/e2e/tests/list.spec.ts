@@ -67,7 +67,9 @@ test.describe('on a wide screen', () => {
     await page.goto('/list')
     await expect(row(page, subtask.title)).toHaveCount(0)
 
-    await page.getByLabel('Pokaż podzadania').check()
+    await page.getByLabel('Pokaż podzadania').click()
+
+    await expect(page.getByLabel('Pokaż podzadania')).toBeChecked()
     const titles = await table(page).getByRole('row').allTextContents()
     const parentAt = titles.findIndex((text) => text.includes(parent.title))
 

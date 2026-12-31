@@ -1,6 +1,6 @@
 import type { Filters } from '@/features/filters/contexts/filters-context'
 import { matchesFilters } from '@/features/filters/utils/matches-filters'
-import type { BoardSort } from '@/features/people/api/use-change-board-sort'
+import type { BoardSort } from '@/features/people/api/use-change-own-view'
 import type { DoneWindow } from '@/features/settings/api/settings'
 import type { Task } from '@/features/tasks/api/tasks'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'

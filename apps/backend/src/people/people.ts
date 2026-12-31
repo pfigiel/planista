@@ -20,6 +20,10 @@ const ownChange = z
       .min(0)
       .max(avatarColourCount - 1),
     boardSort: z.enum(boardSorts),
+    filterProjectId: z.number().int().positive().nullable(),
+    filterLabelId: z.number().int().positive().nullable(),
+    filterAssignee: z.string().min(1).nullable(),
+    showSubtasks: z.boolean(),
   })
   .partial()
 
@@ -33,7 +37,14 @@ export const people = new Hono<SignedIn>()
       .update(usersTable)
       .set(context.req.valid('json'))
       .where(eq(usersTable.id, context.var.user.id))
-      .returning({ ...person, boardSort: usersTable.boardSort })
+      .returning({
+        ...person,
+        boardSort: usersTable.boardSort,
+        filterProjectId: usersTable.filterProjectId,
+        filterLabelId: usersTable.filterLabelId,
+        filterAssignee: usersTable.filterAssignee,
+        showSubtasks: usersTable.showSubtasks,
+      })
 
     return context.json(me)
   })

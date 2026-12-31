@@ -57,7 +57,8 @@ test.describe('on a wide screen', () => {
     const other = await createTask(page, { title: unique('Bez etykiet') })
 
     await page.goto('/')
-    await page.getByLabel('Pokaż podzadania').check()
+    await page.getByLabel('Pokaż podzadania').click()
+    await expect(page.getByLabel('Pokaż podzadania')).toBeChecked()
     await choose(page, page.getByRole('combobox', { name: 'Etykieta' }), last?.name ?? '')
 
     await expect(card(page, subtask.title)).toBeVisible()
@@ -110,6 +111,41 @@ test.describe('on a wide screen', () => {
     await page.reload()
     await expect(page.getByRole('radio', { name: 'Termin' })).toBeChecked()
     expect(await order()).toBe('deadline')
+  })
+
+  test('the filters and subtasks are saved for the person, and survive a reload', async ({
+    page,
+  }) => {
+    const project = await createGroup(page, 'projects', 'Ogród')
+    const inside = await createTask(page, { title: unique('Skosić trawę'), projectId: project.id })
+    const outside = await createTask(page, { title: unique('Umyć okna') })
+
+    await page.goto('/list')
+    await choose(page, page.getByRole('combobox', { name: 'Projekt', exact: true }), project.name)
+    await page.getByRole('checkbox', { name: 'Pokaż podzadania' }).click()
+    await expect(page.getByRole('checkbox', { name: 'Pokaż podzadania' })).toBeChecked()
+    await expect(page.getByRole('link', { name: outside.title })).toHaveCount(0)
+
+    await page.reload()
+
+    await expect(page.getByRole('combobox', { name: 'Projekt', exact: true })).toHaveValue(
+      project.name,
+    )
+    await expect(page.getByRole('checkbox', { name: 'Pokaż podzadania' })).toBeChecked()
+    await expect(page.getByRole('link', { name: inside.title })).toBeVisible()
+    await expect(page.getByRole('link', { name: outside.title })).toHaveCount(0)
+  })
+
+  test("deleting a project takes it out of everyone's saved filter", async ({ page }) => {
+    const project = await createGroup(page, 'projects', 'Strych')
+    await page.request.patch('/api/people/me', { data: { filterProjectId: project.id } })
+
+    await page.request.delete(`/api/projects/${project.id}`)
+
+    const session = await bodyOf<{ user: { filterProjectId: number | null } }>(
+      await page.request.get('/api/auth/get-session'),
+    )
+    expect(session.user.filterProjectId).toBeNull()
   })
 })
 

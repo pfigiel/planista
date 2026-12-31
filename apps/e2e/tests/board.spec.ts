@@ -105,7 +105,8 @@ test.describe('on a wide screen', () => {
     )
     await expect(card(page, subtask.title)).toHaveCount(0)
 
-    await page.getByLabel('Pokaż podzadania').check()
+    await page.getByLabel('Pokaż podzadania').click()
+    await expect(page.getByLabel('Pokaż podzadania')).toBeChecked()
 
     await expect(
       column(page, 'Gotowe').getByRole('article').filter({ hasText: subtask.title }),
