@@ -69,6 +69,34 @@ test.describe('on a wide screen', () => {
     await expect(shown.getByRole('img', { name: 'Nieprzypisane' })).toBeVisible()
   })
 
+  test('a deadline within a week is amber, and one further away is not', async ({ page }) => {
+    const soon = await createTask(page, {
+      title: unique('Odebrać paczkę'),
+      deadline: dayFromToday(7),
+    })
+    const today = await createTask(page, {
+      title: unique('Zapłacić czynsz'),
+      deadline: dayFromToday(0),
+    })
+    const later = await createTask(page, {
+      title: unique('Umówić dentystę'),
+      deadline: dayFromToday(8),
+    })
+    const amber = 'rgb(154, 98, 0)'
+
+    await page.goto('/')
+
+    for (const task of [soon, today])
+      await expect(card(page, task.title).getByText(shownDay(task.deadline ?? ''))).toHaveCSS(
+        'color',
+        amber,
+      )
+    await expect(card(page, later.title).getByText(shownDay(later.deadline ?? ''))).not.toHaveCSS(
+      'color',
+      amber,
+    )
+  })
+
   test('a repeating task says how often it repeats', async ({ page }) => {
     const task = await createTask(page, {
       title: unique('Podlać kwiaty'),

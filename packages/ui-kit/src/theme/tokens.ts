@@ -20,6 +20,8 @@ export const tokens = {
   danger: {
     color: { default: '#B51D17', strong: '#8E1610', subtle: '#FBE4E2' },
   },
+  /** Something close to going wrong, such as a deadline days away; dark enough to read as text. */
+  warning: { color: { default: '#9A6200' } },
   /** Colours of the logo and the decorative bars around it. */
   brand: {
     color: {
