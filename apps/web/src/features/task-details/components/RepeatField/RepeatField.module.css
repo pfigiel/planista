@@ -1,8 +1,12 @@
+/* The dropdown takes the value column of the row it sits in, and the details under it the row's
+   whole width, where seven weekday buttons have room. */
 .root {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pl-spacing-sm);
-  min-width: 0;
+  display: contents;
+}
+
+.details {
+  grid-column: 1 / -1;
+  margin-top: var(--pl-spacing-sm);
 }
 
 .line {

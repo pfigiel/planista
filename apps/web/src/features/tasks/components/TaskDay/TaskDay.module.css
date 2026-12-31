@@ -5,9 +5,11 @@
   white-space: nowrap;
 }
 
-.late {
-  color: var(--pl-danger-color-default);
-  font-weight: var(--pl-font-weight-semibold);
+@each $state, $colour in (late, soon), (danger, warning) {
+  .$(state) {
+    color: var(--pl-$(colour)-color-default);
+    font-weight: var(--pl-font-weight-semibold);
+  }
 }
 
 .icon {

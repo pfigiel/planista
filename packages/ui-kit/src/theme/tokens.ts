@@ -20,6 +20,8 @@ export const tokens = {
   danger: {
     color: { default: '#B51D17', strong: '#8E1610', subtle: '#FBE4E2' },
   },
+  /** Something close to going wrong, such as a deadline days away; dark enough to read as text. */
+  warning: { color: { default: '#9A6200' } },
   /** Colours of the logo and the decorative bars around it. */
   brand: {
     color: {
@@ -57,7 +59,11 @@ export const tokens = {
   /** The dark band across the top, and the bar of views along the bottom on a phone. */
   shell: {
     header: {
-      height: { mobile: '3.75rem', desktop: '4.25rem' },
+      /** With the status bar's height above, where an installed app draws under it. */
+      height: {
+        mobile: 'calc(3.75rem + env(safe-area-inset-top))',
+        desktop: 'calc(4.25rem + env(safe-area-inset-top))',
+      },
       background: { color: '#214A5F' },
       text: { color: '#FFFFFF' },
       active: { background: { color: '#3A6A82' } },

@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
 import { Icon, NumberField, Select, ToggleGroup } from '@planista/ui-kit'
 import { repeatKinds, repeatOf } from '@/features/task-details/utils/repeat-of'
@@ -8,7 +9,7 @@ import classes from './RepeatField.module.css'
 
 // The option for a task that doesn't repeat; kinds are never empty.
 const never = ''
-const weekdays = [1, 2, 3, 4, 5, 6, 7]
+const weekdays = [1, 2, 3, 4, 5, 6, 7] as const
 const units = ['day', 'week', 'month'] as const
 
 type Props = {
@@ -46,19 +47,22 @@ export const RepeatField = ({ repeat, deadline, labelClassName, onChange }: Prop
         onChange={choose}
       />
       {repeat?.kind === 'weekly' ? (
-        <ToggleGroup
-          label={t('taskDetails.repeat.weekdays')}
-          options={weekdays.map((weekday) => ({
-            value: String(weekday),
-            text: formatWeekday(weekday),
-            label: formatWeekday(weekday, 'long'),
-          }))}
-          value={repeat.weekdays.map(String)}
-          onChange={(picked) => onChange({ ...repeat, weekdays: picked.map(Number) })}
-        />
+        <div className={classes.details}>
+          <ToggleGroup
+            label={t('taskDetails.repeat.weekdays')}
+            options={weekdays.map((weekday) => ({
+              value: String(weekday),
+              // Two letters, as Polish calendars shorten them, to fit seven buttons in a narrow field.
+              text: t(`taskDetails.repeat.weekdayAbbreviations.${weekday}`),
+              label: formatWeekday(weekday, 'long'),
+            }))}
+            value={repeat.weekdays.map(String)}
+            onChange={(picked) => onChange({ ...repeat, weekdays: picked.map(Number) })}
+          />
+        </div>
       ) : null}
       {repeat?.kind === 'monthly' ? (
-        <div className={classes.line}>
+        <div className={clsx(classes.details, classes.line)}>
           <NumberField
             label={t('taskDetails.repeat.day')}
             value={repeat.day}
@@ -70,7 +74,7 @@ export const RepeatField = ({ repeat, deadline, labelClassName, onChange }: Prop
         </div>
       ) : null}
       {repeat?.kind === 'interval' ? (
-        <div className={classes.line}>
+        <div className={clsx(classes.details, classes.line)}>
           {t('taskDetails.repeat.every')}
           <NumberField
             label={t('taskDetails.repeat.count')}

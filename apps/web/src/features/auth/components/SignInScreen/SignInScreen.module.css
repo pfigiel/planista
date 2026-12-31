@@ -13,7 +13,9 @@
 
 .band {
   position: relative;
-  height: 11rem;
+
+  /* Under the status bar too, where an installed app draws under it. */
+  height: calc(11rem + env(safe-area-inset-top));
   overflow: hidden;
   background-color: var(--pl-brand-color-deep);
   color: var(--pl-brand-color-white);
@@ -29,7 +31,7 @@
 
 .logo {
   position: absolute;
-  top: var(--pl-spacing-lg);
+  top: calc(var(--pl-spacing-lg) + env(safe-area-inset-top));
   left: 1.25rem;
 
   --logo-ink: var(--pl-brand-color-white);
