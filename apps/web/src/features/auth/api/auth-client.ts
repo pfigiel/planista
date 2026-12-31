@@ -10,6 +10,10 @@ export const authClient = createAuthClient({
       user: {
         avatarColour: { type: 'number', input: false },
         boardSort: { type: 'string', input: false },
+        filterProjectId: { type: 'number', input: false, required: false },
+        filterLabelId: { type: 'number', input: false, required: false },
+        filterAssignee: { type: 'string', input: false, required: false },
+        showSubtasks: { type: 'boolean', input: false },
       },
     }),
   ],

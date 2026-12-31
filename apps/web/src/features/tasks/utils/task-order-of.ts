@@ -1,4 +1,4 @@
-import type { BoardSort } from '@/features/people/api/use-change-board-sort'
+import type { BoardSort } from '@/features/people/api/use-change-own-view'
 import type { Task } from '@/features/tasks/api/tasks'
 import { priorityRanks } from '@/features/tasks/constants/task-fields'
 
