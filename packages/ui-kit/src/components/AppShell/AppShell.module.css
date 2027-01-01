@@ -11,7 +11,7 @@
   display: flex;
   gap: 0.625rem;
   align-items: center;
-  padding: env(safe-area-inset-top) var(--pl-spacing-md) 0;
+  padding-inline: var(--pl-spacing-md);
   border: 0;
   background-color: var(--pl-shell-header-background-color);
   color: var(--pl-shell-header-text-color);
@@ -26,7 +26,8 @@
   /* Mantine adds the home indicator's inset to the height, which the token already holds. */
   height: var(--pl-shell-footer-height);
   display: flex;
-  padding: var(--pl-spacing-sm) var(--pl-spacing-sm) max(0.875rem, env(safe-area-inset-bottom));
+  padding: var(--pl-spacing-sm) var(--pl-spacing-sm)
+    max(0.875rem, env(safe-area-inset-bottom) - 0.875rem);
   border-top-color: var(--pl-border-color);
 
   @mixin desktop {

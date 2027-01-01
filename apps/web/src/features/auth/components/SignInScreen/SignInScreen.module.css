@@ -1,8 +1,15 @@
+/* Installed on iOS, the status bar takes the page's background where nothing fixed sits at the top,
+   so the page is the band's blue here and the screen paints the light background over it. */
+:global(body):has(.root) {
+  background-color: var(--pl-brand-color-deep);
+}
+
 /* Mobile: a dark band with the logo above the form. Desktop: the form beside a dark panel of bars. */
 .root {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  background-color: var(--pl-page-background-color);
 
   @mixin desktop {
     display: grid;
@@ -13,9 +20,7 @@
 
 .band {
   position: relative;
-
-  /* Under the status bar too, where an installed app draws under it. */
-  height: calc(11rem + env(safe-area-inset-top));
+  height: 11rem;
   overflow: hidden;
   background-color: var(--pl-brand-color-deep);
   color: var(--pl-brand-color-white);
@@ -29,23 +34,9 @@
   }
 }
 
-/* Installed on iOS, the status bar takes its colour from a fixed element at the top of the screen,
-   and blurs the page's light background over the band without one. */
-.statusBar {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 1;
-  height: env(safe-area-inset-top);
-  background-color: var(--pl-brand-color-deep);
-
-  @mixin desktop {
-    display: none;
-  }
-}
-
 .logo {
   position: absolute;
-  top: calc(var(--pl-spacing-lg) + env(safe-area-inset-top));
+  top: var(--pl-spacing-lg);
   left: 1.25rem;
 
   --logo-ink: var(--pl-brand-color-white);
