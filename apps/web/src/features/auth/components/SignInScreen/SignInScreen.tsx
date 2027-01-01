@@ -58,6 +58,7 @@ export const SignInScreen = () => {
 
   return (
     <div className={classes.root}>
+      <div aria-hidden="true" className={classes.statusBar} />
       <header className={classes.band}>
         <SignInArt layout="mobile" className={classes.mobileOnly} />
         <Logo className={classes.logo} />

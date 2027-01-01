@@ -69,7 +69,8 @@ export const tokens = {
       active: { background: { color: '#3A6A82' } },
     },
     footer: {
-      height: 'calc(4.75rem + env(safe-area-inset-bottom))',
+      /** Its items, then the home indicator's inset or, where there is none, a gap of its own. */
+      height: 'calc(3.875rem + max(0.875rem, env(safe-area-inset-bottom)))',
       active: { background: { color: '#DDE7EC' } },
     },
   },
