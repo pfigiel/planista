@@ -29,6 +29,20 @@
   }
 }
 
+/* Installed on iOS, the status bar takes its colour from a fixed element at the top of the screen,
+   and blurs the page's light background over the band without one. */
+.statusBar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: env(safe-area-inset-top);
+  background-color: var(--pl-brand-color-deep);
+
+  @mixin desktop {
+    display: none;
+  }
+}
+
 .logo {
   position: absolute;
   top: calc(var(--pl-spacing-lg) + env(safe-area-inset-top));
