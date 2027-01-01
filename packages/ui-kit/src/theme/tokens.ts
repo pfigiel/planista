@@ -59,18 +59,14 @@ export const tokens = {
   /** The dark band across the top, and the bar of views along the bottom on a phone. */
   shell: {
     header: {
-      /** With the status bar's height above, where an installed app draws under it. */
-      height: {
-        mobile: 'calc(3.75rem + env(safe-area-inset-top))',
-        desktop: 'calc(4.25rem + env(safe-area-inset-top))',
-      },
+      height: { mobile: '3.75rem', desktop: '4.25rem' },
       background: { color: '#214A5F' },
       text: { color: '#FFFFFF' },
       active: { background: { color: '#3A6A82' } },
     },
     footer: {
-      /** Its items, then the home indicator's inset or, where there is none, a gap of its own. */
-      height: 'calc(3.875rem + max(0.875rem, env(safe-area-inset-bottom)))',
+      /** Its items, then the room the home indicator's line needs, or a gap where there is none. */
+      height: 'calc(3.875rem + max(0.875rem, env(safe-area-inset-bottom) - 0.875rem))',
       active: { background: { color: '#DDE7EC' } },
     },
   },
