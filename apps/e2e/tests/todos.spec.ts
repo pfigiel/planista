@@ -7,15 +7,17 @@ const createTodo = async (page: Page, data: Record<string, unknown>) =>
   bodyOf<{ id: number; title: string }>(await page.request.post('/api/todos', { data }), 201)
 
 const list = (page: Page) => page.getByRole('list', { name: 'Codzienne' })
-const row = (page: Page, title: string) =>
-  list(page).getByRole('listitem').filter({ hasText: title })
+const doneList = (page: Page) => page.getByRole('list', { name: 'Zrobione dziś' })
+const row = (page: Page, title: string) => page.getByRole('listitem').filter({ hasText: title })
 
 test.describe('on a wide screen', () => {
   test.beforeEach(async ({ page }) => {
     await signIn(page)
   })
 
-  test('a to-do is added, ticked for today and stays ticked after a reload', async ({ page }) => {
+  test('a ticked to-do moves to the done group and stays there after a reload', async ({
+    page,
+  }) => {
     const title = unique('Witaminy')
 
     await page.goto('/')
@@ -28,12 +30,16 @@ test.describe('on a wide screen', () => {
     const done = row(page, title).getByRole('checkbox', { name: `Zrobione dziś: ${title}` })
     await done.click()
     await expect(done).toBeChecked()
+    await expect(doneList(page).getByRole('listitem').filter({ hasText: title })).toBeVisible()
+    await expect(page.getByText('Wszystko na dziś zrobione.')).toBeVisible()
 
     await page.reload()
     await expect(done).toBeChecked()
 
     await done.click()
     await expect(done).not.toBeChecked()
+    await expect(list(page).getByRole('listitem').filter({ hasText: title })).toBeVisible()
+    await expect(doneList(page)).toHaveCount(0)
     await page.goto('/list')
     await expect(page.getByText(title)).toHaveCount(0)
   })
@@ -58,7 +64,7 @@ test.describe('on a wide screen', () => {
     await window.getByRole('button', { name: 'Zapisz' }).click()
 
     await expect(window).toBeHidden()
-    await expect(row(page, renamed).getByRole('img', { name: 'Ma opis' })).toBeVisible()
+    await expect(row(page, renamed)).toContainText('Dziesięć minut rano')
     await expect(row(page, renamed).getByRole('img', { name: 'Wysoki priorytet' })).toBeVisible()
 
     await row(page, renamed)

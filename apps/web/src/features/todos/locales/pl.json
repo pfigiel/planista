@@ -4,9 +4,10 @@
   "add": "Dodaj codzienne zadanie",
   "confirmAdd": "Dodaj",
   "empty": "Nie ma jeszcze codziennych zadań.",
+  "allDone": "Wszystko na dziś zrobione.",
+  "doneToday": "Zrobione dziś",
   "done": "Zrobione dziś: {{title}}",
   "open": "Otwórz: {{title}}",
-  "hasDescription": "Ma opis",
   "editor": "Codzienne zadanie",
   "fields": {
     "title": "Tytuł",

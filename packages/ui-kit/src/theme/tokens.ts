@@ -20,6 +20,9 @@ export const tokens = {
   danger: {
     color: { default: '#B51D17', strong: '#8E1610', subtle: '#FBE4E2' },
   },
+  /** Something done as it should be, such as a to-do ticked today: a tint of the accent, and a
+   * green dark enough to read as text and to carry a white check. */
+  success: { color: { default: '#1A7A61', subtle: 'rgb(127 214 194 / 22%)' } },
   /** Something close to going wrong, such as a deadline days away; dark enough to read as text. */
   warning: { color: { default: '#9A6200' } },
   /** Colours of the logo and the decorative bars around it. */

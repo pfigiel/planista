@@ -33,3 +33,28 @@
   box-shadow: var(--pl-card-shadow);
   list-style: none;
 }
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-sm);
+  padding-top: var(--pl-spacing-sm);
+}
+
+.doneHeading {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  margin: 0;
+  color: var(--pl-success-color-default);
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-bold);
+}
+
+/* A tint of its own rather than a surface: the colour says the day's work is done. */
+.doneList {
+  --pl-checkbox-checked-color: var(--pl-success-color-default);
+
+  background-color: var(--pl-success-color-subtle);
+  box-shadow: none;
+}
