@@ -69,8 +69,10 @@ test('deleting a label after confirming keeps its tasks and clears its filter', 
 
   await page.goto('/board')
   await choose(page, page.getByRole('combobox', { name: 'Etykieta' }), label.name)
-  await page.getByRole('button', { name: 'Menu konta' }).click()
-  await page.getByRole('menuitem', { name: 'Projekty i etykiety' }).click()
+  await page
+    .getByRole('navigation', { name: 'Widoki' })
+    .getByRole('link', { name: 'Projekty i etykiety' })
+    .click()
 
   await row(page, 'Etykiety', label.name)
     .getByRole('button', { name: `Usuń: ${label.name}` })

@@ -99,8 +99,8 @@ test.describe('on a phone', () => {
 
     await page.goto('/board')
     await page
-      .getByRole('navigation', { name: 'Widoki' })
-      .getByRole('link', { name: 'Dodaj' })
+      .getByRole('toolbar', { name: 'Działania' })
+      .getByRole('button', { name: 'Dodaj' })
       .click()
     const view = page.getByRole('main', { name: 'Nowe zadanie' })
 

@@ -212,10 +212,10 @@ test.describe('on a phone', () => {
     const view = page.getByRole('main', { name: `Zadanie: ${task.title}` })
 
     await expect(view).toBeVisible()
-    await expect(page.getByRole('navigation', { name: 'Widoki' })).toHaveCount(0)
+    await expect(page.getByRole('toolbar', { name: 'Działania' })).toHaveCount(0)
 
     await view.getByRole('button', { name: 'Wróć' }).click()
     await expect(view).toHaveCount(0)
-    await expect(page.getByRole('navigation', { name: 'Widoki' })).toBeVisible()
+    await expect(page.getByRole('toolbar', { name: 'Działania' })).toBeVisible()
   })
 })

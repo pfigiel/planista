@@ -25,19 +25,12 @@
 }
 
 .pill {
-  @mixin transition;
-
   display: flex;
   align-items: center;
   justify-content: center;
   width: 3.375rem;
   height: 1.875rem;
   border-radius: var(--pl-radius-sm);
-  transition-property: background-color;
-
-  .item[aria-current='page'] & {
-    background-color: var(--pl-shell-footer-active-background-color);
-  }
 }
 
 .icon {
@@ -45,6 +38,6 @@
   height: 1.25rem;
 }
 
-.add {
+.main {
   background-color: var(--pl-accent-color-default);
 }

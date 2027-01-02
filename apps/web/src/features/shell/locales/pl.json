@@ -9,10 +9,12 @@
   "account": {
     "menu": "Menu konta",
     "title": "Konto",
-    "details": "Szczegóły konta",
-    "groups": "Projekty i etykiety"
+    "details": "Szczegóły konta"
   },
   "back": "Wróć",
   "close": "Zamknij",
-  "add": "Dodaj"
+  "add": "Dodaj",
+  "navigation": "Nawigacja",
+  "groups": "Projekty i etykiety",
+  "actions": "Działania"
 }

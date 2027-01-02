@@ -99,17 +99,23 @@ test.describe('on a wide screen', () => {
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 
-  test('the bar leads to the to-dos, which have no filters or new task and edit in a panel', async ({
+  test('the to-dos are added from the bar, which has no filters, and edited in a panel', async ({
     page,
   }) => {
     await signIn(page)
     const todo = await createTodo(page, { title: unique('Spacer') })
-    const bar = page.getByRole('contentinfo')
+    const bar = page.getByRole('toolbar', { name: 'Działania' })
 
-    await page.goto('/board')
-    await bar.getByRole('link', { name: 'Codzienne' }).click()
-    await expect(bar.getByRole('button', { name: 'Filtry' })).toBeHidden()
-    await expect(bar.getByRole('link', { name: 'Dodaj' })).toBeHidden()
+    await page.goto('/todo')
+    await expect(bar.getByRole('button', { name: 'Filtry' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Nowe zadanie' })).toHaveCount(0)
+
+    const title = unique('Rozciąganie')
+    await bar.getByRole('button', { name: 'Dodaj' }).click()
+    const newTodo = page.getByRole('dialog', { name: 'Nowe codzienne zadanie' })
+    await newTodo.getByRole('textbox', { name: 'Tytuł' }).fill(title)
+    await newTodo.getByRole('button', { name: 'Zapisz' }).click()
+    await expect(row(page, title)).toBeVisible()
 
     await row(page, todo.title)
       .getByRole('button', { name: `Otwórz: ${todo.title}` })

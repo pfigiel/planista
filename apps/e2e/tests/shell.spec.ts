@@ -11,7 +11,7 @@ test.describe('on a wide screen', () => {
     await page.goto('/board')
   })
 
-  test('the header switches between the board and the list', async ({ page }) => {
+  test('the sidebar switches between the views', async ({ page }) => {
     await expect(page.getByRole('banner')).toContainText('Planista')
     await expect(views(page).getByRole('link', { name: 'Tablica' })).toHaveAttribute(
       'aria-current',
@@ -28,7 +28,7 @@ test.describe('on a wide screen', () => {
     )
   })
 
-  test('the account menu leads to the account and to projects and labels, and back', async ({
+  test('the account menu leads to the account and back, and the sidebar to projects and labels', async ({
     page,
   }) => {
     await views(page).getByRole('link', { name: 'Lista' }).click()
@@ -41,9 +41,10 @@ test.describe('on a wide screen', () => {
     await page.getByRole('button', { name: 'Wróć' }).click()
     await expect(page).toHaveURL('/list')
 
-    await accountMenu(page).click()
-    await page.getByRole('menuitem', { name: 'Projekty i etykiety' }).click()
+    await views(page).getByRole('link', { name: 'Projekty i etykiety' }).click()
     await expect(page.getByRole('heading', { name: 'Projekty i etykiety' })).toBeVisible()
+    await accountMenu(page).click()
+    await expect(page.getByRole('menuitem', { name: 'Projekty i etykiety' })).toHaveCount(0)
   })
 
   test('a screen opened from its address goes back to the board', async ({ page }) => {
@@ -62,13 +63,30 @@ test.describe('on a phone', () => {
     await page.goto('/board')
   })
 
-  test('the views move to a bar along the bottom', async ({ page }) => {
-    const bar = page.getByRole('contentinfo').getByRole('navigation', { name: 'Widoki' })
+  test('the navigation opens from the header’s button and closes once a screen is chosen', async ({
+    page,
+  }) => {
+    const menu = page.getByRole('button', { name: 'Nawigacja' })
 
-    await expect(page.getByRole('banner').getByRole('link', { name: 'Lista' })).toBeHidden()
-    await bar.getByRole('link', { name: 'Lista' }).click()
+    await expect(views(page)).toBeHidden()
+    await menu.click()
+    await views(page).getByRole('link', { name: 'Codzienne' }).click()
 
-    await expect(page).toHaveURL('/list')
+    await expect(page).toHaveURL('/todo')
+    await expect(views(page)).toBeHidden()
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('the task views put a new task and the filters in a bar along the bottom', async ({
+    page,
+  }) => {
+    const bar = page.getByRole('toolbar', { name: 'Działania' })
+
+    await expect(bar.getByRole('button', { name: 'Dodaj' })).toBeVisible()
+    await expect(bar.getByRole('button', { name: 'Filtry' })).toBeVisible()
+
+    await page.goto('/account')
+    await expect(bar).toHaveCount(0)
   })
 
   test('the account menu rises as a panel from the bottom, and signs out', async ({ page }) => {

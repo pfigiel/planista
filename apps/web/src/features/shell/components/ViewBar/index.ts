@@ -1,1 +1,0 @@
-export { ViewBar } from './ViewBar'

@@ -10,6 +10,7 @@ import { useFilters } from '@/features/filters/contexts/filters-context'
 import { matchesFilters } from '@/features/filters/utils/matches-filters'
 import type { BoardSort } from '@/features/people/api/use-change-own-view'
 import { settingsQuery } from '@/features/settings/api/settings'
+import { TaskViewActions } from '@/features/shell/components/TaskViewActions'
 import { tasksQuery } from '@/features/tasks/api/tasks'
 import type { Status } from '@/features/tasks/constants/task-fields'
 import { useTaskLookups } from '@/features/tasks/hooks/use-task-lookups'
@@ -46,7 +47,10 @@ export const BoardScreen = () => {
 
   if (!desktop)
     return (
-      <MobileBoard columns={columns} lookups={lookups} today={today} emptyTextOf={emptyTextOf} />
+      <>
+        <MobileBoard columns={columns} lookups={lookups} today={today} emptyTextOf={emptyTextOf} />
+        <TaskViewActions />
+      </>
     )
 
   return (

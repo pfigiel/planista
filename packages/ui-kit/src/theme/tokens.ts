@@ -67,6 +67,8 @@ export const tokens = {
       text: { color: '#FFFFFF' },
       active: { background: { color: '#3A6A82' } },
     },
+    /** The navigation down the side, and the tint of the screen it is on. */
+    navbar: { width: '15rem', active: { background: { color: '#DDE7EC' } } },
     footer: {
       /** Its items, then the room the home indicator's line needs, or a gap where there is none. */
       height: 'calc(3.875rem + max(0.875rem, env(safe-area-inset-bottom) - 0.875rem))',
