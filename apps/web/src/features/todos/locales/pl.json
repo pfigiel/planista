@@ -1,0 +1,21 @@
+{
+  "title": "Codzienne",
+  "intro": "Odhaczone zadania wracają co dzień o północy.",
+  "add": "Dodaj codzienne zadanie",
+  "confirmAdd": "Dodaj",
+  "empty": "Nie ma jeszcze codziennych zadań.",
+  "done": "Zrobione dziś: {{title}}",
+  "open": "Otwórz: {{title}}",
+  "hasDescription": "Ma opis",
+  "editor": "Codzienne zadanie",
+  "fields": {
+    "title": "Tytuł",
+    "description": "Opis",
+    "priority": "Priorytet"
+  },
+  "titleEmpty": "Tytuł nie może być pusty.",
+  "save": "Zapisz",
+  "delete": "Usuń",
+  "deleteTitle": "Usunąć „{{title}}”?",
+  "deleteText": "Razem z historią jego odhaczeń. Tego nie da się cofnąć."
+}

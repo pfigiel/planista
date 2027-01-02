@@ -1,0 +1,31 @@
+.window {
+  width: min(var(--pl-dialog-width), 100%);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--pl-spacing-md);
+  padding: 1.25rem var(--pl-spacing-lg) var(--pl-spacing-lg);
+}
+
+.heading {
+  @mixin heading sm;
+
+  margin: 0;
+  padding-right: var(--pl-icon-button-size);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  padding-top: var(--pl-spacing-sm);
+}

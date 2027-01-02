@@ -3,7 +3,8 @@
   "views": {
     "label": "Widoki",
     "board": "Tablica",
-    "list": "Lista"
+    "list": "Lista",
+    "todo": "Codzienne"
   },
   "account": {
     "menu": "Menu konta",

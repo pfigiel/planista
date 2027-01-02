@@ -15,6 +15,7 @@ import { Route as SignedInIndexRouteImport } from './../routes/_signed-in/index'
 import { Route as SignedInAccountRouteImport } from './../routes/_signed-in/account'
 import { Route as SignedInListRouteImport } from './../routes/_signed-in/list'
 import { Route as SignedInProjectsAndLabelsRouteImport } from './../routes/_signed-in/projects-and-labels'
+import { Route as SignedInTodoRouteImport } from './../routes/_signed-in/todo'
 
 const SignedInRoute = SignedInRouteImport.update({
   id: '/_signed-in',
@@ -46,6 +47,11 @@ const SignedInProjectsAndLabelsRoute =
     path: '/projects-and-labels',
     getParentRoute: () => SignedInRoute,
   } as any)
+const SignedInTodoRoute = SignedInTodoRouteImport.update({
+  id: '/todo',
+  path: '/todo',
+  getParentRoute: () => SignedInRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SignedInIndexRoute
@@ -53,12 +59,14 @@ export interface FileRoutesByFullPath {
   '/account': typeof SignedInAccountRoute
   '/list': typeof SignedInListRoute
   '/projects-and-labels': typeof SignedInProjectsAndLabelsRoute
+  '/todo': typeof SignedInTodoRoute
 }
 export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/account': typeof SignedInAccountRoute
   '/list': typeof SignedInListRoute
   '/projects-and-labels': typeof SignedInProjectsAndLabelsRoute
+  '/todo': typeof SignedInTodoRoute
   '/': typeof SignedInIndexRoute
 }
 export interface FileRoutesById {
@@ -68,13 +76,15 @@ export interface FileRoutesById {
   '/_signed-in/account': typeof SignedInAccountRoute
   '/_signed-in/list': typeof SignedInListRoute
   '/_signed-in/projects-and-labels': typeof SignedInProjectsAndLabelsRoute
+  '/_signed-in/todo': typeof SignedInTodoRoute
   '/_signed-in/': typeof SignedInIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in' | '/account' | '/list' | '/projects-and-labels'
+  fullPaths:
+    '/' | '/sign-in' | '/account' | '/list' | '/projects-and-labels' | '/todo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/sign-in' | '/account' | '/list' | '/projects-and-labels' | '/'
+  to: '/sign-in' | '/account' | '/list' | '/projects-and-labels' | '/todo' | '/'
   id:
     | '__root__'
     | '/_signed-in'
@@ -82,6 +92,7 @@ export interface FileRouteTypes {
     | '/_signed-in/account'
     | '/_signed-in/list'
     | '/_signed-in/projects-and-labels'
+    | '/_signed-in/todo'
     | '/_signed-in/'
   fileRoutesById: FileRoutesById
 }
@@ -134,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInProjectsAndLabelsRouteImport
       parentRoute: typeof SignedInRoute
     }
+    '/_signed-in/todo': {
+      id: '/_signed-in/todo'
+      path: '/todo'
+      fullPath: '/todo'
+      preLoaderRoute: typeof SignedInTodoRouteImport
+      parentRoute: typeof SignedInRoute
+    }
   }
 }
 
@@ -141,6 +159,7 @@ interface SignedInRouteChildren {
   SignedInAccountRoute: typeof SignedInAccountRoute
   SignedInListRoute: typeof SignedInListRoute
   SignedInProjectsAndLabelsRoute: typeof SignedInProjectsAndLabelsRoute
+  SignedInTodoRoute: typeof SignedInTodoRoute
   SignedInIndexRoute: typeof SignedInIndexRoute
 }
 
@@ -148,6 +167,7 @@ const SignedInRouteChildren: SignedInRouteChildren = {
   SignedInAccountRoute: SignedInAccountRoute,
   SignedInListRoute: SignedInListRoute,
   SignedInProjectsAndLabelsRoute: SignedInProjectsAndLabelsRoute,
+  SignedInTodoRoute: SignedInTodoRoute,
   SignedInIndexRoute: SignedInIndexRoute,
 }
 

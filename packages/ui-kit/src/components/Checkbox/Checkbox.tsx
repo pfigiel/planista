@@ -3,13 +3,16 @@ import classes from './Checkbox.module.css'
 
 export type Props = {
   label: string
+  /** For a box whose row already says what it ticks; the label is then only read out. */
+  hiddenLabel?: boolean
   checked: boolean
   onChange: (checked: boolean) => void
 }
 
-export const Checkbox = ({ label, checked, onChange }: Props) => (
+export const Checkbox = ({ label, hiddenLabel = false, checked, onChange }: Props) => (
   <MantineCheckbox
-    label={label}
+    label={hiddenLabel ? undefined : label}
+    aria-label={hiddenLabel ? label : undefined}
     checked={checked}
     classNames={{
       root: classes.root,

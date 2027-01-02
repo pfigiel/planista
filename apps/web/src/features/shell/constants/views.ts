@@ -1,7 +1,8 @@
 import type { IconName } from '@planista/ui-kit'
 
-// The two ways of looking at the tasks, in the order the navigation shows them.
+// The screens the navigation leads to, in its order; only the tasks' views are filtered.
 export const views = [
-  { to: '/', icon: 'board', label: 'shell.views.board' },
-  { to: '/list', icon: 'list', label: 'shell.views.list' },
-] as const satisfies { to: string; icon: IconName; label: string }[]
+  { to: '/', icon: 'board', label: 'shell.views.board', filtered: true },
+  { to: '/list', icon: 'list', label: 'shell.views.list', filtered: true },
+  { to: '/todo', icon: 'checklist', label: 'shell.views.todo', filtered: false },
+] as const satisfies { to: string; icon: IconName; label: string; filtered: boolean }[]

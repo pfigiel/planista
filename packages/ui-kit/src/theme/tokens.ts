@@ -101,6 +101,8 @@ export const tokens = {
     shadow: '0 18px 48px rgb(20 39 47 / 35%)',
   },
   confirm: { width: '25rem' },
+  // A small window holding a short form, such as a daily to-do's.
+  dialog: { width: '32rem' },
   checkbox: { checked: { color: '#2B5C75' }, check: { color: '#FFFFFF' } },
   segmented: {
     track: { color: '#D5E0E6' },

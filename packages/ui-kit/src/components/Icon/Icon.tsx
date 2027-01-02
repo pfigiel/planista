@@ -11,6 +11,7 @@ const glyphs = {
     </>
   ),
   list: <path d="M2 4h12M2 8h12M2 12h12" />,
+  checklist: <path d="M2 4l1.5 1.5L6 3M2 10.5 3.5 12 6 9.5M8.5 4.5H14M8.5 11H14" />,
   filter: <path d="M2 4h12M4.5 8h7M6.5 12h3" />,
   user: (
     <>

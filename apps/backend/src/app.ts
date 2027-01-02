@@ -7,6 +7,7 @@ import { links } from './links'
 import { people } from './people'
 import { settings } from './settings'
 import { tasks } from './tasks'
+import { todos } from './todos'
 
 // A task, person, project or label named in a request that does not exist.
 const foreignKeyViolation = '23503'
@@ -22,6 +23,7 @@ export const app = new Hono()
   .route('/tasks', tasks)
   .route('/tasks/:taskId/comments', comments)
   .route('/tasks/:taskId/links', links)
+  .route('/todos', todos)
   .onError((error, context) => {
     const code = (error.cause as { code?: unknown } | undefined)?.code
 

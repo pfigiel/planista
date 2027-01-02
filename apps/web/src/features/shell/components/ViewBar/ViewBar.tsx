@@ -13,8 +13,8 @@ export const ViewBar = () => {
   const matchRoute = useMatchRoute()
   const { activeCount } = useFilters()
   const [filtersOpened, filtersSheet] = useDisclosure(false)
-  // The filters belong to the views; the account's screens have nothing to filter.
-  const onView = views.some((view) => matchRoute({ to: view.to }) !== false)
+  // The filters belong to the tasks' views; other screens have nothing to filter.
+  const onView = views.some((view) => view.filtered && matchRoute({ to: view.to }) !== false)
 
   return (
     <nav aria-label={t('shell.views.label')} className={classes.root}>

@@ -1,8 +1,8 @@
 import { eq } from 'drizzle-orm'
+import { today } from '../../calendar'
 import type { db } from '../../db'
 import { taskLabelsTable, tasksTable } from '../db'
 import { addDays, daysBetween, nextDeadlineOf } from './next-deadline-of'
-import { today } from './today'
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0]
 
