@@ -1,5 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createContext, use, type ReactNode } from 'react'
+import { useDisclosure } from '@planista/ui-kit'
 import { sessionQuery } from '@/features/auth/api/session-query'
 import { useChangeOwnView } from '@/features/people/api/use-change-own-view'
 
@@ -17,6 +18,9 @@ type FiltersState = {
   setFilters: (change: Partial<Filters>) => void
   clear: () => void
   setShowSubtasks: (show: boolean) => void
+  /** Whether the wide screen's panel of filters is open; kept while moving between the views. */
+  panelOpened: boolean
+  togglePanel: () => void
 }
 
 const FiltersContext = createContext<FiltersState | null>(null)
@@ -29,6 +33,7 @@ type Props = {
 export const FiltersProvider = ({ children }: Props) => {
   const { data: session } = useSuspenseQuery(sessionQuery)
   const changeView = useChangeOwnView()
+  const [panelOpened, panel] = useDisclosure(false)
   const user = session?.user
   const filters: Filters = {
     projectId: user?.filterProjectId ?? null,
@@ -50,6 +55,8 @@ export const FiltersProvider = ({ children }: Props) => {
     setFilters,
     clear: () => setFilters({ projectId: null, labelId: null, assignee: null }),
     setShowSubtasks: (showSubtasks) => changeView({ showSubtasks }),
+    panelOpened,
+    togglePanel: panel.toggle,
   }
 
   return <FiltersContext value={value}>{children}</FiltersContext>

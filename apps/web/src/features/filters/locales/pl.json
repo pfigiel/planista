@@ -7,6 +7,8 @@
   "allPeople": "Wszystkie osoby",
   "unassigned": "Nieprzypisane",
   "clear": "Wyczyść filtry",
+  "clearOne": "Wyczyść filtr: {{field}}",
+  "chip": "{{field}}: {{value}}",
   "showSubtasks": "Pokaż podzadania",
   "sort": {
     "label": "Sortowanie",

@@ -1,14 +1,8 @@
-/* Beside its name on a wide screen, below it in the phone's panel. */
+/* Below its name, as the fields beside it are. */
 .root {
   display: flex;
   flex-direction: column;
   gap: var(--pl-spacing-xs);
   color: var(--pl-text-color-dimmed);
   font-size: var(--pl-text-font-size-sm);
-
-  @mixin desktop {
-    flex-direction: row;
-    gap: var(--pl-spacing-sm);
-    align-items: center;
-  }
 }

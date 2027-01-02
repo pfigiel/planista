@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { signIn } from '../support/accounts'
 import { bodyOf, createGroup, createTask, taskOf, unique } from '../support/api'
 import { choose } from '../support/choose'
+import { openFilters } from '../support/filters'
 
 type Group = { id: number; name: string }
 
@@ -68,6 +69,7 @@ test('deleting a label after confirming keeps its tasks and clears its filter', 
   const task = await createTask(page, { labelIds: [label.id] })
 
   await page.goto('/board')
+  await openFilters(page)
   await choose(page, page.getByRole('combobox', { name: 'Etykieta' }), label.name)
   await page
     .getByRole('navigation', { name: 'Widoki' })

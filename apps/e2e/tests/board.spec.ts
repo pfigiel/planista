@@ -9,6 +9,7 @@ import {
   taskOf,
   unique,
 } from '../support/api'
+import { openFilters } from '../support/filters'
 
 const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
 const card = (page: Page, title: string) => page.getByRole('article').filter({ hasText: title })
@@ -133,6 +134,7 @@ test.describe('on a wide screen', () => {
     )
     await expect(card(page, subtask.title)).toHaveCount(0)
 
+    await openFilters(page)
     await page.getByLabel('Pokaż podzadania').click()
     await expect(page.getByLabel('Pokaż podzadania')).toBeChecked()
 
