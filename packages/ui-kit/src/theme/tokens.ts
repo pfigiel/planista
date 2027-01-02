@@ -109,10 +109,7 @@ export const tokens = {
   // A small window holding a short form, such as a daily to-do's.
   dialog: { width: '32rem' },
   checkbox: { checked: { color: '#2B5C75' }, check: { color: '#FFFFFF' } },
-  segmented: {
-    track: { color: '#D5E0E6' },
-    selected: { color: '#2B5C75', text: { color: '#FFFFFF' } },
-  },
+  segmented: { selected: { color: '#2B5C75', text: { color: '#FFFFFF' } } },
   /** The tint a filter takes while it narrows what the views show. */
   filter: {
     active: { border: { color: '#2B5C75' }, background: { color: '#DDEBF1' } },

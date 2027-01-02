@@ -1,14 +1,12 @@
-import type { BoardSort } from '@/features/people/api/use-change-own-view'
 import type { DoneWindow } from '@/features/settings/api/settings'
 import type { Task } from '@/features/tasks/api/tasks'
 import { statuses } from '@/features/tasks/constants/task-fields'
 import { recentlyFinished } from '@/features/tasks/utils/recently-finished'
-import { taskOrderOf } from '@/features/tasks/utils/task-order-of'
 
 type Options = {
   showSubtasks: boolean
   doneWindow: DoneWindow
-  sort: BoardSort
+  order: (a: Task, b: Task) => number
   /** YYYY-MM-DD, where the person is. */
   today: string
 }
@@ -23,7 +21,7 @@ export const boardColumnsOf = (tasks: Task[], options: Options) => {
 
   return statuses.map((status) => ({
     status,
-    tasks: shown.filter((task) => task.status === status).sort(taskOrderOf(options.sort)),
+    tasks: shown.filter((task) => task.status === status).sort(options.order),
   }))
 }
 

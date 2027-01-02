@@ -1,0 +1,43 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-spacing-xs);
+}
+
+.button {
+  @mixin transition;
+
+  display: flex;
+  gap: var(--pl-spacing-xs);
+  align-items: center;
+  height: var(--pl-input-height);
+  padding: 0 0.875rem;
+  border: 1px solid var(--pl-menu-border-color);
+  border-radius: var(--pl-radius-sm);
+  background-color: var(--pl-input-background-color);
+  color: var(--pl-text-color-default);
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-medium);
+  white-space: nowrap;
+  transition-property: background-color, border-color, color;
+
+  &[aria-pressed='true'] {
+    padding-left: 0.375rem;
+    border-color: var(--pl-segmented-selected-color);
+    background-color: var(--pl-segmented-selected-color);
+    color: var(--pl-segmented-selected-text-color);
+  }
+}
+
+/* Its place in the order, read out before the option's name. */
+.rank {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background-color: var(--pl-segmented-selected-text-color);
+  color: var(--pl-segmented-selected-color);
+  font-size: var(--pl-text-font-size-sm);
+  font-weight: var(--pl-font-weight-semibold);
+}

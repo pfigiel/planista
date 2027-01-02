@@ -1,11 +1,9 @@
 import type { Filters } from '@/features/filters/contexts/filters-context'
 import { matchesFilters } from '@/features/filters/utils/matches-filters'
-import type { BoardSort } from '@/features/people/api/use-change-own-view'
 import type { DoneWindow } from '@/features/settings/api/settings'
 import type { Task } from '@/features/tasks/api/tasks'
 import type { TaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import { recentlyFinished } from '@/features/tasks/utils/recently-finished'
-import { taskOrderOf } from '@/features/tasks/utils/task-order-of'
 
 export type ListRow = {
   task: Task
@@ -18,7 +16,7 @@ type Options = {
   filters: Filters
   showSubtasks: boolean
   doneWindow: DoneWindow
-  sort: BoardSort
+  order: (a: Task, b: Task) => number
   today: string
 }
 
@@ -34,7 +32,7 @@ export const listRowsOf = (
 
   return tasks
     .filter((task) => task.parentId === null && (task.status === 'done') === finished)
-    .sort(taskOrderOf(options.sort))
+    .sort(options.order)
     .flatMap((task) => {
       const subtasks = options.showSubtasks
         ? (lookups.subtasks.get(task.id) ?? []).filter((subtask) =>

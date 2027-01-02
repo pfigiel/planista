@@ -9,7 +9,7 @@ export const authClient = createAuthClient({
     inferAdditionalFields({
       user: {
         avatarColour: { type: 'number', input: false },
-        boardSort: { type: 'string', input: false },
+        sortKeys: { type: 'string[]', input: false },
         filterProjectId: { type: 'number', input: false, required: false },
         filterLabelId: { type: 'number', input: false, required: false },
         filterAssignee: { type: 'string', input: false, required: false },

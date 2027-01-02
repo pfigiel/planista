@@ -43,6 +43,20 @@
       "when": 1798916885653,
       "tag": "0005_save-sidebar",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798917426762,
+      "tag": "0006_sort-by-several-keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798917432392,
+      "tag": "0007_drop-single-sort",
+      "breakpoints": true
     }
   ]
 }

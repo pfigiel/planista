@@ -25,7 +25,7 @@ export const authServer = betterAuth({
     // /api/people/me, never through Better Auth's own endpoints.
     additionalFields: {
       avatarColour: { type: 'number', input: false, defaultValue: 0 },
-      boardSort: { type: 'string', input: false, defaultValue: 'priority' },
+      sortKeys: { type: 'string[]', input: false, defaultValue: ['priority', 'deadline'] },
       filterProjectId: { type: 'number', input: false, required: false },
       filterLabelId: { type: 'number', input: false, required: false },
       filterAssignee: { type: 'string', input: false, required: false },

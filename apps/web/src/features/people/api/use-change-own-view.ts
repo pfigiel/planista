@@ -1,12 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { json, send } from '@/api/requests'
 import { sessionQuery } from '@/features/auth/api/session-query'
-
-export type BoardSort = 'priority' | 'deadline'
+import type { SortKey } from '@/features/filters/constants/sort-keys'
 
 /** How the app looks for one person: the views' order, filters and subtasks, and the sidebar. */
 export type OwnView = {
-  boardSort: BoardSort
+  sortKeys: SortKey[]
   filterProjectId: number | null
   filterLabelId: number | null
   /** A person's id, or `unassigned`. */

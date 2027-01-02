@@ -1,7 +1,7 @@
 import { asc, eq } from 'drizzle-orm'
 import { Hono } from 'hono'
 import { z } from 'zod'
-import { boardSorts, signedIn, usersTable, type SignedIn } from '../auth'
+import { signedIn, sortKeys, usersTable, type SignedIn } from '../auth'
 import { db } from '../db'
 import { validate } from '../validation'
 import { avatarColourCount } from './constants'
@@ -19,7 +19,9 @@ const ownChange = z
       .int()
       .min(0)
       .max(avatarColourCount - 1),
-    boardSort: z.enum(boardSorts),
+    sortKeys: z
+      .array(z.enum(sortKeys))
+      .refine((keys) => new Set(keys).size === keys.length, 'Each key at most once'),
     filterProjectId: z.number().int().positive().nullable(),
     filterLabelId: z.number().int().positive().nullable(),
     filterAssignee: z.string().min(1).nullable(),
@@ -40,7 +42,7 @@ export const people = new Hono<SignedIn>()
       .where(eq(usersTable.id, context.var.user.id))
       .returning({
         ...person,
-        boardSort: usersTable.boardSort,
+        sortKeys: usersTable.sortKeys,
         filterProjectId: usersTable.filterProjectId,
         filterLabelId: usersTable.filterLabelId,
         filterAssignee: usersTable.filterAssignee,
