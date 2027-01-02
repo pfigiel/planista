@@ -40,7 +40,7 @@ test.describe('on a wide screen', () => {
     await page.getByRole('button', { name: 'Nowe zadanie' }).click()
     await expect(window.getByRole('textbox', { name: 'Tytuł' })).toHaveValue('')
     await expect(window.getByRole('textbox', { name: 'Tytuł' })).toBeFocused()
-    await window.getByRole('button', { name: 'Zamknij' }).click()
+    await page.keyboard.press('Escape')
     await expect(window).toBeHidden()
     const done = row(page, title).getByRole('checkbox', { name: `Zrobione dziś: ${title}` })
     await done.click()

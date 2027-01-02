@@ -1,5 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon, LinkButton, useConfirm } from '@planista/ui-kit'
 import { SavedComments } from '@/features/comments/components/SavedComments'
@@ -48,6 +48,10 @@ export const TaskView = ({ task, label, onClose }: Props) => {
   const saveDescription = () => {
     if (description !== task.description) change({ description })
   }
+
+  // Escape or the browser's back button closes the task without the field losing focus first.
+  const saveOnClose = useEffectEvent(saveDescription)
+  useEffect(() => () => saveOnClose(), [])
 
   const remove = async () => {
     const confirmed = await confirm({

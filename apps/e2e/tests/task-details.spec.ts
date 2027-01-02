@@ -27,6 +27,17 @@ test.describe('on a wide screen', () => {
     await expect(page.getByRole('link', { name: task.title, exact: true })).toBeVisible()
   })
 
+  test('Escape closes the task, keeping a description still being typed', async ({ page }) => {
+    const task = await createTask(page, { title: unique('Zamówić tort') })
+
+    await page.goto(`/?task=${task.id}`)
+    await details(page, task.title).getByRole('textbox', { name: 'Opis' }).fill('Czekoladowy')
+    await page.keyboard.press('Escape')
+
+    await expect(details(page, task.title)).toHaveCount(0)
+    await expect.poll(async () => (await taskOf(page, task.id)).description).toBe('Czekoladowy')
+  })
+
   test('the board stays in place while an opening task loads', async ({ page }) => {
     const task = await createTask(page, { title: unique('Odkurzyć') })
 

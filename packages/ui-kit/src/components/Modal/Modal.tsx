@@ -45,11 +45,14 @@ export const Modal = ({ opened, label, closeLabel, classNames, children, onClose
       onClose={onClose}
     >
       <MantineModal.Overlay />
-      <MantineModal.Content aria-label={label} onKeyDown={closeOnEscape}>
-        <span className={classes.close}>
-          <IconButton label={closeLabel} icon="close" onClick={onClose} />
-        </span>
-        <MantineModal.Body>{children}</MantineModal.Body>
+      <MantineModal.Content aria-label={label}>
+        {/* Mantine's content drops `onKeyDown`, so a wrapper with no box of its own listens. */}
+        <div role="none" className={classes.keys} onKeyDown={closeOnEscape}>
+          <span className={classes.close}>
+            <IconButton label={closeLabel} icon="close" onClick={onClose} />
+          </span>
+          <MantineModal.Body>{children}</MantineModal.Body>
+        </div>
       </MantineModal.Content>
     </MantineModal.Root>
   )
