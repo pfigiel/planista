@@ -37,7 +37,7 @@ test('a finished task shows in Done with the day it finished, until the column i
   await page.request.patch('/api/settings', { data: { doneWindow: '7' } })
   const task = await createTask(page, { title: unique('Podpisać umowę'), status: 'done' })
 
-  await page.goto('/')
+  await page.goto('/board')
   const done = page.getByRole('region', { name: 'Gotowe', exact: true })
   const shown = done.getByRole('article').filter({ hasText: task.title })
 
@@ -52,7 +52,7 @@ test('a finished task shows in Done with the day it finished, until the column i
 
 test('the Done range set on one screen holds for the next person', async ({ page, browser }) => {
   await signIn(page)
-  await page.goto('/')
+  await page.goto('/board')
   await choose(
     page,
     page
@@ -63,7 +63,7 @@ test('the Done range set on one screen holds for the next person', async ({ page
 
   const other = await browser.newPage()
   await signIn(other)
-  await other.goto('/')
+  await other.goto('/board')
 
   await expect(
     other

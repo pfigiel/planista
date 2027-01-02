@@ -14,7 +14,7 @@ test('choosing chosen days sets today as the deadline and keeps at least one day
   const today = dayFromToday(0)
   const todayName = new Intl.DateTimeFormat('pl', { weekday: 'long' }).format(new Date())
 
-  await page.goto(`/?task=${task.id}`)
+  await page.goto(`/board?task=${task.id}`)
   const window = page.getByRole('dialog')
   await choose(page, window.getByRole('combobox', { name: 'Powtarzanie' }), 'W wybrane dni')
 
@@ -37,7 +37,7 @@ test('every few months is saved and shown on the card', async ({ page }) => {
     deadline: dayFromToday(2),
   })
 
-  await page.goto(`/?task=${task.id}`)
+  await page.goto(`/board?task=${task.id}`)
   const window = page.getByRole('dialog')
   await choose(page, window.getByRole('combobox', { name: 'Powtarzanie' }), 'Co jakiś czas')
   await window.getByRole('textbox', { name: 'Liczba' }).fill('3')

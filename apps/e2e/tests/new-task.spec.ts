@@ -19,7 +19,7 @@ test.describe('on a wide screen', () => {
     const title = unique('Zrobić zakupy')
     const blocker = await createTask(page, { title: unique('Dostać wypłatę') })
 
-    await page.goto('/')
+    await page.goto('/board')
     await page.getByRole('link', { name: 'Nowe zadanie' }).click()
     const window = newTask(page)
 
@@ -65,7 +65,7 @@ test.describe('on a wide screen', () => {
     const project = await createGroup(page, 'projects', 'Działka')
     const title = unique('Skosić trawę')
 
-    await page.goto('/')
+    await page.goto('/board')
     await choose(page, page.getByRole('combobox', { name: 'Projekt' }), project.name)
     await page.getByRole('link', { name: 'Nowe zadanie' }).click()
 
@@ -97,7 +97,7 @@ test.describe('on a phone', () => {
     await signIn(page)
     const title = unique('Odebrać paczkę')
 
-    await page.goto('/')
+    await page.goto('/board')
     await page
       .getByRole('navigation', { name: 'Widoki' })
       .getByRole('link', { name: 'Dodaj' })

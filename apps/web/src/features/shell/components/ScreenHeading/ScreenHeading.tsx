@@ -15,7 +15,7 @@ export const ScreenHeading = ({ title }: Props) => {
   const canGoBack = useCanGoBack()
 
   // Opened straight from its address, the screen has nothing behind it but the board.
-  const back = () => (canGoBack ? router.history.back() : void navigate({ to: '/' }))
+  const back = () => (canGoBack ? router.history.back() : void navigate({ to: '/board' }))
 
   return (
     <div className={classes.root}>

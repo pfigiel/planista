@@ -28,7 +28,7 @@ test('a link reads from both tasks, one blocking and the other blocked', async (
   const blocked = await createTask(page, { title: unique('Pomalować ściany') })
   const blocker = await createTask(page, { title: unique('Kupić farbę') })
 
-  await page.goto(`/?task=${blocked.id}`)
+  await page.goto(`/board?task=${blocked.id}`)
   await addLink(page, details(page, blocked.title), 'Zablokowane przez', blocker.title)
   await expect(
     details(page, blocked.title).getByRole('button', {
@@ -36,7 +36,7 @@ test('a link reads from both tasks, one blocking and the other blocked', async (
     }),
   ).toBeVisible()
 
-  await page.goto(`/?task=${blocker.id}`)
+  await page.goto(`/board?task=${blocker.id}`)
   const other = details(page, blocker.title)
 
   await expect(other.getByRole('combobox', { name: 'Rodzaj powiązania' })).toHaveValue('Blokuje')
@@ -57,7 +57,7 @@ test('the search leaves out the task itself, its subtasks and tasks already link
     data: { kind: 'relates', taskId: linked.id },
   })
 
-  await page.goto(`/?task=${task.id}`)
+  await page.goto(`/board?task=${task.id}`)
   const window = details(page, task.title)
 
   await window.getByRole('button', { name: 'Dodaj powiązanie' }).click()
@@ -87,7 +87,7 @@ test('a link that would make tasks block each other is refused under its row', a
     201,
   )
 
-  await page.goto(`/?task=${first.id}`)
+  await page.goto(`/board?task=${first.id}`)
   await addLink(page, details(page, first.title), 'Zablokowane przez', third.title)
 
   await expect(details(page, first.title).getByRole('alert')).toHaveText(
@@ -102,7 +102,7 @@ test('changing and removing a link changes it for both tasks', async ({ page }) 
     data: { kind: 'relates', taskId: other.id },
   })
 
-  await page.goto(`/?task=${task.id}`)
+  await page.goto(`/board?task=${task.id}`)
   const window = details(page, task.title)
 
   await window.getByRole('combobox', { name: 'Rodzaj powiązania' }).click()

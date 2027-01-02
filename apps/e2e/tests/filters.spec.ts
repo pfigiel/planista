@@ -28,7 +28,7 @@ test.describe('on a wide screen', () => {
       status: 'in_progress',
     })
 
-    await page.goto('/')
+    await page.goto('/board')
     await choose(page, page.getByRole('combobox', { name: 'Projekt' }), project.name)
 
     await expect(card(page, inside.title)).toBeVisible()
@@ -56,7 +56,7 @@ test.describe('on a wide screen', () => {
     const subtask = await createTask(page, { parentId: parent.id, title: unique('Podzadanie') })
     const other = await createTask(page, { title: unique('Bez etykiet') })
 
-    await page.goto('/')
+    await page.goto('/board')
     await page.getByLabel('Pokaż podzadania').click()
     await expect(page.getByLabel('Pokaż podzadania')).toBeChecked()
     await choose(page, page.getByRole('combobox', { name: 'Etykieta' }), last?.name ?? '')
@@ -73,7 +73,7 @@ test.describe('on a wide screen', () => {
     const mine = await createTask(page, { title: unique('Moje'), assigneeId: session.user.id })
     const nobodys = await createTask(page, { title: unique('Niczyje') })
 
-    await page.goto('/')
+    await page.goto('/board')
     await choose(page, page.getByRole('combobox', { name: 'Osoba' }), 'Nieprzypisane')
 
     await expect(card(page, nobodys.title)).toBeVisible()
@@ -102,7 +102,7 @@ test.describe('on a wide screen', () => {
       return titles.indexOf(sooner.title) < titles.indexOf(later.title) ? 'deadline' : 'priority'
     }
 
-    await page.goto('/')
+    await page.goto('/board')
     expect(await order()).toBe('priority')
 
     await page.getByRole('radiogroup', { name: 'Sortowanie' }).getByText('Termin').click()
@@ -162,7 +162,7 @@ test.describe('on a phone', () => {
     const outside = await createTask(page, { title: unique('Umyć okna') })
     const bar = page.getByRole('contentinfo')
 
-    await page.goto('/')
+    await page.goto('/board')
     await bar.getByRole('button', { name: 'Filtry' }).click()
     const panel = page.getByRole('dialog', { name: 'Filtry i sortowanie' })
     await panel.getByRole('combobox', { name: 'Projekt' }).selectOption({ label: project.name })

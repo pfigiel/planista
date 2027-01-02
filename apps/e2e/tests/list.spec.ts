@@ -101,7 +101,7 @@ test.describe('on a wide screen', () => {
     const inside = await createTask(page, { title: unique('W projekcie'), projectId: project.id })
     const outside = await createTask(page, { title: unique('Poza nim') })
 
-    await page.goto('/')
+    await page.goto('/board')
     await choose(page, page.getByRole('combobox', { name: 'Projekt' }), project.name)
     await page
       .getByRole('navigation', { name: 'Widoki' })

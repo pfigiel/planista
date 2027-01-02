@@ -67,7 +67,7 @@ test('deleting a label after confirming keeps its tasks and clears its filter', 
   const label = await createGroup(page, 'labels', 'Sezonowe')
   const task = await createTask(page, { labelIds: [label.id] })
 
-  await page.goto('/')
+  await page.goto('/board')
   await choose(page, page.getByRole('combobox', { name: 'Etykieta' }), label.name)
   await page.getByRole('button', { name: 'Menu konta' }).click()
   await page.getByRole('menuitem', { name: 'Projekty i etykiety' }).click()

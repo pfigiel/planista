@@ -5,7 +5,7 @@ import { SignInScreen } from '@/features/auth/components/SignInScreen'
 export const Route = createFileRoute('/sign-in')({
   beforeLoad: async ({ context }) => {
     if ((await context.queryClient.ensureQueryData(sessionQuery)) !== null)
-      throw redirect({ to: '/' })
+      throw redirect({ to: '/board' })
   },
   component: SignInScreen,
 })

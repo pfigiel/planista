@@ -13,6 +13,7 @@ import { Route as SignedInRouteImport } from './../routes/_signed-in'
 import { Route as SignInRouteImport } from './../routes/sign-in'
 import { Route as SignedInIndexRouteImport } from './../routes/_signed-in/index'
 import { Route as SignedInAccountRouteImport } from './../routes/_signed-in/account'
+import { Route as SignedInBoardRouteImport } from './../routes/_signed-in/board'
 import { Route as SignedInListRouteImport } from './../routes/_signed-in/list'
 import { Route as SignedInProjectsAndLabelsRouteImport } from './../routes/_signed-in/projects-and-labels'
 import { Route as SignedInTodoRouteImport } from './../routes/_signed-in/todo'
@@ -36,6 +37,11 @@ const SignedInAccountRoute = SignedInAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => SignedInRoute,
 } as any)
+const SignedInBoardRoute = SignedInBoardRouteImport.update({
+  id: '/board',
+  path: '/board',
+  getParentRoute: () => SignedInRoute,
+} as any)
 const SignedInListRoute = SignedInListRouteImport.update({
   id: '/list',
   path: '/list',
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof SignedInIndexRoute
   '/sign-in': typeof SignInRoute
   '/account': typeof SignedInAccountRoute
+  '/board': typeof SignedInBoardRoute
   '/list': typeof SignedInListRoute
   '/projects-and-labels': typeof SignedInProjectsAndLabelsRoute
   '/todo': typeof SignedInTodoRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/account': typeof SignedInAccountRoute
+  '/board': typeof SignedInBoardRoute
   '/list': typeof SignedInListRoute
   '/projects-and-labels': typeof SignedInProjectsAndLabelsRoute
   '/todo': typeof SignedInTodoRoute
@@ -74,6 +82,7 @@ export interface FileRoutesById {
   '/_signed-in': typeof SignedInRouteWithChildren
   '/sign-in': typeof SignInRoute
   '/_signed-in/account': typeof SignedInAccountRoute
+  '/_signed-in/board': typeof SignedInBoardRoute
   '/_signed-in/list': typeof SignedInListRoute
   '/_signed-in/projects-and-labels': typeof SignedInProjectsAndLabelsRoute
   '/_signed-in/todo': typeof SignedInTodoRoute
@@ -82,14 +91,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/sign-in' | '/account' | '/list' | '/projects-and-labels' | '/todo'
+    | '/'
+    | '/sign-in'
+    | '/account'
+    | '/board'
+    | '/list'
+    | '/projects-and-labels'
+    | '/todo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/sign-in' | '/account' | '/list' | '/projects-and-labels' | '/todo' | '/'
+  to:
+    | '/sign-in'
+    | '/account'
+    | '/board'
+    | '/list'
+    | '/projects-and-labels'
+    | '/todo'
+    | '/'
   id:
     | '__root__'
     | '/_signed-in'
     | '/sign-in'
     | '/_signed-in/account'
+    | '/_signed-in/board'
     | '/_signed-in/list'
     | '/_signed-in/projects-and-labels'
     | '/_signed-in/todo'
@@ -131,6 +154,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInAccountRouteImport
       parentRoute: typeof SignedInRoute
     }
+    '/_signed-in/board': {
+      id: '/_signed-in/board'
+      path: '/board'
+      fullPath: '/board'
+      preLoaderRoute: typeof SignedInBoardRouteImport
+      parentRoute: typeof SignedInRoute
+    }
     '/_signed-in/list': {
       id: '/_signed-in/list'
       path: '/list'
@@ -157,6 +187,7 @@ declare module '@tanstack/react-router' {
 
 interface SignedInRouteChildren {
   SignedInAccountRoute: typeof SignedInAccountRoute
+  SignedInBoardRoute: typeof SignedInBoardRoute
   SignedInListRoute: typeof SignedInListRoute
   SignedInProjectsAndLabelsRoute: typeof SignedInProjectsAndLabelsRoute
   SignedInTodoRoute: typeof SignedInTodoRoute
@@ -165,6 +196,7 @@ interface SignedInRouteChildren {
 
 const SignedInRouteChildren: SignedInRouteChildren = {
   SignedInAccountRoute: SignedInAccountRoute,
+  SignedInBoardRoute: SignedInBoardRoute,
   SignedInListRoute: SignedInListRoute,
   SignedInProjectsAndLabelsRoute: SignedInProjectsAndLabelsRoute,
   SignedInTodoRoute: SignedInTodoRoute,

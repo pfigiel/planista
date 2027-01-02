@@ -20,7 +20,7 @@ test.describe('on a wide screen', () => {
   }) => {
     const title = unique('Witaminy')
 
-    await page.goto('/')
+    await page.goto('/board')
     await page.getByRole('navigation').getByRole('link', { name: 'Codzienne' }).first().click()
     await expect(page).toHaveURL('/todo')
     await expect(page.getByRole('link', { name: 'Nowe zadanie' })).toHaveCount(0)
@@ -106,7 +106,7 @@ test.describe('on a phone', () => {
     const todo = await createTodo(page, { title: unique('Spacer') })
     const bar = page.getByRole('contentinfo')
 
-    await page.goto('/')
+    await page.goto('/board')
     await bar.getByRole('link', { name: 'Codzienne' }).click()
     await expect(bar.getByRole('button', { name: 'Filtry' })).toBeHidden()
     await expect(bar.getByRole('link', { name: 'Dodaj' })).toBeHidden()

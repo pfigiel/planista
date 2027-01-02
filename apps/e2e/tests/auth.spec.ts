@@ -10,21 +10,21 @@ const submit = (page: Page) => page.getByRole('button', { name: 'Zaloguj się' }
 test('a person signs in, stays signed in after a reload, and signs out', async ({ page }) => {
   const email = await createAccount()
 
-  await page.goto('/')
+  await page.goto('/board')
   await expect(page).toHaveURL('/sign-in')
 
   await emailField(page).fill(email)
   await passwordField(page).fill(password)
   await submit(page).click()
 
-  await expect(page).toHaveURL('/')
+  await expect(page).toHaveURL('/board')
   await page.reload()
   await expect(accountMenu(page)).toBeVisible()
 
   await accountMenu(page).click()
   await page.getByRole('menuitem', { name: 'Wyloguj się' }).click()
   await expect(page).toHaveURL('/sign-in')
-  await page.goto('/')
+  await page.goto('/board')
   await expect(page).toHaveURL('/sign-in')
 })
 
@@ -125,7 +125,7 @@ test('the API refuses to create an account', async ({ page }) => {
 test('a session that ended elsewhere sends the person to sign in', async ({ page }) => {
   await signIn(page)
 
-  await page.goto('/')
+  await page.goto('/board')
   await expect(accountMenu(page)).toBeVisible()
   // What a password change leaves behind: a page without a session.
   await page.context().clearCookies()

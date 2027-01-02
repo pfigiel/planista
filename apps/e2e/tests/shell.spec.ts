@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { signIn } from '../support/accounts'
+import { createTask } from '../support/api'
 
 const accountMenu = (page: Page) => page.getByRole('button', { name: 'Menu konta' })
 const views = (page: Page) => page.getByRole('navigation', { name: 'Widoki' })
@@ -7,7 +8,7 @@ const views = (page: Page) => page.getByRole('navigation', { name: 'Widoki' })
 test.describe('on a wide screen', () => {
   test.beforeEach(async ({ page }) => {
     await signIn(page)
-    await page.goto('/')
+    await page.goto('/board')
   })
 
   test('the header switches between the board and the list', async ({ page }) => {
@@ -49,7 +50,7 @@ test.describe('on a wide screen', () => {
     await page.goto('/account')
     await page.getByRole('button', { name: 'Wróć' }).click()
 
-    await expect(page).toHaveURL('/')
+    await expect(page).toHaveURL('/board')
   })
 })
 
@@ -58,7 +59,7 @@ test.describe('on a phone', () => {
 
   test.beforeEach(async ({ page }) => {
     await signIn(page)
-    await page.goto('/')
+    await page.goto('/board')
   })
 
   test('the views move to a bar along the bottom', async ({ page }) => {
@@ -84,9 +85,21 @@ test.describe('on a phone', () => {
   })
 })
 
+test('the app’s address opens the board, keeping a task open over it', async ({ page }) => {
+  await signIn(page)
+  const task = await createTask(page)
+
+  await page.goto('/')
+  await expect(page).toHaveURL('/board')
+
+  await page.goto(`/?task=${task.id}`)
+  await expect(page).toHaveURL(`/board?task=${task.id}`)
+  await expect(page.getByRole('dialog', { name: `Zadanie: ${task.title}` })).toBeVisible()
+})
+
 test('the avatar shows the initial of the person signed in', async ({ page }) => {
   await signIn(page, 'Łucja')
-  await page.goto('/')
+  await page.goto('/board')
 
   await expect(accountMenu(page)).toHaveText('Ł')
 })
