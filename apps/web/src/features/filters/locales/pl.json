@@ -11,9 +11,10 @@
   "chip": "{{field}}: {{value}}",
   "showSubtasks": "Pokaż podzadania",
   "sort": {
-    "label": "Sortowanie",
+    "label": "Sortuj według",
+    "deadline": "Termin",
     "priority": "Priorytet",
-    "deadline": "Termin"
+    "project": "Projekt"
   },
   "doneWindow": {
     "label": {

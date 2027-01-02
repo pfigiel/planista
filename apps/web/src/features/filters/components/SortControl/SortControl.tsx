@@ -1,26 +1,24 @@
-import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
-import { SegmentedControl } from '@planista/ui-kit'
-import { sessionQuery } from '@/features/auth/api/session-query'
-import { useChangeOwnView, type BoardSort } from '@/features/people/api/use-change-own-view'
+import { RankPicker } from '@planista/ui-kit'
+import { sortKeys, type SortKey } from '@/features/filters/constants/sort-keys'
+import { useSortKeys } from '@/features/filters/hooks/use-sort-keys'
+import { useChangeOwnView } from '@/features/people/api/use-change-own-view'
 import classes from './SortControl.module.css'
 
+/** The keys tasks are ordered by, each applied in the order it was picked. */
 export const SortControl = () => {
   const { t } = useTranslation()
-  const { data: session } = useSuspenseQuery(sessionQuery)
+  const keys = useSortKeys()
   const changeView = useChangeOwnView()
 
   return (
     <div className={classes.root}>
       <span aria-hidden="true">{t('filters.sort.label')}</span>
-      <SegmentedControl<BoardSort>
+      <RankPicker<SortKey>
         label={t('filters.sort.label')}
-        options={[
-          { value: 'priority', label: t('filters.sort.priority') },
-          { value: 'deadline', label: t('filters.sort.deadline') },
-        ]}
-        value={(session?.user.boardSort ?? 'priority') as BoardSort}
-        onChange={(boardSort) => changeView({ boardSort })}
+        options={sortKeys.map((key) => ({ value: key, label: t(`filters.sort.${key}`) }))}
+        value={keys}
+        onChange={(picked) => changeView({ sortKeys: picked })}
       />
     </div>
   )

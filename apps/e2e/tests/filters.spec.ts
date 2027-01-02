@@ -111,39 +111,70 @@ test.describe('on a wide screen', () => {
     await expect(card(page, mine.title)).toHaveCount(0)
   })
 
-  test('sorting by deadline is saved for the person', async ({ page }) => {
-    const later = await createTask(page, {
-      title: unique('Później, pilne'),
+  test('tasks sort by the keys picked, in the order picked, saved for the person', async ({
+    page,
+  }) => {
+    const alpha = await createGroup(page, 'projects', unique('Alfa'))
+    const beta = await createGroup(page, 'projects', unique('Beta'))
+    const loose = await createTask(page, {
+      title: unique('Bez projektu'),
+      status: 'backlog',
+      priority: 'high',
+      deadline: dayFromToday(5),
+    })
+    const inBeta = await createTask(page, {
+      title: unique('W Becie'),
       status: 'backlog',
       priority: 'high',
       deadline: dayFromToday(20),
+      projectId: beta.id,
     })
-    const sooner = await createTask(page, {
-      title: unique('Wcześniej, zwykłe'),
+    const inAlpha = await createTask(page, {
+      title: unique('W Alfie'),
       status: 'backlog',
       priority: 'low',
       deadline: dayFromToday(5),
+      projectId: alpha.id,
     })
+    const names = new Map([
+      [loose.title, 'loose'],
+      [inBeta.title, 'beta'],
+      [inAlpha.title, 'alpha'],
+    ])
     const order = async () => {
-      await expect(card(page, later.title)).toBeVisible()
       const titles = await column(page, 'Backlog')
         .getByRole('heading', { level: 3 })
         .allTextContents()
 
-      return titles.indexOf(sooner.title) < titles.indexOf(later.title) ? 'deadline' : 'priority'
+      return titles.flatMap((title) => names.get(title) ?? [])
     }
+    const sort = page.getByRole('group', { name: 'Sortuj według' })
+    const key = (name: string) => sort.getByRole('button', { name })
 
     await page.goto('/board')
-    expect(await order()).toBe('priority')
+    await expect(card(page, inAlpha.title)).toBeVisible()
+    expect(await order()).toEqual(['loose', 'beta', 'alpha'])
 
     await openFilters(page)
-    await page.getByRole('radiogroup', { name: 'Sortowanie' }).getByText('Termin').click()
-    await expect.poll(order).toBe('deadline')
+    await key('Priorytet').click()
+    await key('Termin').click()
+    await key('Projekt').click()
+    await key('Termin').click()
+    await expect(key('Projekt')).toHaveText(/1\s*Projekt/)
+    await expect(key('Termin')).toHaveText(/2\s*Termin/)
+    await expect(key('Priorytet')).toHaveAttribute('aria-pressed', 'false')
+    await expect.poll(order).toEqual(['alpha', 'beta', 'loose'])
+
+    await key('Projekt').click()
+    await expect(key('Termin')).toHaveText(/1\s*Termin/)
+    await expect.poll(order).toEqual(['loose', 'alpha', 'beta'])
 
     await page.reload()
+    await expect(card(page, inAlpha.title)).toBeVisible()
+    expect(await order()).toEqual(['loose', 'alpha', 'beta'])
     await openFilters(page)
-    await expect(page.getByRole('radio', { name: 'Termin' })).toBeChecked()
-    expect(await order()).toBe('deadline')
+    await expect(key('Termin')).toHaveText(/1\s*Termin/)
+    await expect(key('Projekt')).toHaveAttribute('aria-pressed', 'false')
   })
 
   test('the filters and subtasks are saved for the person, and survive a reload', async ({
