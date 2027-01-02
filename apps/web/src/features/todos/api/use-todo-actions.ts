@@ -25,7 +25,7 @@ export const useTodoActions = () => {
 
   const create = useMutation({
     ...options,
-    mutationFn: (title: string) => send('/api/todos', json('POST', { title })),
+    mutationFn: (fields: TodoFields) => send('/api/todos', json('POST', fields)),
   })
   const change = useMutation({
     ...options,
@@ -43,7 +43,7 @@ export const useTodoActions = () => {
   })
 
   return {
-    create: (title: string) => create.mutate(title),
+    create: (fields: TodoFields) => create.mutate(fields),
     change: (id: number, fields: TodoFields) => {
       shown((todos) => todos.map((todo) => (todo.id === id ? { ...todo, ...fields } : todo)))
       change.mutate({ id, fields })

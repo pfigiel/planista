@@ -1,14 +1,14 @@
 {
   "title": "Codzienne",
   "intro": "Odhaczone zadania wracają co dzień o północy.",
-  "add": "Dodaj codzienne zadanie",
-  "confirmAdd": "Dodaj",
+  "new": "Nowe zadanie",
   "empty": "Nie ma jeszcze codziennych zadań.",
   "allDone": "Wszystko na dziś zrobione.",
   "doneToday": "Zrobione dziś",
   "done": "Zrobione dziś: {{title}}",
   "open": "Otwórz: {{title}}",
   "editor": "Codzienne zadanie",
+  "newEditor": "Nowe codzienne zadanie",
   "fields": {
     "title": "Tytuł",
     "description": "Opis",

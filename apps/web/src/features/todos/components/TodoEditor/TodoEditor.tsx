@@ -12,14 +12,17 @@ import {
   useDesktop,
 } from '@planista/ui-kit'
 import { priorityRanks, type Priority } from '@/features/tasks/constants/task-fields'
-import type { Todo } from '@/features/todos/api/todos'
+import type { Todo, TodoFields } from '@/features/todos/api/todos'
 import { useTodoActions } from '@/features/todos/api/use-todo-actions'
 import classes from './TodoEditor.module.css'
 
 const priorities = (Object.keys(priorityRanks) as Priority[]).reverse()
 
+const blank: TodoFields = { title: '', description: '', priority: 'normal' }
+
 type FormProps = {
-  todo: Todo
+  /** The to-do to change, or `new` for one to add. */
+  todo: Todo | 'new'
   onDone: () => void
 }
 
@@ -28,9 +31,10 @@ const TodoForm = ({ todo, onDone }: FormProps) => {
   const { t } = useTranslation()
   const confirm = useConfirm()
   const actions = useTodoActions()
-  const [title, setTitle] = useState(todo.title)
-  const [description, setDescription] = useState(todo.description)
-  const [priority, setPriority] = useState(todo.priority)
+  const start = todo === 'new' ? blank : todo
+  const [title, setTitle] = useState(start.title)
+  const [description, setDescription] = useState(start.description)
+  const [priority, setPriority] = useState<Priority>(start.priority)
   const [invalid, setInvalid] = useState(false)
 
   const save = (event: FormEvent) => {
@@ -38,11 +42,15 @@ const TodoForm = ({ todo, onDone }: FormProps) => {
 
     if (title.trim() === '') return setInvalid(true)
 
-    actions.change(todo.id, { title: title.trim(), description, priority })
+    const fields = { title: title.trim(), description, priority }
+
+    if (todo === 'new') actions.create(fields)
+    else actions.change(todo.id, fields)
+
     onDone()
   }
 
-  const drop = async () => {
+  const drop = async (todo: Todo) => {
     const agreed = await confirm({
       title: t('todos.deleteTitle', { title: todo.title }),
       text: t('todos.deleteText'),
@@ -60,6 +68,7 @@ const TodoForm = ({ todo, onDone }: FormProps) => {
     <form className={classes.form} onSubmit={save}>
       <TextInput
         label={t('todos.fields.title')}
+        focusOnMount={todo === 'new'}
         value={title}
         error={invalid && title.trim() === '' ? t('todos.titleEmpty') : undefined}
         onChange={setTitle}
@@ -81,7 +90,9 @@ const TodoForm = ({ todo, onDone }: FormProps) => {
       />
       <div className={classes.actions}>
         <Button type="submit">{t('todos.save')}</Button>
-        <LinkButton onClick={() => void drop()}>{t('todos.delete')}</LinkButton>
+        {todo === 'new' ? null : (
+          <LinkButton onClick={() => void drop(todo)}>{t('todos.delete')}</LinkButton>
+        )}
       </div>
     </form>
   )
@@ -89,8 +100,8 @@ const TodoForm = ({ todo, onDone }: FormProps) => {
 
 type Props = {
   opened: boolean
-  /** Kept after closing, so the window's content stays while it fades out. */
-  todo: Todo | undefined
+  /** `new` for one to add; kept after closing, so the window's content stays while it fades out. */
+  todo: Todo | 'new' | undefined
   onClose: () => void
 }
 
@@ -98,17 +109,16 @@ type Props = {
 export const TodoEditor = ({ opened, todo, onClose }: Props) => {
   const { t } = useTranslation()
   const desktop = useDesktop()
+  const title = todo === 'new' ? t('todos.newEditor') : t('todos.editor')
   // Keyed, so opening another to-do starts from what it holds.
-  const form = todo === undefined ? null : <TodoForm key={todo.id} todo={todo} onDone={onClose} />
+  const form =
+    todo === undefined ? null : (
+      <TodoForm key={todo === 'new' ? 'new' : todo.id} todo={todo} onDone={onClose} />
+    )
 
   if (!desktop)
     return (
-      <Sheet
-        opened={opened}
-        title={t('todos.editor')}
-        closeLabel={t('shell.close')}
-        onClose={onClose}
-      >
+      <Sheet opened={opened} title={title} closeLabel={t('shell.close')} onClose={onClose}>
         {form}
       </Sheet>
     )
@@ -116,13 +126,13 @@ export const TodoEditor = ({ opened, todo, onClose }: Props) => {
   return (
     <Modal
       opened={opened}
-      label={t('todos.editor')}
+      label={title}
       closeLabel={t('shell.close')}
       classNames={{ content: classes.window }}
       onClose={onClose}
     >
       <div className={classes.body}>
-        <h2 className={classes.heading}>{t('todos.editor')}</h2>
+        <h2 className={classes.heading}>{title}</h2>
         {form}
       </div>
     </Modal>

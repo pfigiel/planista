@@ -13,7 +13,7 @@ export const ViewBar = () => {
   const matchRoute = useMatchRoute()
   const { activeCount } = useFilters()
   const [filtersOpened, filtersSheet] = useDisclosure(false)
-  // The filters belong to the tasks' views; other screens have nothing to filter.
+  // Adding a task and the filters belong to the tasks' views; other screens bring their own.
   const onView = views.some((view) => view.filtered && matchRoute({ to: view.to }) !== false)
 
   return (
@@ -26,14 +26,14 @@ export const ViewBar = () => {
           {t(view.label)}
         </Link>
       ))}
-      <TaskLink taskId={newTask} className={classes.item}>
-        <span className={`${classes.pill} ${classes.add}`}>
-          <Icon name="plus" className={classes.icon} />
-        </span>
-        {t('shell.add')}
-      </TaskLink>
       {onView ? (
         <>
+          <TaskLink taskId={newTask} className={classes.item}>
+            <span className={`${classes.pill} ${classes.add}`}>
+              <Icon name="plus" className={classes.icon} />
+            </span>
+            {t('shell.add')}
+          </TaskLink>
           <button type="button" className={classes.item} onClick={filtersSheet.open}>
             <span className={classes.pill}>
               <Icon name="filter" className={classes.icon} />

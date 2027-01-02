@@ -11,5 +11,8 @@
 }
 
 .end {
+  display: flex;
+  gap: var(--pl-spacing-md);
+  align-items: center;
   margin-left: auto;
 }

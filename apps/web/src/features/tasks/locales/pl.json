@@ -57,5 +57,6 @@
     "text_many": "{{count}} podzadań jest nadal otwartych i takie zostaną.",
     "text_other": "{{count}} podzadania jest nadal otwartych i takie zostaną.",
     "yes": "Zakończ mimo to"
-  }
+  },
+  "newTask": "Nowe zadanie"
 }

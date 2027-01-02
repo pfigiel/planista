@@ -17,3 +17,8 @@
     }
   }
 }
+
+/* Room between an icon and the text beside it. */
+.label {
+  gap: var(--pl-spacing-sm);
+}

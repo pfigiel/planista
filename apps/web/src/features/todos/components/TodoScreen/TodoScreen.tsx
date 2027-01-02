@@ -1,8 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import clsx from 'clsx'
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Heading, Icon, IconButton, TextInput, useDisclosure } from '@planista/ui-kit'
+import { Button, Heading, Icon, useDisclosure } from '@planista/ui-kit'
 import { priorityRanks } from '@/features/tasks/constants/task-fields'
 import { todosQuery, type Todo } from '@/features/todos/api/todos'
 import { useTodoActions } from '@/features/todos/api/use-todo-actions'
@@ -15,25 +15,16 @@ export const TodoScreen = () => {
   const { t } = useTranslation()
   const { data: todos } = useSuspenseQuery(todosQuery)
   const actions = useTodoActions()
-  const [pending, setPending] = useState('')
-  const [editedId, setEditedId] = useState<number>()
+  // A to-do's id, or `new` while one is being written.
+  const [edited, setEdited] = useState<number | 'new'>()
   const [editorOpened, editor] = useDisclosure(false)
   // Sorting is stable, so equal priorities keep the API's order, oldest first.
   const sorted = todos.toSorted((a, b) => priorityRanks[b.priority] - priorityRanks[a.priority])
   const open = sorted.filter((todo) => !todo.doneToday)
   const done = sorted.filter((todo) => todo.doneToday)
 
-  const add = (event?: FormEvent) => {
-    event?.preventDefault()
-
-    if (pending.trim() === '') return
-
-    actions.create(pending.trim())
-    setPending('')
-  }
-
-  const edit = (id: number) => {
-    setEditedId(id)
+  const edit = (which: number | 'new') => {
+    setEdited(which)
     editor.open()
   }
 
@@ -50,22 +41,17 @@ export const TodoScreen = () => {
   return (
     <div className={classes.root}>
       <header className={classes.header}>
-        <Heading order={1} size="md">
-          {t('todos.title')}
-        </Heading>
-        <p className={classes.intro}>{t('todos.intro')}</p>
+        <div className={classes.heading}>
+          <Heading order={1} size="md">
+            {t('todos.title')}
+          </Heading>
+          <p className={classes.intro}>{t('todos.intro')}</p>
+        </div>
+        <Button onClick={() => edit('new')}>
+          <Icon name="plus" />
+          {t('todos.new')}
+        </Button>
       </header>
-      <form onSubmit={add}>
-        <TextInput
-          label={t('todos.add')}
-          hiddenLabel
-          placeholder={t('todos.add')}
-          value={pending}
-          leftSection={<Icon name="plus" />}
-          rightSection={<IconButton label={t('todos.confirmAdd')} icon="check" onClick={add} />}
-          onChange={setPending}
-        />
-      </form>
       {open.length > 0 ? (
         <ul data-surface aria-label={t('todos.title')} className={classes.list}>
           {rowsOf(open)}
@@ -86,7 +72,7 @@ export const TodoScreen = () => {
       )}
       <TodoEditor
         opened={editorOpened}
-        todo={todos.find((todo) => todo.id === editedId)}
+        todo={edited === 'new' ? 'new' : todos.find((todo) => todo.id === edited)}
         onClose={editor.close}
       />
     </div>

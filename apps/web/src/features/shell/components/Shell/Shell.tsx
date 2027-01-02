@@ -4,7 +4,6 @@ import { AppShell, useDesktop } from '@planista/ui-kit'
 import { FiltersProvider } from '@/features/filters/contexts/filters-context'
 import { AccountMenu } from '@/features/shell/components/AccountMenu'
 import { Logo } from '@/features/shell/components/Logo'
-import { NewTaskButton } from '@/features/shell/components/NewTaskButton'
 import { ViewBar } from '@/features/shell/components/ViewBar'
 import { ViewTabs } from '@/features/shell/components/ViewTabs'
 import { TaskDetails } from '@/features/task-details/components/TaskDetails'
@@ -30,7 +29,6 @@ export const Shell = ({ children }: Props) => {
           <>
             <Logo className={classes.logo} />
             <ViewTabs />
-            <NewTaskButton />
             <AccountMenu />
           </>
         }

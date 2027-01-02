@@ -1,7 +1,7 @@
 .root {
   @mixin transition;
 
-  display: none;
+  display: flex;
   gap: var(--pl-spacing-sm);
   align-items: center;
   min-height: var(--pl-icon-button-size);
@@ -16,9 +16,5 @@
 
   &:hover {
     filter: brightness(0.95);
-  }
-
-  @mixin desktop {
-    display: flex;
   }
 }

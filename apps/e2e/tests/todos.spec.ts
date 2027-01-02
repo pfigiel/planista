@@ -15,7 +15,7 @@ test.describe('on a wide screen', () => {
     await signIn(page)
   })
 
-  test('a ticked to-do moves to the done group and stays there after a reload', async ({
+  test('a to-do added in its window moves to the done group when ticked, even after a reload', async ({
     page,
   }) => {
     const title = unique('Witaminy')
@@ -23,10 +23,25 @@ test.describe('on a wide screen', () => {
     await page.goto('/')
     await page.getByRole('navigation').getByRole('link', { name: 'Codzienne' }).first().click()
     await expect(page).toHaveURL('/todo')
+    await expect(page.getByRole('link', { name: 'Nowe zadanie' })).toHaveCount(0)
     await expect(page.getByText('Nie ma jeszcze codziennych zadań.')).toBeVisible()
 
-    await page.getByRole('textbox', { name: 'Dodaj codzienne zadanie' }).fill(title)
-    await page.keyboard.press('Enter')
+    await page.getByRole('button', { name: 'Nowe zadanie' }).click()
+    const window = page.getByRole('dialog', { name: 'Nowe codzienne zadanie' })
+    await expect(window.getByRole('button', { name: 'Usuń' })).toHaveCount(0)
+    await window.getByRole('button', { name: 'Zapisz' }).click()
+    await expect(window).toContainText('Tytuł nie może być pusty.')
+    await window.getByRole('textbox', { name: 'Tytuł' }).fill(title)
+    await window.getByRole('textbox', { name: 'Opis' }).fill('Po śniadaniu')
+    await window.getByRole('button', { name: 'Zapisz' }).click()
+    await expect(window).toBeHidden()
+    await expect(row(page, title)).toContainText('Po śniadaniu')
+
+    await page.getByRole('button', { name: 'Nowe zadanie' }).click()
+    await expect(window.getByRole('textbox', { name: 'Tytuł' })).toHaveValue('')
+    await expect(window.getByRole('textbox', { name: 'Tytuł' })).toBeFocused()
+    await window.getByRole('button', { name: 'Zamknij' }).click()
+    await expect(window).toBeHidden()
     const done = row(page, title).getByRole('checkbox', { name: `Zrobione dziś: ${title}` })
     await done.click()
     await expect(done).toBeChecked()
@@ -84,7 +99,7 @@ test.describe('on a wide screen', () => {
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 
-  test('the bar leads to the to-dos, which have no filters and edit in a panel', async ({
+  test('the bar leads to the to-dos, which have no filters or new task and edit in a panel', async ({
     page,
   }) => {
     await signIn(page)
@@ -94,6 +109,7 @@ test.describe('on a phone', () => {
     await page.goto('/')
     await bar.getByRole('link', { name: 'Codzienne' }).click()
     await expect(bar.getByRole('button', { name: 'Filtry' })).toBeHidden()
+    await expect(bar.getByRole('link', { name: 'Dodaj' })).toBeHidden()
 
     await row(page, todo.title)
       .getByRole('button', { name: `Otwórz: ${todo.title}` })

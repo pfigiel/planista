@@ -14,8 +14,16 @@
 
 .header {
   display: flex;
+  gap: var(--pl-spacing-md);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading {
+  display: flex;
   flex-direction: column;
   gap: var(--pl-spacing-xs);
+  min-width: 0;
 }
 
 .intro,
