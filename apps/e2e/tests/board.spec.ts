@@ -9,6 +9,7 @@ import {
   taskOf,
   unique,
 } from '../support/api'
+import { openFilters } from '../support/filters'
 
 const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
 const card = (page: Page, title: string) => page.getByRole('article').filter({ hasText: title })
@@ -40,7 +41,7 @@ test.describe('on a wide screen', () => {
     })
     await page.request.post(`/api/tasks/${task.id}/comments`, { data: { body: 'Uwaga' } })
 
-    await page.goto('/')
+    await page.goto('/board')
     const shown = column(page, 'W toku').getByRole('article').filter({ hasText: task.title })
 
     await expect(shown).toContainText(project.name)
@@ -62,7 +63,7 @@ test.describe('on a wide screen', () => {
     const deadline = dayFromToday(-2)
     const task = await createTask(page, { title: unique('Wystawić śmieci'), deadline })
 
-    await page.goto('/')
+    await page.goto('/board')
     const shown = card(page, task.title)
 
     await expect(shown.getByText(shownDay(deadline))).toHaveCSS('color', 'rgb(181, 29, 23)')
@@ -84,7 +85,7 @@ test.describe('on a wide screen', () => {
     })
     const amber = 'rgb(154, 98, 0)'
 
-    await page.goto('/')
+    await page.goto('/board')
 
     for (const task of [soon, today])
       await expect(card(page, task.title).getByText(shownDay(task.deadline ?? ''))).toHaveCSS(
@@ -109,7 +110,7 @@ test.describe('on a wide screen', () => {
       repeat: { kind: 'interval', unit: 'week', every: 2, anchor: dayFromToday(3) },
     })
 
-    await page.goto('/')
+    await page.goto('/board')
 
     await expect(card(page, task.title)).toContainText('We wtorki')
     await expect(card(page, other.title)).toContainText('Co 2 tygodnie')
@@ -126,13 +127,14 @@ test.describe('on a wide screen', () => {
     })
     await createTask(page, { parentId: parent.id, title: unique('Położyć farbę') })
 
-    await page.goto('/')
+    await page.goto('/board')
 
     await expect(card(page, parent.title).getByLabel('Ukończone podzadania: 1 z 2')).toHaveText(
       '1/2',
     )
     await expect(card(page, subtask.title)).toHaveCount(0)
 
+    await openFilters(page)
     await page.getByLabel('Pokaż podzadania').click()
     await expect(page.getByLabel('Pokaż podzadania')).toBeChecked()
 
@@ -153,7 +155,7 @@ test.describe('on a wide screen', () => {
       priority: 'high',
     })
 
-    await page.goto('/')
+    await page.goto('/board')
     await expect(card(page, low.title)).toBeVisible()
     const titles = await column(page, 'Backlog')
       .getByRole('heading', { level: 3 })
@@ -165,7 +167,7 @@ test.describe('on a wide screen', () => {
   test('dragging a card to another column changes its status', async ({ page }) => {
     const task = await createTask(page, { title: unique('Zamówić okna') })
 
-    await page.goto('/')
+    await page.goto('/board')
     await card(page, task.title).dragTo(column(page, 'Zablokowane'))
 
     await expect(
@@ -183,7 +185,7 @@ test.describe('on a phone', () => {
   })
 
   test('the board opens on To do and jumps to any column', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/board')
 
     await expect(column(page, 'Do zrobienia')).toBeInViewport({ ratio: 0.9 })
     await expect(column(page, 'Gotowe')).not.toBeInViewport()
@@ -201,7 +203,7 @@ test.describe('on a phone', () => {
   test('a card changes status through a panel of columns', async ({ page }) => {
     const task = await createTask(page, { title: unique('Naprawić zmywarkę') })
 
-    await page.goto('/')
+    await page.goto('/board')
     await card(page, task.title)
       .getByRole('button', { name: `Status: Do zrobienia. Zmień status zadania ${task.title}` })
       .click()

@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { signIn } from '../support/accounts'
 import { bodyOf, createGroup, createTask, dayFromToday, unique } from '../support/api'
 import { choose } from '../support/choose'
+import { openFilters } from '../support/filters'
 
 const column = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
 const card = (page: Page, title: string) => page.getByRole('article').filter({ hasText: title })
@@ -28,7 +29,8 @@ test.describe('on a wide screen', () => {
       status: 'in_progress',
     })
 
-    await page.goto('/')
+    await page.goto('/board')
+    await openFilters(page)
     await choose(page, page.getByRole('combobox', { name: 'Projekt' }), project.name)
 
     await expect(card(page, inside.title)).toBeVisible()
@@ -40,6 +42,33 @@ test.describe('on a wide screen', () => {
 
     await expect(card(page, outside.title)).toBeVisible()
     await expect(page.getByRole('button', { name: 'Wyczyść filtry' })).toBeHidden()
+  })
+
+  test('a closed panel still shows each filter in effect, cleared on its own', async ({ page }) => {
+    const project = await createGroup(page, 'projects', 'Balkon')
+    const inside = await createTask(page, {
+      title: unique('Posadzić zioła'),
+      projectId: project.id,
+    })
+    const outside = await createTask(page, { title: unique('Wynieść karton') })
+
+    await page.goto('/board')
+    await openFilters(page)
+    await choose(page, page.getByRole('combobox', { name: 'Projekt' }), project.name)
+    await choose(page, page.getByRole('combobox', { name: 'Osoba' }), 'Nieprzypisane')
+    await page.getByRole('button', { name: 'Filtry i sortowanie' }).click()
+
+    await expect(page.getByRole('combobox', { name: 'Projekt' })).toBeHidden()
+    await expect(page.getByText(`Projekt: ${project.name}`)).toBeVisible()
+    await expect(page.getByText('Osoba: Nieprzypisane')).toBeVisible()
+    await expect(card(page, outside.title)).toHaveCount(0)
+
+    await page.getByRole('button', { name: 'Wyczyść filtr: Projekt' }).click()
+
+    await expect(page.getByText(`Projekt: ${project.name}`)).toHaveCount(0)
+    await expect(page.getByText('Osoba: Nieprzypisane')).toBeVisible()
+    await expect(card(page, inside.title)).toBeVisible()
+    await expect(card(page, outside.title)).toBeVisible()
   })
 
   test('a label filter takes subtasks by their parent, and puts that label first', async ({
@@ -56,7 +85,8 @@ test.describe('on a wide screen', () => {
     const subtask = await createTask(page, { parentId: parent.id, title: unique('Podzadanie') })
     const other = await createTask(page, { title: unique('Bez etykiet') })
 
-    await page.goto('/')
+    await page.goto('/board')
+    await openFilters(page)
     await page.getByLabel('Pokaż podzadania').click()
     await expect(page.getByLabel('Pokaż podzadania')).toBeChecked()
     await choose(page, page.getByRole('combobox', { name: 'Etykieta' }), last?.name ?? '')
@@ -73,7 +103,8 @@ test.describe('on a wide screen', () => {
     const mine = await createTask(page, { title: unique('Moje'), assigneeId: session.user.id })
     const nobodys = await createTask(page, { title: unique('Niczyje') })
 
-    await page.goto('/')
+    await page.goto('/board')
+    await openFilters(page)
     await choose(page, page.getByRole('combobox', { name: 'Osoba' }), 'Nieprzypisane')
 
     await expect(card(page, nobodys.title)).toBeVisible()
@@ -102,13 +133,15 @@ test.describe('on a wide screen', () => {
       return titles.indexOf(sooner.title) < titles.indexOf(later.title) ? 'deadline' : 'priority'
     }
 
-    await page.goto('/')
+    await page.goto('/board')
     expect(await order()).toBe('priority')
 
+    await openFilters(page)
     await page.getByRole('radiogroup', { name: 'Sortowanie' }).getByText('Termin').click()
     await expect.poll(order).toBe('deadline')
 
     await page.reload()
+    await openFilters(page)
     await expect(page.getByRole('radio', { name: 'Termin' })).toBeChecked()
     expect(await order()).toBe('deadline')
   })
@@ -121,12 +154,14 @@ test.describe('on a wide screen', () => {
     const outside = await createTask(page, { title: unique('Umyć okna') })
 
     await page.goto('/list')
+    await openFilters(page)
     await choose(page, page.getByRole('combobox', { name: 'Projekt', exact: true }), project.name)
     await page.getByRole('checkbox', { name: 'Pokaż podzadania' }).click()
     await expect(page.getByRole('checkbox', { name: 'Pokaż podzadania' })).toBeChecked()
     await expect(page.getByRole('link', { name: outside.title })).toHaveCount(0)
 
     await page.reload()
+    await openFilters(page)
 
     await expect(page.getByRole('combobox', { name: 'Projekt', exact: true })).toHaveValue(
       project.name,
@@ -162,7 +197,7 @@ test.describe('on a phone', () => {
     const outside = await createTask(page, { title: unique('Umyć okna') })
     const bar = page.getByRole('contentinfo')
 
-    await page.goto('/')
+    await page.goto('/board')
     await bar.getByRole('button', { name: 'Filtry' }).click()
     const panel = page.getByRole('dialog', { name: 'Filtry i sortowanie' })
     await panel.getByRole('combobox', { name: 'Projekt' }).selectOption({ label: project.name })

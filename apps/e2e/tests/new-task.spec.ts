@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { signIn } from '../support/accounts'
 import { bodyOf, createGroup, createTask, unique } from '../support/api'
 import { choose } from '../support/choose'
+import { openFilters } from '../support/filters'
 
 type Task = { id: number; title: string; parentId: number | null; projectId: number | null }
 
@@ -19,7 +20,7 @@ test.describe('on a wide screen', () => {
     const title = unique('Zrobić zakupy')
     const blocker = await createTask(page, { title: unique('Dostać wypłatę') })
 
-    await page.goto('/')
+    await page.goto('/board')
     await page.getByRole('link', { name: 'Nowe zadanie' }).click()
     const window = newTask(page)
 
@@ -65,7 +66,8 @@ test.describe('on a wide screen', () => {
     const project = await createGroup(page, 'projects', 'Działka')
     const title = unique('Skosić trawę')
 
-    await page.goto('/')
+    await page.goto('/board')
+    await openFilters(page)
     await choose(page, page.getByRole('combobox', { name: 'Projekt' }), project.name)
     await page.getByRole('link', { name: 'Nowe zadanie' }).click()
 
@@ -97,10 +99,10 @@ test.describe('on a phone', () => {
     await signIn(page)
     const title = unique('Odebrać paczkę')
 
-    await page.goto('/')
+    await page.goto('/board')
     await page
-      .getByRole('navigation', { name: 'Widoki' })
-      .getByRole('link', { name: 'Dodaj' })
+      .getByRole('toolbar', { name: 'Działania' })
+      .getByRole('button', { name: 'Dodaj' })
       .click()
     const view = page.getByRole('main', { name: 'Nowe zadanie' })
 

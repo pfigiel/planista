@@ -3,16 +3,18 @@
   "views": {
     "label": "Widoki",
     "board": "Tablica",
-    "list": "Lista"
+    "list": "Lista",
+    "todo": "Codzienne"
   },
   "account": {
     "menu": "Menu konta",
     "title": "Konto",
-    "details": "Szczegóły konta",
-    "groups": "Projekty i etykiety"
+    "details": "Szczegóły konta"
   },
   "back": "Wróć",
   "close": "Zamknij",
-  "newTask": "Nowe zadanie",
-  "add": "Dodaj"
+  "add": "Dodaj",
+  "navigation": "Nawigacja",
+  "groups": "Projekty i etykiety",
+  "actions": "Działania"
 }

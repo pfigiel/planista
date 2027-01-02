@@ -1,0 +1,68 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-md);
+  width: 100%;
+  max-width: var(--pl-column-width-wide);
+  margin: 0 auto;
+  padding: var(--pl-spacing-lg) var(--pl-spacing-md);
+
+  @mixin desktop {
+    padding: 1.75rem var(--pl-spacing-lg);
+  }
+}
+
+.header {
+  display: flex;
+  gap: var(--pl-spacing-md);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-xs);
+  min-width: 0;
+}
+
+.intro,
+.empty {
+  margin: 0;
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--pl-radius-sm);
+  box-shadow: var(--pl-card-shadow);
+  list-style: none;
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-spacing-sm);
+  padding-top: var(--pl-spacing-sm);
+}
+
+.doneHeading {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  margin: 0;
+  color: var(--pl-success-color-default);
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-bold);
+}
+
+/* A tint of its own rather than a surface: the colour says the day's work is done. */
+.doneList {
+  --pl-checkbox-checked-color: var(--pl-success-color-default);
+
+  background-color: var(--pl-success-color-subtle);
+  box-shadow: none;
+}

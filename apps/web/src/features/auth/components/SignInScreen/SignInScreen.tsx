@@ -27,7 +27,7 @@ export const SignInScreen = () => {
       // Refetched rather than invalidated: nothing on this screen watches the session, and invalidating
       // refetches only watched queries, so the signed-in route would read the stale "signed out".
       await queryClient.refetchQueries(sessionQuery)
-      await navigate({ to: '/' })
+      await navigate({ to: '/board' })
     },
     // The email stays for another try; the password does not.
     onError: () => {

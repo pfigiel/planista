@@ -58,6 +58,8 @@ export const TextInput = ({
     rightSectionPointerEvents="all"
     // eslint-disable-next-line jsx-a11y/no-autofocus -- only where the person just asked for the field
     autoFocus={focusOnMount}
+    // A modal's focus trap would otherwise move focus on to its first button.
+    data-autofocus={focusOnMount || undefined}
     error={error}
     // Announced as it appears, like every other message about what was typed.
     errorProps={{ role: 'alert' }}

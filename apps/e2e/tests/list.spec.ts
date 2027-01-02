@@ -10,6 +10,7 @@ import {
   unique,
 } from '../support/api'
 import { choose } from '../support/choose'
+import { openFilters } from '../support/filters'
 
 const table = (page: Page) => page.getByRole('table', { name: 'Lista zadań' })
 const row = (page: Page, title: string) => table(page).getByRole('row').filter({ hasText: title })
@@ -67,6 +68,7 @@ test.describe('on a wide screen', () => {
     await page.goto('/list')
     await expect(row(page, subtask.title)).toHaveCount(0)
 
+    await openFilters(page)
     await page.getByLabel('Pokaż podzadania').click()
 
     await expect(page.getByLabel('Pokaż podzadania')).toBeChecked()
@@ -101,7 +103,8 @@ test.describe('on a wide screen', () => {
     const inside = await createTask(page, { title: unique('W projekcie'), projectId: project.id })
     const outside = await createTask(page, { title: unique('Poza nim') })
 
-    await page.goto('/')
+    await page.goto('/board')
+    await openFilters(page)
     await choose(page, page.getByRole('combobox', { name: 'Projekt' }), project.name)
     await page
       .getByRole('navigation', { name: 'Widoki' })

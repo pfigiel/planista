@@ -9,6 +9,7 @@ import { ListTable } from '@/features/list/components/ListTable'
 import { listRowsOf } from '@/features/list/utils/list-rows-of'
 import type { BoardSort } from '@/features/people/api/use-change-own-view'
 import { settingsQuery } from '@/features/settings/api/settings'
+import { TaskViewActions } from '@/features/shell/components/TaskViewActions'
 import { tasksQuery } from '@/features/tasks/api/tasks'
 import { useTaskLookups } from '@/features/tasks/hooks/use-task-lookups'
 import { dayOf } from '@/features/tasks/utils/day-of'
@@ -37,13 +38,16 @@ export const ListScreen = () => {
 
   if (!desktop)
     return (
-      <ListRows
-        open={open}
-        finished={finished}
-        lookups={lookups}
-        today={today}
-        doneEmptyText={doneEmptyText}
-      />
+      <>
+        <ListRows
+          open={open}
+          finished={finished}
+          lookups={lookups}
+          today={today}
+          doneEmptyText={doneEmptyText}
+        />
+        <TaskViewActions />
+      </>
     )
 
   return (

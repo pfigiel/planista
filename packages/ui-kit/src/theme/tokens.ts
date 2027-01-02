@@ -20,6 +20,9 @@ export const tokens = {
   danger: {
     color: { default: '#B51D17', strong: '#8E1610', subtle: '#FBE4E2' },
   },
+  /** Something done as it should be, such as a to-do ticked today: a tint of the accent, and a
+   * green dark enough to read as text and to carry a white check. */
+  success: { color: { default: '#1A7A61', subtle: 'rgb(127 214 194 / 22%)' } },
   /** Something close to going wrong, such as a deadline days away; dark enough to read as text. */
   warning: { color: { default: '#9A6200' } },
   /** Colours of the logo and the decorative bars around it. */
@@ -64,6 +67,8 @@ export const tokens = {
       text: { color: '#FFFFFF' },
       active: { background: { color: '#3A6A82' } },
     },
+    /** The navigation down the side, and the tint of the screen it is on. */
+    navbar: { width: '15rem', active: { background: { color: '#DDE7EC' } } },
     footer: {
       /** Its items, then the room the home indicator's line needs, or a gap where there is none. */
       height: 'calc(3.875rem + max(0.875rem, env(safe-area-inset-bottom) - 0.875rem))',
@@ -101,6 +106,8 @@ export const tokens = {
     shadow: '0 18px 48px rgb(20 39 47 / 35%)',
   },
   confirm: { width: '25rem' },
+  // A small window holding a short form, such as a daily to-do's.
+  dialog: { width: '32rem' },
   checkbox: { checked: { color: '#2B5C75' }, check: { color: '#FFFFFF' } },
   segmented: {
     track: { color: '#D5E0E6' },

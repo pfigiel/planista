@@ -1,15 +1,74 @@
 .root {
   display: flex;
+  flex-direction: column;
+}
+
+.bar {
+  display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem var(--pl-spacing-md);
+  gap: 0.75rem;
   align-items: center;
 }
 
-/* Read out, not shown: each select's first option already names what it filters. */
-.hiddenLabel {
-  @mixin visually-hidden;
+.toggle {
+  @mixin transition;
+
+  display: flex;
+  gap: var(--pl-spacing-sm);
+  align-items: center;
+  min-height: var(--pl-input-height);
+  padding: 0 0.75rem;
+  border: 1px solid var(--pl-menu-border-color);
+  border-radius: var(--pl-radius-sm);
+  background-color: var(--pl-input-background-color);
+  color: var(--pl-text-color-default);
+  font: inherit;
+  font-size: var(--pl-text-font-size-label);
+  font-weight: var(--pl-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: background-color, border-color;
+}
+
+.opened {
+  border-color: var(--pl-filter-active-border-color);
+  background-color: var(--pl-filter-active-background-color);
+}
+
+.chevron {
+  @mixin transition;
+
+  transition-property: transform;
+
+  .opened & {
+    transform: rotate(180deg);
+  }
 }
 
 .end {
   margin-left: auto;
+}
+
+/* Padded inside the collapsing box, so the box's height reaches zero when closed. */
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem var(--pl-spacing-md);
+  align-items: flex-end;
+  margin-top: var(--pl-spacing-md);
+  padding: 0.875rem var(--pl-spacing-md) var(--pl-spacing-md);
+  border-radius: var(--pl-radius-md);
+  box-shadow: var(--pl-card-shadow);
+}
+
+.field {
+  flex: 1 1 10.625rem;
+  min-width: 0;
+  max-width: 12.8125rem;
+}
+
+.label {
+  color: var(--pl-text-color-dimmed);
+  font-size: var(--pl-text-font-size-sm);
+  font-weight: var(--pl-font-weight-regular);
 }

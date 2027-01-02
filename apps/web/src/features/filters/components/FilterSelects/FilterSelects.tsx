@@ -9,8 +9,8 @@ import { peopleQuery } from '@/features/people/api/people'
 import classes from './FilterSelects.module.css'
 
 type Props = {
-  /** Slots for the bar, which hides the labels, and the panel, which stacks them above. */
-  classNames?: { label?: string; input?: string }
+  /** Slots for where the selects sit: each select's root, label and field. */
+  classNames?: { root?: string; label?: string; input?: string }
 }
 
 // "" stands for no filter: every select's first option.
@@ -37,6 +37,7 @@ export const FilterSelects = ({ classNames }: Props) => {
           ...projects.map(({ id, name }) => ({ value: String(id), label: name })),
         ]}
         value={String(filters.projectId ?? '')}
+        className={classNames?.root}
         classNames={classNamesOf(filters.projectId !== null)}
         onChange={(value) => setFilters({ projectId: idOf(value) })}
       />
@@ -47,6 +48,7 @@ export const FilterSelects = ({ classNames }: Props) => {
           ...labels.map(({ id, name }) => ({ value: String(id), label: name })),
         ]}
         value={String(filters.labelId ?? '')}
+        className={classNames?.root}
         classNames={classNamesOf(filters.labelId !== null)}
         onChange={(value) => setFilters({ labelId: idOf(value) })}
       />
@@ -58,6 +60,7 @@ export const FilterSelects = ({ classNames }: Props) => {
           { value: unassigned, label: t('filters.unassigned') },
         ]}
         value={filters.assignee ?? ''}
+        className={classNames?.root}
         classNames={classNamesOf(filters.assignee !== null)}
         onChange={(value) => setFilters({ assignee: value === '' ? null : value })}
       />

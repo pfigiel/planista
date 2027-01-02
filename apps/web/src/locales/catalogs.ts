@@ -9,6 +9,7 @@ import listPl from '@/features/list/locales/pl.json'
 import shellPl from '@/features/shell/locales/pl.json'
 import taskDetailsPl from '@/features/task-details/locales/pl.json'
 import tasksPl from '@/features/tasks/locales/pl.json'
+import todosPl from '@/features/todos/locales/pl.json'
 
 export const defaultLocale = 'pl'
 
@@ -24,6 +25,7 @@ const pl = {
   shell: shellPl,
   taskDetails: taskDetailsPl,
   tasks: tasksPl,
+  todos: todosPl,
 }
 
 export const catalogs = { pl }

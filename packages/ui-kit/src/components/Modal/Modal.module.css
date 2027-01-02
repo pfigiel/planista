@@ -16,6 +16,10 @@
   box-shadow: var(--pl-modal-shadow);
 }
 
+.keys {
+  display: contents;
+}
+
 .close {
   position: absolute;
   z-index: 2;

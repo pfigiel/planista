@@ -13,7 +13,7 @@ export const Button = ({ type = 'button', className, children, onClick }: Props)
   <MantineButton
     type={type}
     className={className}
-    classNames={{ root: classes.root }}
+    classNames={{ root: classes.root, label: classes.label }}
     onClick={onClick}
   >
     {children}

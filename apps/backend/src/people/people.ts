@@ -24,6 +24,7 @@ const ownChange = z
     filterLabelId: z.number().int().positive().nullable(),
     filterAssignee: z.string().min(1).nullable(),
     showSubtasks: z.boolean(),
+    sidebarCollapsed: z.boolean(),
   })
   .partial()
 
@@ -44,6 +45,7 @@ export const people = new Hono<SignedIn>()
         filterLabelId: usersTable.filterLabelId,
         filterAssignee: usersTable.filterAssignee,
         showSubtasks: usersTable.showSubtasks,
+        sidebarCollapsed: usersTable.sidebarCollapsed,
       })
 
     return context.json(me)

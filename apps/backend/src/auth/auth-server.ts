@@ -30,6 +30,7 @@ export const authServer = betterAuth({
       filterLabelId: { type: 'number', input: false, required: false },
       filterAssignee: { type: 'string', input: false, required: false },
       showSubtasks: { type: 'boolean', input: false, defaultValue: false },
+      sidebarCollapsed: { type: 'boolean', input: false, defaultValue: false },
     },
   },
   session: {

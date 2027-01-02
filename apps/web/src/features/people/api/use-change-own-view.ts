@@ -4,7 +4,7 @@ import { sessionQuery } from '@/features/auth/api/session-query'
 
 export type BoardSort = 'priority' | 'deadline'
 
-/** How the board and the list look for one person: their order, filters and subtasks. */
+/** How the app looks for one person: the views' order, filters and subtasks, and the sidebar. */
 export type OwnView = {
   boardSort: BoardSort
   filterProjectId: number | null
@@ -12,6 +12,7 @@ export type OwnView = {
   /** A person's id, or `unassigned`. */
   filterAssignee: string | null
   showSubtasks: boolean
+  sidebarCollapsed: boolean
 }
 
 const mutationKey = ['own-view']

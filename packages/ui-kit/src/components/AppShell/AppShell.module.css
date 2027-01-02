@@ -22,6 +22,27 @@
   }
 }
 
+.burger {
+  --burger-color: var(--pl-shell-header-text-color);
+
+  flex: none;
+  margin-left: -0.5rem;
+}
+
+.navbar {
+  @mixin transition;
+
+  padding: var(--pl-spacing-md) var(--pl-spacing-sm);
+  border-right-color: var(--pl-border-color);
+  overflow-y: auto;
+  transition-property: transform, visibility;
+
+  /* Mantine only slides a closed one off the screen, which leaves its links reachable by Tab. */
+  &[data-closed] {
+    visibility: hidden;
+  }
+}
+
 .footer {
   /* Mantine adds the home indicator's inset to the height, which the token already holds. */
   height: var(--pl-shell-footer-height);
