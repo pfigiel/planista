@@ -47,6 +47,25 @@ test.describe('on a wide screen', () => {
     await expect(page.getByRole('menuitem', { name: 'Projekty i etykiety' })).toHaveCount(0)
   })
 
+  test('the sidebar folds away from the header’s button and stays so after a reload', async ({
+    page,
+  }) => {
+    const menu = page.getByRole('button', { name: 'Nawigacja' })
+
+    await expect(views(page)).toBeVisible()
+    await menu.click()
+    await expect(views(page)).toBeHidden()
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+
+    await page.reload()
+    await expect(views(page)).toBeHidden()
+
+    await menu.click()
+    await expect(views(page)).toBeVisible()
+    await page.reload()
+    await expect(views(page)).toBeVisible()
+  })
+
   test('a screen opened from its address goes back to the board', async ({ page }) => {
     await page.goto('/account')
     await page.getByRole('button', { name: 'Wróć' }).click()

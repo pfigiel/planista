@@ -14,6 +14,7 @@ export const authClient = createAuthClient({
         filterLabelId: { type: 'number', input: false, required: false },
         filterAssignee: { type: 'string', input: false, required: false },
         showSubtasks: { type: 'boolean', input: false },
+        sidebarCollapsed: { type: 'boolean', input: false },
       },
     }),
   ],

@@ -24,4 +24,6 @@ export const usersTable = pgTable('users', {
   // A person's id, or `unassigned`.
   filterAssignee: text(),
   showSubtasks: boolean().notNull().default(false),
+  // Whether the navigation down the side is folded away on a wide screen.
+  sidebarCollapsed: boolean().notNull().default(false),
 })

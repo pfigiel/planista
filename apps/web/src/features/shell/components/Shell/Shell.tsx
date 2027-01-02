@@ -1,8 +1,11 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
 import { useSearch } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppShell, useDesktop, useDisclosure } from '@planista/ui-kit'
+import { sessionQuery } from '@/features/auth/api/session-query'
 import { FiltersProvider } from '@/features/filters/contexts/filters-context'
+import { useChangeOwnView } from '@/features/people/api/use-change-own-view'
 import { AccountMenu } from '@/features/shell/components/AccountMenu'
 import { ActionBar } from '@/features/shell/components/ActionBar'
 import { Logo } from '@/features/shell/components/Logo'
@@ -19,7 +22,14 @@ const ShellLayout = ({ children }: Props) => {
   const { t } = useTranslation()
   const desktop = useDesktop()
   const actionBar = useActionBar()
-  const [navbarOpened, navbar] = useDisclosure(false)
+  const changeView = useChangeOwnView()
+  const { data: session } = useSuspenseQuery(sessionQuery)
+  // A wide screen's sidebar stays as the person left it, on any device; a phone's starts closed.
+  const sidebarCollapsed = session?.user.sidebarCollapsed ?? false
+  const [mobileOpened, mobileNavbar] = useDisclosure(false)
+
+  const toggleNavbar = () =>
+    desktop ? changeView({ sidebarCollapsed: !sidebarCollapsed }) : mobileNavbar.toggle()
   const taskOpen = useSearch({
     from: '/_signed-in',
     select: (search) => search.task !== undefined,
@@ -35,11 +45,11 @@ const ShellLayout = ({ children }: Props) => {
           <AccountMenu />
         </>
       }
-      navbar={<Sidebar onNavigate={navbar.close} />}
-      navbarOpened={navbarOpened}
+      navbar={<Sidebar onNavigate={mobileNavbar.close} />}
+      navbarOpened={{ mobile: mobileOpened, desktop: !sidebarCollapsed }}
       navbarLabel={t('shell.navigation')}
       footer={taskPage || !actionBar.shown ? undefined : <ActionBar.Frame />}
-      onNavbarToggle={navbar.toggle}
+      onNavbarToggle={toggleNavbar}
     >
       <div hidden={taskPage} className={classes.screen}>
         {children}

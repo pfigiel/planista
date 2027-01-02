@@ -27,10 +27,6 @@
 
   flex: none;
   margin-left: -0.5rem;
-
-  @mixin desktop {
-    display: none;
-  }
 }
 
 .navbar {
@@ -44,10 +40,6 @@
   /* Mantine only slides a closed one off the screen, which leaves its links reachable by Tab. */
   &[data-closed] {
     visibility: hidden;
-
-    @mixin desktop {
-      visibility: visible;
-    }
   }
 }
 
